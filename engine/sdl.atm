@@ -4,9 +4,9 @@
 ;; run.sh does), and what the game adds to it in `engine/pingus.h`:
 ;; images with modifiers and crops, bitmap fonts, the ground maps.
 ;;
-;; This file is included by the main program, not imported: the C of
-;; pingus.h uses the C of the environment (its renderer, its images),
-;; which is private to the unit of the main program.
+;; The C of pingus.h uses the C door of the environment (its renderer,
+;; its images), which the environment exports to modules in its
+;; `:prelude.h`.
 ;;
 ;; The environment runs the program inside the loop of SDL, which emits,
 ;; once per frame (see `doc/api.md` of the environment):

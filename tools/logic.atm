@@ -6,9 +6,6 @@
 ;;      LEVEL=data/levels/....pingus.atm ORDERS="t:n:act,..." \
 ;;          ./run.sh -t tools/logic.atm
 
-;; included, not imported: its C (engine/pingus.h) uses the C of the
-;; environment, which is private to the unit of the main program
-include "../engine/sdl.atm"
 import "../engine/engine.atm"
 import "../game/game.atm"
 

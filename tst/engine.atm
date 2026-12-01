@@ -4,9 +4,6 @@
 ;;      SDL_ATM_FRAMES=40:25 SDL_ATM_MOUSE="20:dn:400:300:1,21:up:400:300:1" \
 ;;      SDL_ATM_SHOT="10:/tmp/engine.png" ./run.sh tst/engine.atm
 
-;; included, not imported: its C (engine/pingus.h) uses the C of the
-;; environment, which is private to the unit of the main program
-include "../engine/sdl.atm"
 import "../engine/engine.atm"
 
 spawn Wood()
