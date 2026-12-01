@@ -10,14 +10,14 @@
 ;;  - the game ends when its goal is reached; then the block ends, and
 ;;    with it every pingu, particle, and object.
 
-include "level.atm"
-include "ground.atm"
-include "pingu/pingu.atm"
-include "pingu/particles.atm"
-include "pingu/actions.atm"
-include "objs.atm"
-include "playfield.atm"
-include "hud.atm"
+import "level.atm"
+import "ground.atm"
+import "pingu/pingu.atm"
+import "pingu/particles.atm"
+import "pingu/actions.atm"
+import "objs.atm"
+import "playfield.atm"
+import "hud.atm"
 
 ;; Tests: `PINGUS_TRACE=1` prints the actions of the pingus, and
 ;; `PINGUS_ORDERS=tick:n:action,...` gives an action to the pingu `n`

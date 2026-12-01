@@ -5,8 +5,11 @@
 ;;
 ;;      ./run.sh -t tst/levels-test.atm
 
-include "../engine/engine.atm"
-include "../game/game.atm"
+;; included, not imported: its C (engine/pingus.h) uses the C of the
+;; environment, which is private to the unit of the main program
+include "../engine/sdl.atm"
+import "../engine/engine.atm"
+import "../game/game.atm"
 
 ;; Plays a level for 1200 frames of 25ms (1500 ticks of the world),
 ;; then quits; the pingus saved and killed.

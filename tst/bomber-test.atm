@@ -11,8 +11,11 @@
 ;; order of the bomber as the level test does (pingu 0 at the tick 250),
 ;; quits with Escape after 800 frames, and checks the result of the game.
 
-include "../engine/engine.atm"
-include "../game/game.atm"
+;; included, not imported: its C (engine/pingus.h) uses the C of the
+;; environment, which is private to the unit of the main program
+include "../engine/sdl.atm"
+import "../engine/engine.atm"
+import "../game/game.atm"
 
 test {
     math.randomseed(0)

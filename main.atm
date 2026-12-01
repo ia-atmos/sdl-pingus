@@ -13,17 +13,20 @@
 ;; overlay (the cursor of the game, the frames per second) is the last
 ;; branch, so that it draws over all the others.
 
-include "engine/engine.atm"
-include "game/game.atm"
-include "screens/common.atm"
-include "screens/start.atm"
-include "screens/result.atm"
-include "screens/menu.atm"
-include "screens/story.atm"
-include "screens/credits.atm"
-include "screens/levels.atm"
-include "screens/worldmap.atm"
-include "screens/options.atm"
+;; included, not imported: its C (engine/pingus.h) uses the C of the
+;; environment, which is private to the unit of the main program
+include "engine/sdl.atm"
+import "engine/engine.atm"
+import "game/game.atm"
+import "screens/common.atm"
+import "screens/start.atm"
+import "screens/result.atm"
+import "screens/menu.atm"
+import "screens/story.atm"
+import "screens/credits.atm"
+import "screens/levels.atm"
+import "screens/worldmap.atm"
+import "screens/options.atm"
 
 if sdl.testing() {
     math.randomseed(0)

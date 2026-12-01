@@ -43,8 +43,8 @@ with no screen (see below what could not be checked).
    git clone https://github.com/ia-atmos/lang
    git clone https://github.com/ia-atmos/env-sdl
    git clone https://github.com/ia-atmos/sdl-pingus
-   git -C lang checkout 9d4561a
-   git -C env-sdl checkout 76f962d
+   git -C lang checkout 4c10f91
+   git -C env-sdl checkout a20c07e
    ```
 
    The compiler (`lang`) and the environment (`env-sdl`: the window, the
@@ -112,7 +112,8 @@ and macOS.
 main.atm            the sequence of screens
 engine/             the engine
     pingus.h        C of the game: images with modifiers, fonts, ground maps
-    sdl.atm         the environment env-sdl, and the Atmos functions over pingus.h
+    sdl.atm         the Atmos functions over pingus.h (the environment env-sdl
+                    comes from outside: `atmos --env=../env-sdl/`, in run.sh)
     engine.atm      sprites (a task each), fonts, mouse, widgets
 game/               the game screen
     game.atm        layers, clock, pause, armageddon, goal
