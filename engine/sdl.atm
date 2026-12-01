@@ -1,14 +1,19 @@
 ;; The platform of the game: the environment `ia-atmos/env-sdl` (a
 ;; checkout next to this repository, `../env-sdl`, at the commit that the
-;; README gives), and what the game adds to it in `engine/pingus.h`:
+;; README gives, loaded from outside: `atmos --env=../env-sdl/`, as
+;; run.sh does), and what the game adds to it in `engine/pingus.h`:
 ;; images with modifiers and crops, bitmap fonts, the ground maps.
+;;
+;; This file is included by the main program, not imported: the C of
+;; pingus.h uses the C of the environment (its renderer, its images),
+;; which is private to the unit of the main program.
 ;;
 ;; The environment runs the program inside the loop of SDL, which emits,
 ;; once per frame (see `doc/api.md` of the environment):
 ;;
 ;;      :key.dn [key], :key.up [key]            a key was pressed or released
 ;;      :mouse.motion [x,y]                     the mouse moved
-;;      :mouse.button.dn [x,y,button]           a button was pressed (1 left, 3 right)
+;;      :mouse.button.dn [x,y,button]           a button was pressed (:left, :right, ...)
 ;;      :mouse.button.up [x,y,button]           a button was released
 ;;      :quit                                   the window was closed
 ;;      (time)                                  so that `await 1s` and `:clock` work
@@ -19,9 +24,7 @@
 ;; `SDL_ATM_MUTE`. The game adds `PINGUS_FPS=n` (frames per second) and
 ;; `PINGUS_COUNT=1` (the number of frames, printed at the end).
 
-include "../../env-sdl/sdl.atm"
-
-```:prelude
+```:prelude.c
 #include "engine/pingus.h"
 ```
 

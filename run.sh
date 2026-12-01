@@ -27,6 +27,10 @@ FILE=${1:-main.atm}
 export ATMOS_CFLAGS="${ATMOS_CFLAGS:--O2} -I$ROOT"
 # the reals of the game are `float`, as those of the original
 export ATMOS_FLOAT=32
-export ATMOS_LDFLAGS="${ATMOS_LDFLAGS:+$ATMOS_LDFLAGS }-lSDL2 -lSDL2_image -lSDL2_ttf -lSDL2_mixer -lm"
+export ATMOS_LDFLAGS="${ATMOS_LDFLAGS:+$ATMOS_LDFLAGS }-lm"
 
-cd "$ROOT" && exec "$ATMOS" "$FILE" "$@"
+# the environment env-sdl, a checkout next to this one (its build, the
+# SDL2 packages, is in its env.cfg)
+ENV=${ATMOS_ENV:-$ROOT/../env-sdl}
+
+cd "$ROOT" && exec "$ATMOS" --env="$ENV/" "$FILE" "$@"
