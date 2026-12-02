@@ -57,6 +57,8 @@ references in the history; the open ones are numbered here.
 | #37 | Excerpt, bad (`@name`): `screens/worldmap.atm:150`, `SAVE.worldmaps@(wm.head.short_name)`, a path still needs the parentheses | shown to the author |
 | #38 | Excerpt, idiomatic (IDIOMS.md): `game/playfield.atm:31`, `loop e on :mouse.button.dn until it.button == 1 {...}` | shown to the author |
 | #39 | Excerpt, bad (IDIOMS.md): `game/hud.atm:114`, `loop m on :mouse.motion until inside(r, it.x, it.y) { cam_to(m.x, m.y) }`, two names for one event | shown to the author; sent to `atmos-lang`; done in lang `9d4561a` (atmos-lang#135), applied |
+| #40 | Excerpt, idiomatic (closed modules): `game/pingu/actions/drown.atm`, a module that names what it uses (`val eng = import ...`, `eng.Sprite`) and ends with its exports | shown to the author |
+| #41 | Excerpt, bad (closed modules): the actions registered by an import with no name that filled `pingu.ACTIONS`; the cycle was the port's | fixed: `game/pingu/body.atm` apart, `val ACTIONS = import "actions.atm"` (`79bdd57`) |
 
 ## A. Decisions waiting for the author
 
