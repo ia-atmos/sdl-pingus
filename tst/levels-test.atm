@@ -5,14 +5,14 @@
 ;;
 ;;      ./run.sh -t tst/levels-test.atm
 
-import "../engine/engine.atm"
-import "../game/game.atm"
+val game = import "../game/game.atm"
 
 ;; Plays a level for 1200 frames of 25ms (1500 ticks of the world),
 ;; then quits; the pingus saved and killed.
+
 func play (level, orders) {
     math.randomseed(0)
-    pin g = spawn Game("data/levels/" ++ level ++ ".pingus.atm", orders)
+    pin g = spawn game.Game("data/levels/" ++ level ++ ".pingus.atm", orders)
     loop n in 1200 {
         emit @:global (25000)
         emit :frame [n=n+1, us=25000]

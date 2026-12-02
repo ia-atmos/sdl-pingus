@@ -1,31 +1,36 @@
 ;; Credits: the names, scrolling up over the blackboard. Fast forward
 ;; scrolls faster.
 
+val pg = import "../engine/sdl.atm"
+val eng = import "../engine/engine.atm"
+val pingu = import "../game/pingu/pingu.atm"
+val common = import "common.atm"
+
 task Credits () {
     pin lines = []
     loop l in io.lines("data/credits/pingus.credits") {
         vector.insert(lines, l)
     }
-    spawn Board()
-    spawn Sprite("core/misc/creditpingu", [x=W//2, y=(H//2) - 20], [anchor=:center])
-    pin y = [v=H - 50]
+    spawn common.Board()
+    spawn eng.Sprite("core/misc/creditpingu", [x=pg.W//2, y=(pg.H//2) - 20], [anchor=:center])
+    pin y = [v=pg.H - 50]
     spawn {
-        val cx = W // 2
+        val cx = pg.W // 2
         loop on :draw {
-            var yy = trunc(y.v)
+            var yy = pingu.trunc(y.v)
             loop _, l in lines {
                 val c = string.sub(l, 0, 0)
                 val s = string.sub(l, 1)
                 ifs {
                     c == "-" => {
-                        if (yy > BOARD.y) && (yy < BOARD.y + BOARD.h - 40) {
-                            text(FONT.chalk_normal, s, cx, yy, :center)
+                        if (yy > common.BOARD.y) && (yy < common.BOARD.y + common.BOARD.h - 40) {
+                            eng.text(eng.FONT.chalk_normal, s, cx, yy, :center)
                         }
                         set yy += 25
                     }
                     c == "_" => {
-                        if (yy > BOARD.y) && (yy < BOARD.y + BOARD.h - 60) {
-                            text(FONT.chalk_large, s, cx, yy, :center)
+                        if (yy > common.BOARD.y) && (yy < common.BOARD.y + common.BOARD.h - 60) {
+                            eng.text(eng.FONT.chalk_large, s, cx, yy, :center)
                         }
                         set yy += 45
                     }
@@ -35,10 +40,10 @@ task Credits () {
         }
     }
     par :any {
-        await Ok()
-        sound "yipee"
+        await common.Ok()
+        eng.sound "yipee"
     } with {
-        await Key("Escape")
+        await common.Key("Escape")
     } with {
         ;; the speed: slow, or fast while fast forward is on
         loop {
@@ -55,3 +60,5 @@ task Credits () {
         }
     }
 }
+
+[Credits=Credits]

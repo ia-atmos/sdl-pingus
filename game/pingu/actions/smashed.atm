@@ -1,7 +1,12 @@
 ;; Smashed: as the original, an action that no object gives, and that
 ;; never ends.
 
+val eng = import "../../../engine/engine.atm"
+val pingu = import "../pingu.atm"
+
 task Smashed (p, g) {
-    await Sprite(pspr(p, "splat"), p, PSPR1)
+    await eng.Sprite(pingu.pspr(p, "splat"), p, pingu.PSPR1)
     await(false)
 }
+
+[Smashed=Smashed]

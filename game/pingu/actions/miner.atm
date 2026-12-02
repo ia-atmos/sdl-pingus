@@ -1,11 +1,16 @@
 ;; Miner: mines diagonally down, one step every 4 ticks (the 4th, 8th,
 ;; ...).
 
+val pg = import "../../../engine/sdl.atm"
+val eng = import "../../../engine/engine.atm"
+val pingu = import "../pingu.atm"
+val ground = import "../../ground.atm"
+
 func miner_mine (p, name) {
-    val gfx = res_surface("pingus/common/" ++ name ++ "_gfx")
-    val col = res_surface("pingus/common/" ++ name)
+    val gfx = eng.res_surface("pingus/common/" ++ name ++ "_gfx")
+    val col = eng.res_surface("pingus/common/" ++ name)
     val w, h = sdl.size(col)
-    ground_remove(gfx, col, trunc(p.x) - (w//2) + p.dir, trunc(p.y) - h + 2)
+    ground.ground_remove(gfx, col, pingu.trunc(p.x) - (w//2) + p.dir, pingu.trunc(p.y) - h + 2)
 }
 
 func miner_final (p) {
@@ -13,28 +18,30 @@ func miner_final (p) {
 }
 
 task Miner (p, g) {
-    spawn Sprite(pspr(p, "miner"), p, PSPR)
+    spawn eng.Sprite(pingu.pspr(p, "miner"), p, pingu.PSPR)
     loop {
-        await Ticks(4)
+        await pingu.Ticks(4)
         ifs {
-            rel(p, 0, -1) == GP.nothing => {
+            pingu.rel(p, 0, -1) == pg.GP.nothing => {
                 ;; in the air
                 miner_final(p)
                 return :walker
             }
-            (rel(p, 0, -1) == GP.solid) || (rel(p, 0, PINGU.height) == GP.solid) => {
-                if rel(p, 0, -1) == GP.solid {
-                    sound "chink"
+            (pingu.rel(p, 0, -1) == pg.GP.solid) || (pingu.rel(p, 0, pingu.PINGU.height) == pg.GP.solid) => {
+                if pingu.rel(p, 0, -1) == pg.GP.solid {
+                    eng.sound "chink"
                 }
                 miner_final(p)
-                turn(p)
+                pingu.turn(p)
                 return :walker
             }
             else => {
                 miner_mine(p, "miner_radius")
-                set p.x = trunc(p.x) + p.dir
-                set p.y = trunc(p.y) + 1
+                set p.x = pingu.trunc(p.x) + p.dir
+                set p.y = pingu.trunc(p.y) + 1
             }
         }
     }
 }
+
+[miner_mine=miner_mine, miner_final=miner_final, Miner=Miner]

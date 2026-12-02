@@ -1,16 +1,21 @@
 ;; The playfield: the view over the level, the scrolling, the pingu
 ;; under the mouse, and the clicks that give actions.
 
+val pg = import "../engine/sdl.atm"
+val eng = import "../engine/engine.atm"
+val pingu = import "pingu/pingu.atm"
+
 ;; Keeps the view inside the level.
+
 func cam_clamp (g) {
-    set CAM.x = math.max(0, math.min(CAM.x, g.w - W))
-    set CAM.y = math.max(0, math.min(CAM.y, g.h - H))
+    set eng.CAM.x = math.max(0, math.min(eng.CAM.x, g.w - pg.W))
+    set eng.CAM.y = math.max(0, math.min(eng.CAM.y, g.h - pg.H))
 }
 
 ;; The pingu under the mouse, the nearest to its center, or nil.
 func pingu_at (g, mx, my) {
-    val lx = mx + CAM.x
-    val ly = my + CAM.y
+    val lx = mx + eng.CAM.x
+    val ly = my + eng.CAM.y
     var best, dist = nil, 500.0
     loop _, t in g.pingus {
         val q = t.pub
@@ -31,7 +36,7 @@ task Playfield (g) {
         loop e on :mouse.button.dn until e.button == :left {
             val t = pingu_at(g, e.x, e.y)
             val act = g.next
-            if t && act && can(t.pub, act) && ((g.actions@act || 0) > 0) {
+            if t && act && pingu.can(t.pub, act) && ((g.actions@act || 0) > 0) {
                 set g.actions@act -= 1
                 emit @t :pingu.go [act=act]
             }
@@ -43,27 +48,27 @@ task Playfield (g) {
         loop {
             val e = await :mouse.button.dn until it.button == :right
             watching :mouse.button.up until it.button == :right {
-                if OPTIONS.dragdrop {
-                    val cx, cy = CAM.x, CAM.y
+                if eng.OPTIONS.dragdrop {
+                    val cx, cy = eng.CAM.x, eng.CAM.y
                     loop on :mouse.motion {
-                        set CAM.x = cx + (e.x - MOUSE.x)
-                        set CAM.y = cy + (e.y - MOUSE.y)
+                        set eng.CAM.x = cx + (e.x - eng.MOUSE.x)
+                        set eng.CAM.y = cy + (e.y - eng.MOUSE.y)
                         cam_clamp(g)
                     }
                 } else {
                     par {
                         loop us on :clock {
-                            set CAM.x += trunc((MOUSE.x - e.x) * 0.2)
-                            set CAM.y += trunc((MOUSE.y - e.y) * 0.2)
+                            set eng.CAM.x += pingu.trunc((eng.MOUSE.x - e.x) * 0.2)
+                            set eng.CAM.y += pingu.trunc((eng.MOUSE.y - e.y) * 0.2)
                             cam_clamp(g)
                         }
                     } with {
                         loop on :draw {
-                            sdl.line(0x00FF00FF, MOUSE.x, MOUSE.y, e.x, e.y-15)
-                            sdl.line(0x0000FFFF, MOUSE.x, MOUSE.y, e.x, e.y+15)
-                            sdl.line(0x00FFFFFF, MOUSE.x, MOUSE.y, e.x+15, e.y)
-                            sdl.line(0xFFFF00FF, MOUSE.x, MOUSE.y, e.x-15, e.y)
-                            sdl.line(0xFF0000FF, MOUSE.x, MOUSE.y, e.x, e.y)
+                            sdl.line(0x00FF00FF, eng.MOUSE.x, eng.MOUSE.y, e.x, e.y-15)
+                            sdl.line(0x0000FFFF, eng.MOUSE.x, eng.MOUSE.y, e.x, e.y+15)
+                            sdl.line(0x00FFFFFF, eng.MOUSE.x, eng.MOUSE.y, e.x+15, e.y)
+                            sdl.line(0xFFFF00FF, eng.MOUSE.x, eng.MOUSE.y, e.x-15, e.y)
+                            sdl.line(0xFF0000FF, eng.MOUSE.x, eng.MOUSE.y, e.x, e.y)
                         }
                     }
                 }
@@ -73,15 +78,15 @@ task Playfield (g) {
         ;; scrolling: at the borders of the screen, 800 pixels per second,
         ;; in fullscreen or with the mouse grabbed, as the original
         loop us on :clock {
-            if OPTIONS.autoscroll && MOUSE.moved && (OPTIONS.fullscreen || OPTIONS.grab) {
+            if eng.OPTIONS.autoscroll && eng.MOUSE.moved && (eng.OPTIONS.fullscreen || eng.OPTIONS.grab) {
                 val d = (800 * us) // 1000000
                 ifs {
-                    MOUSE.x < 10      => set CAM.x -= d
-                    MOUSE.x > (W - 10) => set CAM.x += d
+                    eng.MOUSE.x < 10      => set eng.CAM.x -= d
+                    eng.MOUSE.x > (pg.W - 10) => set eng.CAM.x += d
                 }
                 ifs {
-                    MOUSE.y < 10      => set CAM.y -= d
-                    MOUSE.y > (H - 10) => set CAM.y += d
+                    eng.MOUSE.y < 10      => set eng.CAM.y -= d
+                    eng.MOUSE.y > (pg.H - 10) => set eng.CAM.y += d
                 }
                 cam_clamp(g)
             }
@@ -98,8 +103,8 @@ task Playfield (g) {
             }
             watching :key.up until it.key == e.key {
                 loop us on :clock {
-                    set CAM.x += dx * (us // 2000)
-                    set CAM.y += dy * (us // 2000)
+                    set eng.CAM.x += dx * (us // 2000)
+                    set eng.CAM.y += dy * (us // 2000)
                     cam_clamp(g)
                 }
             }
@@ -107,31 +112,33 @@ task Playfield (g) {
     } with {
         ;; the pingu under the mouse: its capture rectangle, its
         ;; direction, and the name of its action
-        val good = res_surface("game/cursors/capgood")
-        val bad  = res_surface("game/cursors/capbad")
-        val left = res_surface("game/cursors/arrow_left")
-        val right = res_surface("game/cursors/arrow_right")
+        val good = eng.res_surface("game/cursors/capgood")
+        val bad  = eng.res_surface("game/cursors/capbad")
+        val left = eng.res_surface("game/cursors/arrow_left")
+        val right = eng.res_surface("game/cursors/arrow_right")
         val func center (img, x, y) {
             val w, h = sdl.size(img)
             sdl.draw(img, x - (w//2), y - (h//2))
         }
         loop on :draw {
-            val t = pingu_at(g, MOUSE.x, MOUSE.y)
-            if t && !ACTION_UNCATCHABLE@(t.pub.act) {
+            val t = pingu_at(g, eng.MOUSE.x, eng.MOUSE.y)
+            if t && !pingu.ACTION_UNCATCHABLE@(t.pub.act) {
                 val q = t.pub
-                val x = q.x - CAM.x
-                val y = q.y - 16 - CAM.y
-                center(if allowed(q.act, g.next) => good => bad, x, y)
+                val x = q.x - eng.CAM.x
+                val y = q.y - 16 - eng.CAM.y
+                center(if pingu.allowed(q.act, g.next) => good => bad, x, y)
                 center(if q.dir == -1 => left => right, x, y)
-                var s = tr(ACTION_NAME@(q.act))
+                var s = eng.tr(pingu.ACTION_NAME@(q.act))
                 if q.act == :bridger {
                     set s = s ++ " (" ++ (q.bricks || 0) ++ ")"
                 }
                 if q.wall || q.fall {
                     set s = s ++ "[" ++ (if q.wall => "c" => "") ++ (if q.fall => "f" => "") ++ "]"
                 }
-                text(FONT.pingus_small, s, x, y - 46, :center)
+                eng.text(eng.FONT.pingus_small, s, x, y - 46, :center)
             }
         }
     }
 }
+
+[cam_clamp=cam_clamp, pingu_at=pingu_at, Playfield=Playfield]

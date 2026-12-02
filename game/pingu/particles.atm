@@ -1,21 +1,26 @@
 ;; Particles: the pieces of an exploding pingu, and the smoke of the
 ;; smasher. They live in pools of the game, and end with their time.
 
+val pg = import "../../engine/sdl.atm"
+val eng = import "../../engine/engine.atm"
+val pingu = import "pingu.atm"
+
 ;; A piece of a pingu, which bounces on the ground.
+
 task PinguParticle (g, x, y) {
     pin pos = [x=x, y=y]
     var vx = (math.random() * 7) - 3.5
     var vy = math.random() * -9
-    spawn Sprite("particles/pingu_explo", pos, [world=true, anchor=:bottom_left])
+    spawn eng.Sprite("particles/pingu_explo", pos, [world=true, anchor=:bottom_left])
 
     val func hit () {
-        pg.map_get(pos.x, pos.y) != GP.nothing
+        pg.map_get(pos.x, pos.y) != pg.GP.nothing
     }
 
     loop in 50 + math.random(0, 74) {
         await :tick
-        set vy += PINGU.gravity
-        loop in trunc(math.abs(vy)) {
+        set vy += pingu.PINGU.gravity
+        loop in pingu.trunc(math.abs(vy)) {
             val s = if vy > 0 => 1 => -1
             set pos.y += s
             if hit() {
@@ -24,7 +29,7 @@ task PinguParticle (g, x, y) {
                 break
             }
         }
-        loop in trunc(math.abs(vx)) {
+        loop in pingu.trunc(math.abs(vx)) {
             val s = if vx > 0 => 1 => -1
             set pos.x += s
             if hit() {
@@ -40,10 +45,12 @@ task PinguParticle (g, x, y) {
 task SmokeParticle (x, y, vx, vy) {
     pin pos = [x=x, y=y]
     val name = if math.random(0, 1) == 0 => "particles/smoke" => "particles/smoke2"
-    spawn Sprite(name, pos, [world=true])
+    spawn eng.Sprite(name, pos, [world=true])
     loop in 25 + math.random(0, 9) {
         await :tick
         set pos.x += vx
         set pos.y += vy
     }
 }
+
+[PinguParticle=PinguParticle, SmokeParticle=SmokeParticle]

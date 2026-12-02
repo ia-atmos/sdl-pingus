@@ -7,16 +7,23 @@
 ;; `:game.ff.on` and `:game.ff.off`. None of them keeps a flag of its
 ;; state: the state is where its code is.
 
+val pg = import "../engine/sdl.atm"
+val eng = import "../engine/engine.atm"
+val pingu = import "pingu/pingu.atm"
+val level = import "level.atm"
+val playfield = import "playfield.atm"
+
 ;;; ACTION BUTTONS ;;;
 
 ;; ActionButton(g, i, act, n): the button `i` of `n`, for the action
 ;; `act`. It is either selected or not, and goes from one to the other.
+
 task ActionButton (g, i, act, n) {
-    pin r = [x=0, y=(H//2) + (i*38) - ((n*38)//2) - 19, w=60, h=38]
+    pin r = [x=0, y=(pg.H//2) + (i*38) - ((n*38)//2) - 19, w=60, h=38]
     pin sp = [x=r.x+3+16, y=r.y+16]
     val name = do {
         val n = "pingus/player0/" ++ act
-        if file_exists("data/images/" ++ n ++ "/right.sprite.atm") => n ++ "/right" => n
+        if eng.file_exists("data/images/" ++ n ++ "/right.sprite.atm") => n ++ "/right" => n
     }
     par {
         loop {
@@ -24,29 +31,29 @@ task ActionButton (g, i, act, n) {
             if (i != 0) || (g.next != act) {
                 ;; not selected: until clicked, or selected by key
                 watching :game.select until it.i == i {
-                    spawn Sprite("core/buttons/buttonbackground", r)
-                    spawn Sprite(name, sp, [anchor=:center, still=true])
-                    await Click(r)
+                    spawn eng.Sprite("core/buttons/buttonbackground", r)
+                    spawn eng.Sprite(name, sp, [anchor=:center, still=true])
+                    await eng.Click(r)
                     emit @:parent :game.select [i=i, act=act]
                 }
             }
             set g.next = act
             watching :game.select until it.i != i {
-                spawn Sprite("core/buttons/buttonbackgroundhl", r)
-                await Sprite(name, sp, [anchor=:center, loop=true])
+                spawn eng.Sprite("core/buttons/buttonbackgroundhl", r)
+                await eng.Sprite(name, sp, [anchor=:center, loop=true])
             }
         }
     } with {
-        val f = FONT.pingus_small
+        val f = eng.FONT.pingus_small
         loop on :draw {
-            text(f, g.actions@act, r.x + r.w - 5, r.y + 9, :right)
+            eng.text(f, g.actions@act, r.x + r.w - 5, r.y + 9, :right)
         }
     } with {
         loop {
-            await :mouse.motion until inside(r, it.x, it.y)
-            watching :mouse.motion until !inside(r, it.x, it.y) {
+            await :mouse.motion until eng.inside(r, it.x, it.y)
+            watching :mouse.motion until !eng.inside(r, it.x, it.y) {
                 loop on :draw {
-                    text(FONT.pingus_small, tr(ACTION_NAME@act), r.x + r.w + 5, r.y + 9)
+                    eng.text(eng.FONT.pingus_small, eng.tr(pingu.ACTION_NAME@act), r.x + r.w + 5, r.y + 9)
                 }
             }
         }
@@ -73,12 +80,12 @@ task ActionKeys (g, acts) {
 
 task Counters (g) {
     val c = g.counter
-    spawn Sprite("core/buttons/info", [x=W//2, y=0], [anchor=:top_center])
+    spawn eng.Sprite("core/buttons/info", [x=pg.W//2, y=0], [anchor=:top_center])
     loop on :draw {
-        text(FONT.pingus_small,
-            string.format(tr("Released:%3d/%d   Out:%3d   Saved:%3d/%d"),
+        eng.text(eng.FONT.pingus_small,
+            string.format(eng.tr("Released:%3d/%d   Out:%3d   Saved:%3d/%d"),
                 c.released, c.allowed, c.alive, c.exited, c.to_save),
-            W//2, -2, :center)
+            pg.W//2, -2, :center)
     }
 }
 
@@ -87,7 +94,7 @@ task Time (g) {
         await(false)
     }
     loop on :draw {
-        text(FONT.pingus_small, time_str(math.max(0, g.limit - g.time)), W - 30, 3, :right)
+        eng.text(eng.FONT.pingus_small, level.time_str(math.max(0, g.limit - g.time)), pg.W - 30, 3, :right)
     }
 }
 
@@ -96,22 +103,22 @@ task Time (g) {
 ;; The level in small, with the view, the pingus, the entrances and
 ;; exits. A click (or a drag) on it moves the view.
 task SmallMap (g) {
-    pin r = [x=5, y=H-105, w=175, h=100]
-    val ent = res_surface("core/misc/smallmap_entrance")
-    val ext = res_surface("core/misc/smallmap_exit")
+    pin r = [x=5, y=pg.H-105, w=175, h=100]
+    val ent = eng.res_surface("core/misc/smallmap_entrance")
+    val ext = eng.res_surface("core/misc/smallmap_exit")
     val ew, eh = sdl.size(ent)
     val xw, xh = sdl.size(ext)
     val func cam_to (x, y) {
-        set CAM.x = (((x - r.x) * g.w) // r.w) - (W//2)
-        set CAM.y = (((y - r.y) * g.h) // r.h) - (H//2)
-        cam_clamp(g)
+        set eng.CAM.x = (((x - r.x) * g.w) // r.w) - (pg.W//2)
+        set eng.CAM.y = (((y - r.y) * g.h) // r.h) - (pg.H//2)
+        playfield.cam_clamp(g)
     }
     par {
         loop {
-            val e = await :mouse.button.dn until (it.button == :left) && inside(r, it.x, it.y)
+            val e = await :mouse.button.dn until (it.button == :left) && eng.inside(r, it.x, it.y)
             cam_to(e.x, e.y)
             watching :mouse.button.up {
-                loop m on :mouse.motion until inside(r, m.x, m.y) {
+                loop m on :mouse.motion until eng.inside(r, m.x, m.y) {
                     cam_to(m.x, m.y)
                 }
             }
@@ -127,9 +134,9 @@ task SmallMap (g) {
                 }
             }
             ;; the view
-            val vw = math.min(r.w, (W*r.w)//g.w)
-            val vh = math.min(r.h, (H*r.h)//g.h)
-            sdl.rect(0x00FF00FF, r.x + ((CAM.x*r.w)//g.w), r.y + ((CAM.y*r.h)//g.h), vw, vh)
+            val vw = math.min(r.w, (pg.W*r.w)//g.w)
+            val vh = math.min(r.h, (pg.H*r.h)//g.h)
+            sdl.rect(0x00FF00FF, r.x + ((eng.CAM.x*r.w)//g.w), r.y + ((eng.CAM.y*r.h)//g.h), vw, vh)
             ;; the pingus
             loop _, t in g.pingus {
                 val q = t.pub
@@ -147,64 +154,66 @@ task SmallMap (g) {
 ;; of the first. A case of the study: a state machine with no state
 ;; variable, only a loop and a timeout.
 task Armageddon (g) {
-    pin r = [x=W-44, y=H-65, w=38, h=60]
+    pin r = [x=pg.W-44, y=pg.H-65, w=38, h=60]
     pin pos = [x=r.x+19, y=r.y+30]
-    spawn Sprite("core/buttons/hbuttonbgb", r)
+    spawn eng.Sprite("core/buttons/hbuttonbgb", r)
     do {
-        spawn Sprite("core/buttons/armageddon_anim", pos, [anchor=:center, still=true, frame=7])
+        spawn eng.Sprite("core/buttons/armageddon_anim", pos, [anchor=:center, still=true, frame=7])
         loop {
-            await Click(r)
+            await eng.Click(r)
             watching 1s {
-                await Click(r)
+                await eng.Click(r)
                 break
             }
         }
     }
-    spawn Sprite("core/buttons/armageddon_anim", pos, [anchor=:center])
+    spawn eng.Sprite("core/buttons/armageddon_anim", pos, [anchor=:center])
     emit @:parent :game.armageddon
     await(false)
 }
 
 ;; Fast forward: on while the button is pressed.
 task FastForward (g) {
-    pin r = [x=W-84, y=H-65, w=38, h=60]
+    pin r = [x=pg.W-84, y=pg.H-65, w=38, h=60]
     pin pos = [x=r.x+19, y=r.y+30]
     spawn {
         loop {
             watching :game.ff.on {
-                spawn Sprite("core/buttons/hbuttonbgb", r)
-                await :mouse.button.dn until (it.button == :left) && inside(r, it.x, it.y)
+                spawn eng.Sprite("core/buttons/hbuttonbgb", r)
+                await :mouse.button.dn until (it.button == :left) && eng.inside(r, it.x, it.y)
                 emit @:parent :game.ff.on
             }
             watching :game.ff.off {
-                spawn Sprite("core/buttons/hbuttonbg", r)
+                spawn eng.Sprite("core/buttons/hbuttonbg", r)
                 await :mouse.button.up until it.button == :left
                 emit @:parent :game.ff.off
             }
         }
     }
-    spawn Sprite("core/buttons/fast_forward", pos, [anchor=:center])
+    spawn eng.Sprite("core/buttons/fast_forward", pos, [anchor=:center])
     await(false)
 }
 
 ;; Pause: shows the state of the pause, and toggles it on click.
 task Pause (g) {
-    pin r = [x=W-124, y=H-65, w=38, h=60]
+    pin r = [x=pg.W-124, y=pg.H-65, w=38, h=60]
     pin pos = [x=r.x+19, y=r.y+30]
     spawn {
         loop {
             watching :game.pause {
-                spawn Sprite("core/buttons/hbuttonbgb", r)
-                await Click(r)
+                spawn eng.Sprite("core/buttons/hbuttonbgb", r)
+                await eng.Click(r)
                 emit @:parent :game.pause
             }
             watching :game.pause {
-                spawn Sprite("core/buttons/hbuttonbg", r)
-                await Click(r)
+                spawn eng.Sprite("core/buttons/hbuttonbg", r)
+                await eng.Click(r)
                 emit @:parent :game.pause
             }
         }
     }
-    spawn Sprite("core/buttons/pause", pos, [anchor=:center])
+    spawn eng.Sprite("core/buttons/pause", pos, [anchor=:center])
     await(false)
 }
+
+[ActionButton=ActionButton, ActionKeys=ActionKeys, Counters=Counters, Time=Time, SmallMap=SmallMap, Armageddon=Armageddon, FastForward=FastForward, Pause=Pause]

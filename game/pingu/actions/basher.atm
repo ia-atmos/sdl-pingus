@@ -1,29 +1,34 @@
 ;; Basher: bashes horizontally, while there is something to bash.
 
+val pg = import "../../../engine/sdl.atm"
+val eng = import "../../../engine/engine.atm"
+val pingu = import "../pingu.atm"
+val ground = import "../../ground.atm"
+
 val BASHER_MIN_HEIGHT = 5
 val BASHER_MAX_HEIGHT = 33
 val BASHER_MAX_DOWN   = 3
 
 func basher_bash (p) {
-    val gfx = res_surface("pingus/common/bash_radius_gfx")
-    val col = res_surface("pingus/common/bash_radius")
+    val gfx = eng.res_surface("pingus/common/bash_radius_gfx")
+    val col = eng.res_surface("pingus/common/bash_radius")
     val w, h = sdl.size(col)
-    ground_remove(gfx, col, trunc(p.x) - (w//2), trunc(p.y) - h + 1)
+    ground.ground_remove(gfx, col, pingu.trunc(p.x) - (w//2), pingu.trunc(p.y) - h + 1)
 }
 
 ;; Something to bash within reach: from 0 to the width of the radius,
 ;; inclusive, as the original.
 func basher_something (p) {
-    val w, h = sdl.size(res_surface("pingus/common/bash_radius"))
+    val w, h = sdl.size(eng.res_surface("pingus/common/bash_radius"))
     iter.any((0, w), \(x) {
-        iter.any((BASHER_MIN_HEIGHT, BASHER_MAX_HEIGHT), \(y) { rel(p, x, y) == GP.ground })
+        iter.any((BASHER_MIN_HEIGHT, BASHER_MAX_HEIGHT), \(y) { pingu.rel(p, x, y) == pg.GP.ground })
     })
 }
 
 ;; One step forward, down up to 3 pixels. False to fall.
 func basher_walk (p) {
     val down = loop i in (0, BASHER_MAX_DOWN) {
-        until rel(p, 0, -i-1) != GP.nothing, i
+        until pingu.rel(p, 0, -i-1) != pg.GP.nothing, i
     }
     if down != nil {
         set p.x += p.dir
@@ -35,25 +40,25 @@ func basher_walk (p) {
 }
 
 task Basher (p, g) {
-    spawn Sprite(pspr(p, "basher"), p, PSPR)
+    spawn eng.Sprite(pingu.pspr(p, "basher"), p, pingu.PSPR)
     basher_bash(p)
     ;; a step every 3 ticks, a bash every 2 steps; with nothing to bash,
     ;; it stops past 60% of its cycle of 12 frames of 100ms (the frame
     ;; comes from the ticks of the loop, as the clock of the original)
     loop i {
-        await Ticks(3)
+        await pingu.Ticks(3)
         val c = 3 * (i + 1)
         if !basher_walk(p) {
             return :faller
         }
-        val px = rel(p, 0, -1)
+        val px = pingu.rel(p, 0, -1)
         ifs {
-            (px == GP.water) || (px == GP.lava) => return :drown
-            px != GP.nothing => {
+            (px == pg.GP.water) || (px == pg.GP.lava) => return :drown
+            px != pg.GP.nothing => {
                 ifs {
-                    (rel(p, 0, 0) == GP.solid) || (rel(p, 0, PINGU.height) == GP.solid) => {
-                        sound "chink"
-                        turn(p)
+                    (pingu.rel(p, 0, 0) == pg.GP.solid) || (pingu.rel(p, 0, pingu.PINGU.height) == pg.GP.solid) => {
+                        eng.sound "chink"
+                        pingu.turn(p)
                         return :walker
                     }
                     basher_something(p) => {
@@ -69,3 +74,5 @@ task Basher (p, g) {
         }
     }
 }
+
+[BASHER_MIN_HEIGHT=BASHER_MIN_HEIGHT, BASHER_MAX_HEIGHT=BASHER_MAX_HEIGHT, BASHER_MAX_DOWN=BASHER_MAX_DOWN, basher_bash=basher_bash, basher_something=basher_something, basher_walk=basher_walk, Basher=Basher]

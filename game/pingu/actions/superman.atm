@@ -1,10 +1,15 @@
 ;; Superman: flies away, up and forward, until it leaves the level.
 
+val eng = import "../../../engine/engine.atm"
+val pingu = import "../pingu.atm"
+
 task Superman (p, g) {
-    spawn Sprite(pspr(p, "superman"), p, PSPR1)
+    spawn eng.Sprite(pingu.pspr(p, "superman"), p, pingu.PSPR1)
     loop on :tick {
         set p.x = (p.x + (40 * 0.025))
         set p.y = (p.y - (200 * 0.025))
         until p.y < -32, :dead
     }
 }
+
+[Superman=Superman]

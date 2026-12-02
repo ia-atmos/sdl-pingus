@@ -4,21 +4,22 @@
 ;;      SDL_ATM_FRAMES=40:25 SDL_ATM_MOUSE="20:dn:400:300:1,21:up:400:300:1" \
 ;;      SDL_ATM_SHOT="10:/tmp/engine.png" ./run.sh tst/engine.atm
 
-import "../engine/engine.atm"
+val pg = import "../engine/sdl.atm"
+val eng = import "../engine/engine.atm"
 
-spawn Wood()
+spawn eng.Wood()
 
-spawn Sprite("pingus/player0/walker/right", [x=100, y=100])
-spawn Sprite("core/misc/logo", [x=W//2, y=20], [anchor=:top_center])
+spawn eng.Sprite("pingus/player0/walker/right", [x=100, y=100])
+spawn eng.Sprite("core/misc/logo", [x=pg.W//2, y=20], [anchor=:top_center])
 
 spawn {
     loop on :draw {
-        text(FONT.chalk_large, "Pingus in Atmos", W//2, 200, :center)
-        text(FONT.pingus_small, "Released: 10/20", 10, 10)
+        eng.text(eng.FONT.chalk_large, "Pingus in Atmos", pg.W//2, 200, :center)
+        eng.text(eng.FONT.pingus_small, "Released: 10/20", 10, 10)
     }
 }
 
-val w, h = res_frame_size("core/start/ok")
+val w, h = eng.res_frame_size("core/start/ok")
 pin r = [x=400-(w//2), y=300-(h//2), w=w, h=h]
-await Button(r, "core/start/ok", "core/start/ok_hover", "core/start/ok_clicked")
+await eng.Button(r, "core/start/ok", "core/start/ok_hover", "core/start/ok_clicked")
 print("clicked")

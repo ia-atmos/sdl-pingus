@@ -1,13 +1,39 @@
-;; The objects of the level, one file each.
+;; The objects of the level, one file each: the tasks of all of them, in
+;; one table.
 
-import "objs/zone.atm"
-import "objs/surface_background.atm"
-import "objs/hotspot.atm"
-import "objs/liquid.atm"
-import "objs/entrance.atm"
-import "objs/exit.atm"
-import "objs/guillotine.atm"
-import "objs/spike.atm"
-import "objs/smasher.atm"
-import "objs/laser_exit.atm"
-import "objs/extra.atm"
+val surface_background = import "objs/surface_background.atm"
+val hotspot = import "objs/hotspot.atm"
+val liquid = import "objs/liquid.atm"
+val entrance = import "objs/entrance.atm"
+val exit = import "objs/exit.atm"
+val guillotine = import "objs/guillotine.atm"
+val spike = import "objs/spike.atm"
+val smasher = import "objs/smasher.atm"
+val laser_exit = import "objs/laser_exit.atm"
+val extra = import "objs/extra.atm"
+
+[
+    SurfaceBackground = surface_background.SurfaceBackground,
+    Hotspot = hotspot.Hotspot,
+    Liquid = liquid.Liquid,
+    Entrance = entrance.Entrance,
+    Exit = exit.Exit,
+    Guillotine = guillotine.Guillotine,
+    Spike = spike.Spike,
+    Smasher = smasher.Smasher,
+    LaserExit = laser_exit.LaserExit,
+    SolidColorBackground = extra.SolidColorBackground,
+    StarfieldBackground = extra.StarfieldBackground,
+    SnowFlake = extra.SnowFlake,
+    SnowGenerator = extra.SnowGenerator,
+    RainDrop = extra.RainDrop,
+    RainGenerator = extra.RainGenerator,
+    FakeExit = extra.FakeExit,
+    Hammer = extra.Hammer,
+    Teleporter = extra.Teleporter,
+    TeleporterTarget = extra.TeleporterTarget,
+    IceBlock = extra.IceBlock,
+    ConveyorBelt = extra.ConveyorBelt,
+    SwitchDoorSwitch = extra.SwitchDoorSwitch,
+    SwitchDoor = extra.SwitchDoor,
+]

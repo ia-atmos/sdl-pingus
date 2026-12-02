@@ -3,57 +3,64 @@
 ;; page. A case of the study: continuation passing, the next page is
 ;; the next iteration.
 
+val pg = import "../engine/sdl.atm"
+val eng = import "../engine/engine.atm"
+val pingu = import "../game/pingu/pingu.atm"
+val common = import "common.atm"
+
 task Story (path) {
-    pin st = data_load(path)
-    spawn Board()
-    music(st.music)
+    pin st = eng.data_load(path)
+    spawn common.Board()
+    eng.music(st.music)
     spawn {
         loop on :draw {
-            text(FONT.chalk_large, tr(st.title), W//2, (H//2) - 200, :center)
+            eng.text(eng.FONT.chalk_large, eng.tr(st.title), pg.W//2, (pg.H//2) - 200, :center)
         }
     }
-    pin nr = board_at("core/misc/next", :right_bottom, -50, -60)
+    pin nr = common.board_at("core/misc/next", :right_bottom, -50, -60)
     par :any {
         loop _, page in st.pages {
             val img = page.surface.image
-            val iw, ih = res_frame_size(img)
+            val iw, ih = eng.res_frame_size(img)
             val all = if page.text ?? :table => string.join(page.text, "") => page.text
-            val txt = break_lines(FONT.chalk_normal, tr(all), 560)
-            spawn Sprite(img, [x=(W//2) - (iw//2), y=(H//2) + 10 - ih])
+            val txt = eng.break_lines(eng.FONT.chalk_normal, eng.tr(all), 560)
+            spawn eng.Sprite(img, [x=(pg.W//2) - (iw//2), y=(pg.H//2) + 10 - ih])
             ;; the text, letter by letter, until it is all there or the
             ;; player wants it all
             pin shown = [n=0, t=0]
             spawn {
                 loop on :draw {
                     if shown.n > 0 {
-                        text(FONT.chalk_normal, string.sub(txt, 0, shown.n - 1), (W//2) - 280, (H//2) + 35)
+                        eng.text(eng.FONT.chalk_normal, string.sub(txt, 0, shown.n - 1), (pg.W//2) - 280, (pg.H//2) + 35)
                     }
                 }
             }
             par :any {
                 loop us on :clock {
                     set shown.t += us / 1000
-                    set shown.n = math.min(#txt, trunc(shown.t * 0.02))
+                    set shown.n = math.min(#txt, pingu.trunc(shown.t * 0.02))
                     until shown.n >= #txt
                 }
             } with {
-                await Button(nr, "core/misc/next", "core/misc/next_hover", "core/misc/next")
+                await eng.Button(nr, "core/misc/next", "core/misc/next_hover", "core/misc/next")
             } with {
                 await :key.dn until X.in(it.key, ["F", "Space", "Return"])
             }
             set shown.n = #txt
             par :any {
-                await Button(nr, "core/misc/next", "core/misc/next_hover", "core/misc/next")
+                await eng.Button(nr, "core/misc/next", "core/misc/next_hover", "core/misc/next")
             } with {
                 await :key.dn until X.in(it.key, ["F", "Space", "Return"])
             }
         }
         true
     } with {
-        await LabelButton(tr("skip"), W - 60, H - 30)
+        await common.LabelButton(eng.tr("skip"), pg.W - 60, pg.H - 30)
         true
     } with {
-        await Key("Escape")
+        await common.Key("Escape")
         false
     }
 }
+
+[Story=Story]

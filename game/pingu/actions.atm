@@ -1,38 +1,39 @@
 ;; The actions of a pingu, one file each, and the table that maps the
 ;; tag of an action to its task.
 
-import "actions/angel.atm"
-import "actions/basher.atm"
-import "actions/blocker.atm"
-import "actions/boarder.atm"
-import "actions/bomber.atm"
-import "actions/bridger.atm"
-import "actions/climber.atm"
-import "actions/dead.atm"
-import "actions/digger.atm"
-import "actions/drown.atm"
-import "actions/exiter.atm"
-import "actions/faller.atm"
-import "actions/floater.atm"
-import "actions/jumper.atm"
-import "actions/laserkill.atm"
-import "actions/miner.atm"
-import "actions/slider.atm"
-import "actions/smashed.atm"
-import "actions/splashed.atm"
-import "actions/superman.atm"
-import "actions/waiter.atm"
-import "actions/walker.atm"
+val pingu = import "pingu.atm"
+val angel = import "actions/angel.atm"
+val basher = import "actions/basher.atm"
+val blocker = import "actions/blocker.atm"
+val boarder = import "actions/boarder.atm"
+val bomber = import "actions/bomber.atm"
+val bridger = import "actions/bridger.atm"
+val climber = import "actions/climber.atm"
+val dead = import "actions/dead.atm"
+val digger = import "actions/digger.atm"
+val drown = import "actions/drown.atm"
+val exiter = import "actions/exiter.atm"
+val faller = import "actions/faller.atm"
+val floater = import "actions/floater.atm"
+val jumper = import "actions/jumper.atm"
+val laserkill = import "actions/laserkill.atm"
+val miner = import "actions/miner.atm"
+val slider = import "actions/slider.atm"
+val smashed = import "actions/smashed.atm"
+val splashed = import "actions/splashed.atm"
+val superman = import "actions/superman.atm"
+val waiter = import "actions/waiter.atm"
+val walker = import "actions/walker.atm"
 
-;; the table is pinned in pingu.atm, before the tasks exist: they are
+;; the table is pinned in pingu.atm, which the actions import: they are
 ;; its fields
 loop k, v in [
-    angel = Angel, basher = Basher, blocker = Blocker, boarder = Boarder, bomber = Bomber,
-    bridger = Bridger, climber = Climber, dead = Dead, digger = Digger,
-    drown = Drown, exiter = Exiter, faller = Faller, floater = Floater,
-    jumper = Jumper, laserkill = Laserkill, miner = Miner,
-    slider = Slider, smashed = Smashed, splashed = Splashed, superman = Superman,
-    waiter = Waiter, walker = Walker,
+    angel = angel.Angel, basher = basher.Basher, blocker = blocker.Blocker, boarder = boarder.Boarder, bomber = bomber.Bomber,
+    bridger = bridger.Bridger, climber = climber.Climber, dead = dead.Dead, digger = digger.Digger,
+    drown = drown.Drown, exiter = exiter.Exiter, faller = faller.Faller, floater = floater.Floater,
+    jumper = jumper.Jumper, laserkill = laserkill.Laserkill, miner = miner.Miner,
+    slider = slider.Slider, smashed = smashed.Smashed, splashed = splashed.Splashed, superman = superman.Superman,
+    waiter = waiter.Waiter, walker = walker.Walker,
 ] {
-    set ACTIONS@k = v
+    set pingu.ACTIONS@k = v
 }

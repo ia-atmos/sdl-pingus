@@ -1,13 +1,18 @@
 ;; Jumper: jumps forward, or off the wall if it was climbing.
 
+val eng = import "../../../engine/engine.atm"
+val pingu = import "../pingu.atm"
+
 task Jumper (p, g, prev) {
-    spawn Sprite(pspr(p, "jumper"), p, PSPR)
+    spawn eng.Sprite(pingu.pspr(p, "jumper"), p, pingu.PSPR)
     await :tick
     if prev == :climber {
-        turn(p)
+        pingu.turn(p)
     }
-    set p.vx = vel(p.vx + (4.58 * p.dir))
-    set p.vy = vel(p.vy - (4.58))
+    set p.vx = pingu.vel(p.vx + (4.58 * p.dir))
+    set p.vy = pingu.vel(p.vy - (4.58))
     set p.y -= 1
     :faller
 }
+
+[Jumper=Jumper]

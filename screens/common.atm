@@ -1,22 +1,26 @@
 ;; What the screens share: the blackboard, its buttons, and the saved
 ;; progress.
 
+val pg = import "../engine/sdl.atm"
+val eng = import "../engine/engine.atm"
+
 ;; The blackboard in the middle of the screen, as a rectangle.
+
 pin BOARD = do {
-    val w, h = res_frame_size("core/menu/blackboard")
-    [x=(W-w)//2, y=(H-h)//2, w=w, h=h]
+    val w, h = eng.res_frame_size("core/menu/blackboard")
+    [x=(pg.W-w)//2, y=(pg.H-h)//2, w=w, h=h]
 }
 
 ;; Board(): the wood and the blackboard, forever.
 task Board () {
-    spawn Wood()
-    await Sprite("core/menu/blackboard", BOARD)
+    spawn eng.Wood()
+    await eng.Sprite("core/menu/blackboard", BOARD)
 }
 
 ;; A rectangle of the size of a resource, at a corner of the board:
 ;; `dx,dy` from the corner `:left_bottom` or `:right_bottom`.
 func board_at (name, corner, dx, dy) {
-    val w, h = res_frame_size(name)
+    val w, h = eng.res_frame_size(name)
     val x = if corner == :left_bottom => BOARD.x + dx => BOARD.x + BOARD.w + dx - w
     [x=x, y=BOARD.y + BOARD.h + dy - h, w=w, h=h]
 }
@@ -26,35 +30,35 @@ pin OK_R = board_at("core/start/ok",   :right_bottom, -50, -60)
 pin BACK_R = board_at("core/start/back", :left_bottom,   70, -2)
 
 task Ok () {
-    await Button(OK_R, "core/start/ok", "core/start/ok_hover", "core/start/ok_clicked")
+    await eng.Button(OK_R, "core/start/ok", "core/start/ok_hover", "core/start/ok_clicked")
 }
 
 task Back () {
-    await Button(BACK_R, "core/start/back", "core/start/back_hover", "core/start/back_clicked")
+    await eng.Button(BACK_R, "core/start/back", "core/start/back_hover", "core/start/back_clicked")
 }
 
 ;; Label(r, s): a text with a label under `r`, forever.
 task Label (s, x, y, f) {
     loop on :draw {
-        text(f || FONT.chalk_normal, s, x, y, :center)
+        eng.text(f || eng.FONT.chalk_normal, s, x, y, :center)
     }
 }
 
 ;; LabelButton(s, x, y): a text that is a button, at the top left `x,y`.
 task LabelButton (s, x, y) {
-    val f = FONT.chalk_small
-    pin r = [x=x, y=y, w=text_width(f, s), h=16]
+    val f = eng.FONT.chalk_small
+    pin r = [x=x, y=y, w=eng.text_width(f, s), h=16]
     par :any {
-        await Click(r)
+        await eng.Click(r)
     } with {
         loop {
-            await :mouse.motion until inside(r, it.x, it.y)
-            sound "tick"
-            await :mouse.motion until !inside(r, it.x, it.y)
+            await :mouse.motion until eng.inside(r, it.x, it.y)
+            eng.sound "tick"
+            await :mouse.motion until !eng.inside(r, it.x, it.y)
         }
     } with {
         loop on :draw {
-            text(f, s, x, y)
+            eng.text(f, s, x, y)
         }
     }
 }
@@ -112,7 +116,7 @@ func level_solved (path) {
 ;; The index of the levels that the game supports (see tools/convert.py).
 pin LEVELS_OK = do {
     val t = []
-    pin idx = data_load("data/levels.atm")
+    pin idx = eng.data_load("data/levels.atm")
     loop i in #idx {
         val l = idx@i
         if l.ok {
@@ -121,3 +125,5 @@ pin LEVELS_OK = do {
     }
     t
 }
+
+[BOARD=BOARD, Board=Board, board_at=board_at, OK_R=OK_R, BACK_R=BACK_R, Ok=Ok, Back=Back, Label=Label, LabelButton=LabelButton, Key=Key, SAVE_PATH=SAVE_PATH, save_load=save_load, SAVE=SAVE, save=save, level_store=level_store, level_solved=level_solved, LEVELS_OK=LEVELS_OK]

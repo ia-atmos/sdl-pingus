@@ -1,8 +1,12 @@
 ;; SurfaceBackground: a tiled image behind the level, which moves with
 ;; a parallax and may scroll by itself. A color may cover it.
 
+val pg = import "../../engine/sdl.atm"
+val eng = import "../../engine/engine.atm"
+val pingu = import "../pingu/pingu.atm"
+
 task SurfaceBackground (g, o) {
-    val img = res_surface(o.surface.image, o.surface.modifier)
+    val img = eng.res_surface(o.surface.image, o.surface.modifier)
     val w, h = sdl.size(img)
     val para_x = if o.para_x == nil => 0.5 => o.para_x
     val para_y = if o.para_y == nil => 0.5 => o.para_y
@@ -10,8 +14,8 @@ task SurfaceBackground (g, o) {
     val sy = o.scroll_y || 0
     val color = ifs {
         o.colori => (o.colori@0 << 24) | (o.colori@1 << 16) | (o.colori@2 << 8) | o.colori@3
-        o.color  => (trunc(o.color@0*255) << 24) | (trunc(o.color@1*255) << 16) |
-                    (trunc(o.color@2*255) << 8)  |  trunc(o.color@3*255)
+        o.color  => (pingu.trunc(o.color@0*255) << 24) | (pingu.trunc(o.color@1*255) << 16) |
+                    (pingu.trunc(o.color@2*255) << 8)  |  pingu.trunc(o.color@3*255)
         else     => 0
     }
 
@@ -40,23 +44,25 @@ task SurfaceBackground (g, o) {
     }
 
     loop on :draw {
-        var x0 = trunc((-CAM.x * para_x) + scroll.x) % w
-        var y0 = trunc((-CAM.y * para_y) + scroll.y) % h
+        var x0 = pingu.trunc((-eng.CAM.x * para_x) + scroll.x) % w
+        var y0 = pingu.trunc((-eng.CAM.y * para_y) + scroll.y) % h
         if x0 > 0 { set x0 -= w }
         if y0 > 0 { set y0 -= h }
         var y = y0
         loop {
-            while y < H
+            while y < pg.H
             var x = x0
             loop {
-                while x < W
+                while x < pg.W
                 sdl.draw(img, x, y)
                 set x += w
             }
             set y += h
         }
         if (color & 0xFF) > 0 {
-            sdl.fill(color, 0, 0, W, H)
+            sdl.fill(color, 0, 0, pg.W, pg.H)
         }
     }
 }
+
+[SurfaceBackground=SurfaceBackground]

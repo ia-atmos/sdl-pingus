@@ -9,6 +9,10 @@
 ;; of 32 pixels. The renderer of the original (sdl or opengl) has no
 ;; counterpart here: the port has one renderer.
 
+val pg = import "../engine/sdl.atm"
+val eng = import "../engine/engine.atm"
+val common = import "common.atm"
+
 pin LANG_NAMES = [
     en="English", ast="Asturian", bg="Bulgarian", ca="Catalan", cs="Czech",
     da="Danish", de="German", eo="Esperanto", es="Spanish", fi="Finnish",
@@ -21,28 +25,28 @@ pin LANG_NAMES = [
 pin RESOLUTIONS = ["800x600", "1024x768", "1280x960", "1280x720", "1600x900", "1920x1080"]
 
 func options_apply () {
-    val o = OPTIONS
+    val o = eng.OPTIONS
     sdl.volume((o.master * o.sound) / 10000.0, (o.master * o.music) / 10000.0)
-    lang_set(o.lang)
+    eng.lang_set(o.lang)
     pin r = string.split(o.resolution, "x")
     ;; the cursor of the system is shown unless the game draws its own
-    sdl.display(o.fullscreen, tonumber(r@0) || W, tonumber(r@1) || H, o.grab, !o.cursor)
+    sdl.display(o.fullscreen, tonumber(r@0) || pg.W, tonumber(r@1) || pg.H, o.grab, !o.cursor)
 }
 
 ;; the saved options over the defaults, if of the same type (the saves of
 ;; the first version had `sound` and `music` as booleans)
-loop k, v in (SAVE.options || []) {
-    if type(v) == type(OPTIONS@k) {
-        set OPTIONS@k = v
+loop k, v in (common.SAVE.options || []) {
+    if type(v) == type(eng.OPTIONS@k) {
+        set eng.OPTIONS@k = v
     }
 }
-set SAVE.options = OPTIONS
+set common.SAVE.options = eng.OPTIONS
 options_apply()
 
 func option_set (key, v) {
-    set OPTIONS@key = v
+    set eng.OPTIONS@key = v
     options_apply()
-    save()
+    common.save()
     emit @:global :options [key=key]
 }
 
@@ -54,18 +58,18 @@ func option_at (col, row) {
 ;; CheckBox(key, s, col, row): a box, and its label at its right.
 task CheckBox (key, s, col, row) {
     pin r = option_at(col, row)
-    val yes = res_surface("core/menu/checkbox_marked_small")
-    val no  = res_surface("core/menu/checkbox_small")
+    val yes = eng.res_surface("core/menu/checkbox_marked_small")
+    val no  = eng.res_surface("core/menu/checkbox_small")
     pin box = [x=r.x, y=r.y, w=32, h=32]
     par {
         loop {
-            await Click(box)
-            option_set(key, !OPTIONS@key)
+            await eng.Click(box)
+            option_set(key, !eng.OPTIONS@key)
         }
     } with {
         loop on :draw {
-            sdl.draw(if OPTIONS@key => yes => no, r.x, r.y)
-            text(FONT.chalk_normal, tr(s), r.x + 40, r.y)
+            sdl.draw(if eng.OPTIONS@key => yes => no, r.x, r.y)
+            eng.text(eng.FONT.chalk_normal, eng.tr(s), r.x + 40, r.y)
         }
     }
 }
@@ -78,21 +82,21 @@ task ChoiceBox (key, s, choices, col, row, names) {
     pin box = [x=r.x + 140, y=r.y, w=r.w - 140, h=r.h]
     par {
         loop {
-            val e = await :mouse.button.dn until (it.button == :left) && inside(box, it.x, it.y)
+            val e = await :mouse.button.dn until (it.button == :left) && eng.inside(box, it.x, it.y)
             val i = loop i, c in choices {
-                until c == OPTIONS@key, i
+                until c == eng.OPTIONS@key, i
             } || 0
             val d = if (e.x - box.x) > (box.w // 2) => 1 => (#choices - 1)
             option_set(key, choices@((i + d) % #choices))
         }
     } with {
         loop on :draw {
-            val f = FONT.chalk_normal
-            text(f, tr(s), r.x, r.y)
-            text(f, "<", box.x, box.y)
-            text(f, ">", box.x + box.w, box.y, :right)
-            val v = OPTIONS@key
-            text(f, (names && names@v) || v, box.x + (box.w // 2), box.y, :center)
+            val f = eng.FONT.chalk_normal
+            eng.text(f, eng.tr(s), r.x, r.y)
+            eng.text(f, "<", box.x, box.y)
+            eng.text(f, ">", box.x + box.w, box.y, :right)
+            val v = eng.OPTIONS@key
+            eng.text(f, (names && names@v) || v, box.x + (box.w // 2), box.y, :center)
         }
     }
 }
@@ -109,12 +113,12 @@ task SliderBox (key, s, col, row) {
     }
     par {
         loop {
-            val e = await :mouse.button.dn until (it.button == :left) && inside(box, it.x, it.y)
+            val e = await :mouse.button.dn until (it.button == :left) && eng.inside(box, it.x, it.y)
             option_set(key, value(e.x))
             watching :mouse.button.up until it.button == :left {
                 loop m on :mouse.motion {
                     val v = value(m.x)
-                    if v != OPTIONS@key {
+                    if v != eng.OPTIONS@key {
                         option_set(key, v)
                     }
                 }
@@ -122,29 +126,29 @@ task SliderBox (key, s, col, row) {
         }
     } with {
         loop on :draw {
-            val f = FONT.chalk_normal
-            val n = OPTIONS@key // (100 // STEPS)
-            text(f, tr(s), r.x, r.y)
+            val f = eng.FONT.chalk_normal
+            val n = eng.OPTIONS@key // (100 // STEPS)
+            eng.text(f, eng.tr(s), r.x, r.y)
             if n == 0 {
-                text(f, tr("off"), box.x + (box.w // 2), box.y, :center)
+                eng.text(f, eng.tr("off"), box.x + (box.w // 2), box.y, :center)
             } else {
                 loop i in (0, n) {
-                    text(f, "|", box.x + ((i * (box.w - 12)) // STEPS) + 6, box.y)
+                    eng.text(f, "|", box.x + ((i * (box.w - 12)) // STEPS) + 6, box.y)
                 }
             }
-            text(f, "[", box.x, box.y)
-            text(f, "]", box.x + box.w, box.y, :right)
+            eng.text(f, "[", box.x, box.y)
+            eng.text(f, "]", box.x + box.w, box.y, :right)
         }
     }
 }
 
 task Options () {
-    spawn Wood()
-    spawn Board()
+    spawn eng.Wood()
+    spawn common.Board()
     spawn {
         loop on :draw {
-            text(FONT.chalk_large, tr("Option Menu"), W // 2, (H // 2) - 240, :center)
-            text(FONT.chalk_normal, tr("Close"), (W // 2) + 245 + 30, (H // 2) + 150 - 20, :center)
+            eng.text(eng.FONT.chalk_large, eng.tr("Option Menu"), pg.W // 2, (pg.H // 2) - 240, :center)
+            eng.text(eng.FONT.chalk_normal, eng.tr("Close"), (pg.W // 2) + 245 + 30, (pg.H // 2) + 150 - 20, :center)
         }
     }
     spawn CheckBox(:fullscreen, "Fullscreen",          0, 0)
@@ -155,21 +159,21 @@ task Options () {
     spawn CheckBox(:fps,        "Print FPS",           0, 7)
     spawn ChoiceBox(:resolution, "Resolution:", RESOLUTIONS, 1, 0)
     ;; the languages in the order of their names, as the original
-    pin ls = langs()
+    pin ls = eng.langs()
     vector.sort(ls, \(a, b) { (LANG_NAMES@a || a) < (LANG_NAMES@b || b) })
     spawn ChoiceBox(:lang,       "Language:",   ls,          1, 3, LANG_NAMES)
     spawn SliderBox(:master, "Master Volume:", 1, 5)
     spawn SliderBox(:sound,  "Sound Volume:",  1, 6)
     spawn SliderBox(:music,  "Music Volume:",  1, 7)
     pin ok = do {
-        val w, h = res_frame_size("core/start/ok")
-        [x=(W // 2) + 245, y=(H // 2) + 150, w=w, h=h]
+        val w, h = eng.res_frame_size("core/start/ok")
+        [x=(pg.W // 2) + 245, y=(pg.H // 2) + 150, w=w, h=h]
     }
     par :any {
-        await Button(ok, "core/start/ok", "core/start/ok_hover", "core/start/ok_clicked")
-        sound "yipee"
+        await eng.Button(ok, "core/start/ok", "core/start/ok_hover", "core/start/ok_clicked")
+        eng.sound "yipee"
     } with {
-        await Key("Escape")
+        await common.Key("Escape")
     }
 }
 
@@ -178,9 +182,9 @@ task Options () {
 task Overlay () {
     par {
         loop {
-            if OPTIONS.cursor {
+            if eng.OPTIONS.cursor {
                 watching :options {
-                    await Sprite("core/cursors/animcross", MOUSE)
+                    await eng.Sprite("core/cursors/animcross", eng.MOUSE)
                 }
             } else {
                 await :options
@@ -188,7 +192,7 @@ task Overlay () {
         }
     } with {
         loop {
-            if OPTIONS.fps {
+            if eng.OPTIONS.fps {
                 watching :options {
                     var n, s, odd = 0, "", false
                     par {
@@ -203,7 +207,7 @@ task Overlay () {
                         loop on :draw {
                             set n += 1
                             set odd = !odd
-                            text(FONT.pingus_small, if odd => s => "+ " ++ s ++ " +", W // 2, 35, :center)
+                            eng.text(eng.FONT.pingus_small, if odd => s => "+ " ++ s ++ " +", pg.W // 2, 35, :center)
                         }
                     }
                 }
@@ -213,3 +217,5 @@ task Overlay () {
         }
     }
 }
+
+[LANG_NAMES=LANG_NAMES, RESOLUTIONS=RESOLUTIONS, options_apply=options_apply, option_set=option_set, option_at=option_at, CheckBox=CheckBox, ChoiceBox=ChoiceBox, SliderBox=SliderBox, Options=Options, Overlay=Overlay]

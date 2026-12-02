@@ -13,17 +13,14 @@
 ;; overlay (the cursor of the game, the frames per second) is the last
 ;; branch, so that it draws over all the others.
 
-import "engine/engine.atm"
-import "game/game.atm"
-import "screens/common.atm"
-import "screens/start.atm"
-import "screens/result.atm"
-import "screens/menu.atm"
-import "screens/story.atm"
-import "screens/credits.atm"
-import "screens/levels.atm"
-import "screens/worldmap.atm"
-import "screens/options.atm"
+val eng = import "engine/engine.atm"
+val result = import "screens/result.atm"
+val menu = import "screens/menu.atm"
+val story = import "screens/story.atm"
+val credits = import "screens/credits.atm"
+val levels = import "screens/levels.atm"
+val worldmap = import "screens/worldmap.atm"
+val options = import "screens/options.atm"
 
 if sdl.testing() {
     math.randomseed(0)
@@ -42,31 +39,31 @@ par :any {
         ifs {
             file == nil => {
                 loop {
-                    val opt = await Menu()
+                    val opt = await menu.Menu()
                     match opt {
-                        :story     => await Worldmap("data/worldmaps/tutorial.worldmap.atm")
-                        :credits   => await Credits()
-                        :levelsets => await LevelsetsMenu()
+                        :story     => await worldmap.Worldmap("data/worldmaps/tutorial.worldmap.atm")
+                        :credits   => await credits.Credits()
+                        :levelsets => await levels.LevelsetsMenu()
                         :exit      => break
                     }
                 }
             }
-            ends(file, ".worldmap.atm") => await Worldmap(file)
-            ends(file, ".story.atm")    => await Story(file)
+            ends(file, ".worldmap.atm") => await worldmap.Worldmap(file)
+            ends(file, ".story.atm")    => await story.Story(file)
             ends(file, ".levelset.atm") => do {
-                pin ls = data_load(file)
+                pin ls = eng.data_load(file)
                 set ls.paths = []
                 loop _, l in ls.levels {
                     set ls.paths@+ = "data/levels/" ++ l.filename ++ ".pingus.atm"
                 }
                 loop {
-                    val j = await Levels(ls)
+                    val j = await levels.Levels(ls)
                     until j == nil
-                    await Play(ls.paths@j)
+                    await result.Play(ls.paths@j)
                 }
             }
             else => do {
-                val r = await Play(file)
+                val r = await result.Play(file)
                 if r {
                     print(string.format("saved %d/%d, killed %d, needed %d: %s", r.saved,
                         r.total, r.killed, r.needed, if r.saved >= r.needed => "solved" => "failed"))
@@ -78,12 +75,12 @@ par :any {
     loop {
         await <:go.options || :key.dn [key="F5"]>
         emit :screens.mute [true]
-        await Options()
+        await options.Options()
         emit :screens.mute [false]
     }
 } with {
     ;; on top of all the screens: the cursor of the game, the frames
-    await Overlay()
+    await options.Overlay()
 } with {
     await :quit
 }

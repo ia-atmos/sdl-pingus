@@ -6,7 +6,7 @@
 ;; terminates when an animation that does not loop ends. Its users keep
 ;; no frame counters and no "is finished" flags: they await the sprite.
 
-import "sdl.atm"
+val pg = import "sdl.atm"
 
 ;;; FILES ;;;
 
@@ -116,7 +116,7 @@ func origin (o, w, h) {
 ;; with a modifier. As `Resource::load_surface` of the original.
 func res_surface (name, mod) {
     val d = res_desc(name)
-    val m = MOD@mod || 0
+    val m = pg.MOD@mod || 0
     if d.size || (d.position@0 != 0) || (d.position@1 != 0) ||
        (d.array@0 != 1) || (d.array@1 != 1)
     {
@@ -447,10 +447,12 @@ task Wood () {
     val img = res_surface("core/menu/wood")
     val w, h = sdl.size(img)
     loop on :draw {
-        loop y in (0, H // h) {
-            loop x in (0, W // w) {
+        loop y in (0, pg.H // h) {
+            loop x in (0, pg.W // w) {
                 sdl.draw(img, x*w, y*h)
             }
         }
     }
 }
+
+[file_exists=file_exists, data_load=data_load, dirname=dirname, path_norm=path_norm, DESCS=DESCS, res_desc=res_desc, origin=origin, res_surface=res_surface, CAM=CAM, ZERO=ZERO, look=look, NO_OPTS=NO_OPTS, Sprite=Sprite, res_frame_size=res_frame_size, Image=Image, FONTS_CACHE=FONTS_CACHE, font=font, FONT=FONT, ORIGIN=ORIGIN, text=text, text_width=text_width, break_lines=break_lines, LANG=LANG, tr=tr, lang_set=lang_set, langs=langs, sound=sound, music=music, MOUSE=MOUSE, OPTIONS=OPTIONS, inside=inside, Click=Click, Hover=Hover, Button=Button, Wood=Wood]

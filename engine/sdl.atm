@@ -139,3 +139,10 @@ pin MOD = [
     ROT0 = 0, ROT90 = 1, ROT180 = 2, ROT270 = 3,
     ROT0FLIP = 4, ROT90FLIP = 5, ROT180FLIP = 6, ROT270FLIP = 7,
 ]
+
+;; the module is `pg`, with the size of the screen and the tables of types
+set pg.W = W
+set pg.H = H
+set pg.GP = GP
+set pg.MOD = MOD
+pg

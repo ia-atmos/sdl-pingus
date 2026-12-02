@@ -1,10 +1,15 @@
 ;; Digger: digs down, one radius every 4 ticks (the 4th, 8th, ...).
 
+val pg = import "../../../engine/sdl.atm"
+val eng = import "../../../engine/engine.atm"
+val pingu = import "../pingu.atm"
+val ground = import "../../ground.atm"
+
 func digger_something (p) {
-    match rel(p, 0, -1) {
-        GP.nothing => false
-        GP.solid   => do {
-            sound "chink"
+    match pingu.rel(p, 0, -1) {
+        pg.GP.nothing => false
+        pg.GP.solid   => do {
+            eng.sound "chink"
             false
         }
         else => true
@@ -12,23 +17,23 @@ func digger_something (p) {
 }
 
 func digger_dig (p, final) {
-    val r = res_surface("pingus/common/digger_radius")
-    val gfx = if final => res_surface("pingus/common/digger_radius_final_gfx") =>
-                          res_surface("pingus/common/digger_radius_gfx")
+    val r = eng.res_surface("pingus/common/digger_radius")
+    val gfx = if final => eng.res_surface("pingus/common/digger_radius_final_gfx") =>
+                          eng.res_surface("pingus/common/digger_radius_gfx")
     val col = if final => gfx => r
     val w, h = sdl.size(r)
-    ground_remove(gfx, col, trunc(p.x) - (w//2), trunc(p.y) - h + 2)
-    set p.x = trunc(p.x)
-    set p.y = trunc(p.y) + 1
+    ground.ground_remove(gfx, col, pingu.trunc(p.x) - (w//2), pingu.trunc(p.y) - h + 2)
+    set p.x = pingu.trunc(p.x)
+    set p.y = pingu.trunc(p.y) + 1
 }
 
 task Digger (p, g) {
-    spawn Sprite(pspr(p, "digger/left"), p, PSPR1)
+    spawn eng.Sprite(pingu.pspr(p, "digger/left"), p, pingu.PSPR1)
     loop {
         loop k in 4 {
             await :tick
-            val px = rel(p, 0, -1)
-            if (px == GP.water) || (px == GP.lava) {
+            val px = pingu.rel(p, 0, -1)
+            if (px == pg.GP.water) || (px == pg.GP.lava) {
                 return :drown
             }
             if !digger_something(p) {
@@ -41,3 +46,5 @@ task Digger (p, g) {
         }
     }
 }
+
+[digger_something=digger_something, digger_dig=digger_dig, Digger=Digger]

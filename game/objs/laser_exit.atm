@@ -1,10 +1,12 @@
 ;; LaserExit: burns the pingu that walks into its beam.
 
+val eng = import "../../engine/engine.atm"
+
 task LaserExit (g, o) {
     pin pos = [x=o.position@0, y=o.position@1]
     loop {
         watching :laser.kill {
-            spawn Sprite("traps/laser_exit", pos, [world=true, still=true])
+            spawn eng.Sprite("traps/laser_exit", pos, [world=true, still=true])
             loop on :tick {
                 loop _, t in g.pingus {
                     val q = t.pub
@@ -15,6 +17,8 @@ task LaserExit (g, o) {
                 }
             }
         }
-        await Sprite("traps/laser_exit", pos, [world=true])
+        await eng.Sprite("traps/laser_exit", pos, [world=true])
     }
 }
+
+[LaserExit=LaserExit]

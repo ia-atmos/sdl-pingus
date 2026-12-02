@@ -1,6 +1,10 @@
 ;; Laserkill: burnt by a laser exit.
 
+val eng = import "../../../engine/engine.atm"
+
 task Laserkill (p, g) {
-    await Sprite("other/laser_kill", p, [world=true, turn=true])
+    await eng.Sprite("other/laser_kill", p, [world=true, turn=true])
     :dead
 }
+
+[Laserkill=Laserkill]

@@ -1,9 +1,13 @@
 ;; Blocker: stands, and turns the pingus that reach it.
 
+val pg = import "../../../engine/sdl.atm"
+val eng = import "../../../engine/engine.atm"
+val pingu = import "../pingu.atm"
+
 task Blocker (p, g) {
-    spawn Sprite(pspr(p, "blocker"), p, PSPR)
+    spawn eng.Sprite(pingu.pspr(p, "blocker"), p, pingu.PSPR)
     loop on :tick {
-        if rel(p, 0, -1) == GP.nothing {
+        if pingu.rel(p, 0, -1) == pg.GP.nothing {
             return :faller
         }
         loop _, t in g.pingus {
@@ -16,3 +20,5 @@ task Blocker (p, g) {
         }
     }
 }
+
+[Blocker=Blocker]

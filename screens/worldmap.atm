@@ -5,10 +5,20 @@
 ;; story, or to leave); the worldmap plays it, and shows the view again.
 ;; The pingu is in the node of `SAVE.worldmaps@name`.
 
+val pg = import "../engine/sdl.atm"
+val eng = import "../engine/engine.atm"
+val pingu = import "../game/pingu/pingu.atm"
+val level = import "../game/level.atm"
+val common = import "common.atm"
+val result = import "result.atm"
+val story = import "story.atm"
+val credits = import "credits.atm"
+
 ;; The graph of a worldmap: nodes by name, and their neighbors with the
 ;; points of the paths between them.
+
 func wm_load (path) {
-    val wm = data_load(path)
+    val wm = eng.data_load(path)
     val nodes = []
     loop _, n in wm.graph.nodes {
         set nodes@(n.dot.name) = [
@@ -42,7 +52,7 @@ func wm_load (path) {
 }
 
 func wm_solved (n) {
-    n.level && level_solved(n.level)
+    n.level && common.level_solved(n.level)
 }
 
 ;; A node is open: the first one, a solved one, or a neighbor of a
@@ -88,11 +98,11 @@ func wm_path (wm, a, b) {
 ;; original): with a fraction, each drawing truncated its own position,
 ;; and what was partly out of the screen moved a pixel apart.
 func wm_cam (wm, x, y) {
-    val px, py = trunc(x), trunc(y)
-    set CAM.x = if wm.head.width < W => -((W - wm.head.width) // 2) =>
-        math.max(0, math.min(wm.head.width - W, px - (W//2)))
-    set CAM.y = if wm.head.height < H => -((H - wm.head.height) // 2) =>
-        math.max(0, math.min(wm.head.height - H, py - (H//2)))
+    val px, py = pingu.trunc(x), pingu.trunc(y)
+    set eng.CAM.x = if wm.head.width < pg.W => -((pg.W - wm.head.width) // 2) =>
+        math.max(0, math.min(wm.head.width - pg.W, px - (pg.W//2)))
+    set eng.CAM.y = if wm.head.height < pg.H => -((pg.H - wm.head.height) // 2) =>
+        math.max(0, math.min(wm.head.height - pg.H, py - (pg.H//2)))
 }
 
 ;; The pingu of the worldmap: walks to the target of the player, one
@@ -118,7 +128,7 @@ task WmPingu (wm, me) {
     loop {
         ;; standing
         watching :wm.go {
-            await Sprite("core/worldmap/pingus_standing", pos, [cam=true, anchor=:bottom_center])
+            await eng.Sprite("core/worldmap/pingus_standing", pos, [cam=true, anchor=:bottom_center])
         }
         ;; walking to the target, which may change on the way
         loop {
@@ -133,7 +143,7 @@ task WmPingu (wm, me) {
                 val len = math.max(1, math.sqrt(((b.x-a.x)*(b.x-a.x)) + ((b.y-a.y)*(b.y-a.y))))
                 set pos.dir = if b.x < a.x => -1 => 1
                 par :any {
-                    await Sprite("core/worldmap/pingus", pos, [cam=true, turn=true, anchor=:bottom_center])
+                    await eng.Sprite("core/worldmap/pingus", pos, [cam=true, turn=true, anchor=:bottom_center])
                 } with {
                     var t = 0.0
                     loop us on :clock {
@@ -147,8 +157,8 @@ task WmPingu (wm, me) {
             set cur = nxt
         }
         set me.at = cur
-        set SAVE.worldmaps@(wm.head.short_name) = cur
-        save()
+        set common.SAVE.worldmaps@(wm.head.short_name) = cur
+        common.save()
     }
 }
 
@@ -157,11 +167,11 @@ task WmPingu (wm, me) {
 ;; `v` (the parent of a task in a pool is the pool, not the view).
 task WmDot (wm, n, v) {
     pin pos = [x=n.x, y=n.y]
-    pin over = \(x, y) { inside([x=n.x-CAM.x-12, y=n.y-CAM.y-12, w=24, h=24], x, y) }
-    val name = if n.level => level_load(n.level).head.levelname => n.name
+    pin over = \(x, y) { eng.inside([x=n.x-eng.CAM.x-12, y=n.y-eng.CAM.y-12, w=24, h=24], x, y) }
+    val name = if n.level => level.level_load(n.level).head.levelname => n.name
     do {
         val open = wm_open(wm, n)
-        val ok = !n.level || LEVELS_OK@(n.level)
+        val ok = !n.level || common.LEVELS_OK@(n.level)
         val img = ifs {
             n.story => "core/worldmap/story_dot"
             !ok || !open => "core/worldmap/dot_invalid"
@@ -169,21 +179,21 @@ task WmDot (wm, n, v) {
             else => "core/worldmap/dot_red"
         }
         do {
-            spawn Sprite(img, pos, [cam=true, anchor=:center])
+            spawn eng.Sprite(img, pos, [cam=true, anchor=:center])
             loop {
                 await :mouse.motion until over(it.x, it.y)
                 watching :mouse.motion until !over(it.x, it.y) {
                     par {
                         if !n.story && open {
-                            await Sprite(img ++ "_hl", pos, [cam=true, anchor=:center])
+                            await eng.Sprite(img ++ "_hl", pos, [cam=true, anchor=:center])
                         } else {
                             if n.story {
-                                await Sprite("core/worldmap/story_dot_highlight", pos, [cam=true, anchor=:center])
+                                await eng.Sprite("core/worldmap/story_dot_highlight", pos, [cam=true, anchor=:center])
                             }
                         }
                     } with {
                         loop on :draw {
-                            text(FONT.chalk_small, if open => tr(name) => "???", n.x - CAM.x, n.y - CAM.y - 40, :center)
+                            eng.text(eng.FONT.chalk_small, if open => eng.tr(name) => "???", n.x - eng.CAM.x, n.y - eng.CAM.y - 40, :center)
                         }
                     } with {
                         loop {
@@ -191,7 +201,7 @@ task WmDot (wm, n, v) {
                             if open && ok {
                                 emit @v :wm.click [node=n.name]
                             } else {
-                                sound "chink"
+                                eng.sound "chink"
                             }
                         }
                     }
@@ -203,12 +213,12 @@ task WmDot (wm, n, v) {
 
 ;; WmView(wm): the worldmap, until the player chooses something.
 task WmView (wm) {
-    pin me = [at = SAVE.worldmaps@(wm.head.short_name) || wm.head.default_node, goal=nil]
+    pin me = [at = common.SAVE.worldmaps@(wm.head.short_name) || wm.head.default_node, goal=nil]
     set me.goal = me.at
     pin ims = tasks()
     loop _, o in wm.objects {
         if o.surface {
-            spawn @ims Sprite(o.surface.image, [x=o.position@0, y=o.position@1], [cam=true])
+            spawn @ims eng.Sprite(o.surface.image, [x=o.position@0, y=o.position@1], [cam=true])
         }
     }
     pin dots = tasks()
@@ -218,35 +228,35 @@ task WmView (wm) {
     spawn WmPingu(wm, me)
     spawn {
         ;; the border of a worldmap smaller than the screen, as the original
-        val bw = math.max(0, (W - wm.head.width) // 2)
-        val bh = math.max(0, (H - wm.head.height) // 2)
+        val bw = math.max(0, (pg.W - wm.head.width) // 2)
+        val bh = math.max(0, (pg.H - wm.head.height) // 2)
         if (bw > 0) || (bh > 0) {
             loop on :draw {
-                sdl.fill(0x000000FF, 0, 0, W, bh)
-                sdl.fill(0x000000FF, 0, H - bh, W, bh)
-                sdl.fill(0x000000FF, 0, bh, bw, H - (2 * bh))
-                sdl.fill(0x000000FF, W - bw, bh, bw, H - (2 * bh))
+                sdl.fill(0x000000FF, 0, 0, pg.W, bh)
+                sdl.fill(0x000000FF, 0, pg.H - bh, pg.W, bh)
+                sdl.fill(0x000000FF, 0, bh, bw, pg.H - (2 * bh))
+                sdl.fill(0x000000FF, pg.W - bw, bh, bw, pg.H - (2 * bh))
             }
         }
     }
     pin lr = do {
-        val w, h = res_frame_size("core/worldmap/leave_button_normal")
-        [x=0, y=H - 37, w=w, h=h]   ;; as the original
+        val w, h = eng.res_frame_size("core/worldmap/leave_button_normal")
+        [x=0, y=pg.H - 37, w=w, h=h]   ;; as the original
     }
     spawn {
         loop on :draw {
-            text(FONT.chalk_large, tr(wm.head.name), W//2, 10, :center)
+            eng.text(eng.FONT.chalk_large, eng.tr(wm.head.name), pg.W//2, 10, :center)
         }
     }
     par :any {
-        await Button(lr, "core/worldmap/leave_button_normal", "core/worldmap/leave_button_hover",
+        await eng.Button(lr, "core/worldmap/leave_button_normal", "core/worldmap/leave_button_hover",
                          "core/worldmap/leave_button_pressed")
         nil
     } with {
         ;; over the button
-        await Label(tr("Leave?"), 44, H - 25, FONT.chalk_small)
+        await common.Label(eng.tr("Leave?"), 44, pg.H - 25, eng.FONT.chalk_small)
     } with {
-        await Key("Escape")
+        await common.Key("Escape")
         nil
     } with {
         loop {
@@ -263,29 +273,31 @@ task WmView (wm) {
 ;; Worldmap(path): the worldmap, the levels and stories of its dots.
 task Worldmap (path) {
     pin wm = wm_load(path)
-    set SAVE.worldmaps = SAVE.worldmaps || []
-    set SAVE.stories = SAVE.stories || []
-    if wm.intro_story && !SAVE.stories@(wm.intro_story) {
-        await Story("data/" ++ wm.intro_story ++ ".atm")
-        set SAVE.stories@(wm.intro_story) = true
-        save()
+    set common.SAVE.worldmaps = common.SAVE.worldmaps || []
+    set common.SAVE.stories = common.SAVE.stories || []
+    if wm.intro_story && !common.SAVE.stories@(wm.intro_story) {
+        await story.Story("data/" ++ wm.intro_story ++ ".atm")
+        set common.SAVE.stories@(wm.intro_story) = true
+        common.save()
     }
     loop {
-        music(wm.head.music)
+        eng.music(wm.head.music)
         val n = await WmView(wm)
         until n == nil
         if n.level {
             val final = wm_solved(wm.nodes@(wm.head.final_node))
-            await Play(n.level)
+            await result.Play(n.level)
             if !final && wm_solved(wm.nodes@(wm.head.final_node)) && wm.end_story {
-                await Story("data/" ++ wm.end_story ++ ".atm")
-                await Credits()
+                await story.Story("data/" ++ wm.end_story ++ ".atm")
+                await credits.Credits()
             }
         } else {
-            await Story(n.story)
+            await story.Story(n.story)
             if n.credits {
-                await Credits()
+                await credits.Credits()
             }
         }
     }
 }
+
+[wm_load=wm_load, wm_solved=wm_solved, wm_open=wm_open, wm_path=wm_path, wm_cam=wm_cam, WmPingu=WmPingu, WmDot=WmDot, WmView=WmView, Worldmap=Worldmap]

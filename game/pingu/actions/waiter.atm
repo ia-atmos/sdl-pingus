@@ -1,8 +1,13 @@
 ;; Waiter: waits a little after the last brick of a bridge.
 
+val eng = import "../../../engine/engine.atm"
+val pingu = import "../pingu.atm"
+
 task Waiter (p, g) {
-    spawn Sprite(pspr(p, "waiter/left"), p, PSPR1)
+    spawn eng.Sprite(pingu.pspr(p, "waiter/left"), p, pingu.PSPR1)
     ;; a countdown of 2.0 by 0.025 per tick, in `float`: 82 ticks
-    await Ticks(82)
+    await pingu.Ticks(82)
     :walker
 }
+
+[Waiter=Waiter]

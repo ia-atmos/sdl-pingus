@@ -6,12 +6,11 @@
 ;;      LEVEL=data/levels/....pingus.atm ORDERS="t:n:act,..." \
 ;;          ./run.sh -t tools/logic.atm
 
-import "../engine/engine.atm"
-import "../game/game.atm"
+val game = import "../game/game.atm"
 
 test {
     math.randomseed(0)
-    pin g = spawn Game(os.getenv("LEVEL"), os.getenv("ORDERS") || "")
+    pin g = spawn game.Game(os.getenv("LEVEL"), os.getenv("ORDERS") || "")
     var n = 0
     loop {
         until g.ret

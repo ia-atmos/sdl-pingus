@@ -1,42 +1,48 @@
 ;; Start: the level, its goal, and the choice to play it or go back.
 
+val eng = import "../engine/engine.atm"
+val level = import "../game/level.atm"
+val common = import "common.atm"
+
 task Start (lvl) {
     val head = lvl.head
-    val desc = break_lines(FONT.chalk_normal, tr(head.description || ""), 800-200)
-    spawn Board()
-    spawn Label(tr("Play"), OK_R.x + (OK_R.w//2), OK_R.y - 20)
-    spawn Label(tr("Back"), BACK_R.x + (BACK_R.w//2), BACK_R.y)
+    val desc = eng.break_lines(eng.FONT.chalk_normal, eng.tr(head.description || ""), 800-200)
+    spawn common.Board()
+    spawn common.Label(eng.tr("Play"), common.OK_R.x + (common.OK_R.w//2), common.OK_R.y - 20)
+    spawn common.Label(eng.tr("Back"), common.BACK_R.x + (common.BACK_R.w//2), common.BACK_R.y)
     spawn {
-        val b = BOARD
-        val f = FONT.chalk_normal
+        val b = common.BOARD
+        val f = eng.FONT.chalk_normal
         val xl = b.x + 220
         val xr = b.x + b.w - 220
         val y = b.y + b.h - 160
         loop on :draw {
-            text(FONT.chalk_large, tr(head.levelname), b.x + (b.w//2), b.y + 50, :center)
-            text(f, desc, b.x + 70, b.y + 110)
-            text(f, tr("Number of Pingus: "), xl, y)
-            text(f, head.number_of_pingus, xr, y, :right)
-            text(f, tr("Number to Save: "), xl, y + 30)
-            text(f, head.number_to_save, xr, y + 30, :right)
-            text(f, tr("Time: "), xl, y + 60)
-            text(f, time_str(if head.time == nil => -1 => head.time), xr, y + 60, :right)
-            text(FONT.chalk_small, tr("Author: ") ++ (head.author || ""),
+            eng.text(eng.FONT.chalk_large, eng.tr(head.levelname), b.x + (b.w//2), b.y + 50, :center)
+            eng.text(f, desc, b.x + 70, b.y + 110)
+            eng.text(f, eng.tr("Number of Pingus: "), xl, y)
+            eng.text(f, head.number_of_pingus, xr, y, :right)
+            eng.text(f, eng.tr("Number to Save: "), xl, y + 30)
+            eng.text(f, head.number_to_save, xr, y + 30, :right)
+            eng.text(f, eng.tr("Time: "), xl, y + 60)
+            eng.text(f, level.time_str(if head.time == nil => -1 => head.time), xr, y + 60, :right)
+            eng.text(eng.FONT.chalk_small, eng.tr("Author: ") ++ (head.author || ""),
                  b.x + (b.w//2), b.y + b.h - 60, :center)
         }
     }
     par :any {
-        await Ok()
-        sound "yipee"
+        await common.Ok()
+        eng.sound "yipee"
         true
     } with {
-        await Back()
+        await common.Back()
         false
     } with {
         await :key.dn until X.in(it.key, ["P", "F", "Space", "Return"])
         true
     } with {
-        await Key("Escape")
+        await common.Key("Escape")
         false
     }
 }
+
+[Start=Start]

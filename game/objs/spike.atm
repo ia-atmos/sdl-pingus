@@ -2,9 +2,12 @@
 ;; at each tick of its frame 3 (a pingu that walks in then dies too),
 ;; and rests at its frame 13. It is hidden while idle.
 
+val eng = import "../../engine/engine.atm"
+val zones = import "zone.atm"
+
 func spike_kill (g, pos) {
     loop _, t in g.pingus {
-        if in_zone(pos, t.pub, 16-12, 0, 16+12, 32) {
+        if zones.in_zone(pos, t.pub, 16-12, 0, 16+12, 32) {
             emit @t :pingu.set [act=:dead]
         }
     }
@@ -13,9 +16,9 @@ func spike_kill (g, pos) {
 task Spike (g, o) {
     pin pos = [x=o.position@0, y=o.position@1]
     loop {
-        await :tick until zone_any(g, pos, 16-5, 0, 16+5, 32)
+        await :tick until zones.zone_any(g, pos, 16-5, 0, 16+5, 32)
         par :any {
-            await Sprite("traps/spike", pos, [world=true, loop=true])
+            await eng.Sprite("traps/spike", pos, [world=true, loop=true])
         } with {
             await :sprite.frame until it.n == 3
             watching :sprite.frame until it.n == 4 {
@@ -28,3 +31,5 @@ task Spike (g, o) {
         }
     }
 }
+
+[spike_kill=spike_kill, Spike=Spike]

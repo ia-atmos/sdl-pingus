@@ -1,6 +1,13 @@
 ;; Result: how the level went. On success, ok goes on; on failure, the
 ;; player retries or gives up. Returns whether to retry.
 
+val pg = import "../engine/sdl.atm"
+val eng = import "../engine/engine.atm"
+val level = import "../game/level.atm"
+val game = import "../game/game.atm"
+val common = import "common.atm"
+val start = import "start.atm"
+
 func result_message (r) {
     if r.saved >= r.needed {
         ifs {
@@ -23,47 +30,47 @@ func result_message (r) {
 
 task Result (r) {
     val ok = r.saved >= r.needed
-    val msg = tr(result_message(r))
-    val left = if r.limit < 0 => "-" => time_str(math.max(0, r.limit - r.time))
-    spawn Board()
-    music(if ok => "success_1.it" => "pingus-2.it")
+    val msg = eng.tr(result_message(r))
+    val left = if r.limit < 0 => "-" => level.time_str(math.max(0, r.limit - r.time))
+    spawn common.Board()
+    eng.music(if ok => "success_1.it" => "pingus-2.it")
     spawn {
-        val f = FONT.chalk_normal
-        val cx, cy = W//2, H//2
+        val f = eng.FONT.chalk_normal
+        val cx, cy = pg.W//2, pg.H//2
         loop on :draw {
-            text(FONT.chalk_large, tr(r.name), cx, cy - 200, :center)
-            text(FONT.chalk_large, tr(if ok => "Success!" => "Failure!"), cx, cy - 140, :center)
-            text(f, msg, cx, cy - 70, :center)
-            text(f, tr("Saved: "), cx - 100, cy + 10)
-            text(f, r.saved ++ "/" ++ r.needed, cx + 100, cy + 10, :right)
-            text(f, tr("Died: "), cx - 100, cy + 40)
-            text(f, r.killed, cx + 100, cy + 40, :right)
-            text(f, tr("Time left: "), cx - 100, cy + 70)
-            text(f, left, cx + 100, cy + 70, :right)
+            eng.text(eng.FONT.chalk_large, eng.tr(r.name), cx, cy - 200, :center)
+            eng.text(eng.FONT.chalk_large, eng.tr(if ok => "Success!" => "Failure!"), cx, cy - 140, :center)
+            eng.text(f, msg, cx, cy - 70, :center)
+            eng.text(f, eng.tr("Saved: "), cx - 100, cy + 10)
+            eng.text(f, r.saved ++ "/" ++ r.needed, cx + 100, cy + 10, :right)
+            eng.text(f, eng.tr("Died: "), cx - 100, cy + 40)
+            eng.text(f, r.killed, cx + 100, cy + 40, :right)
+            eng.text(f, eng.tr("Time left: "), cx - 100, cy + 70)
+            eng.text(f, left, cx + 100, cy + 70, :right)
         }
     }
     if ok {
         par :any {
-            await Ok()
-            sound "yipee"
+            await common.Ok()
+            eng.sound "yipee"
         } with {
             await :key.dn until X.in(it.key, ["P", "F", "Space", "Return", "Escape"])
         }
         false
     } else {
-        spawn Label(tr("Retry"), OK_R.x + (OK_R.w//2), OK_R.y - 24)
-        spawn Label(tr("Give Up"), BACK_R.x + (BACK_R.w//2), BACK_R.y - 4)
+        spawn common.Label(eng.tr("Retry"), common.OK_R.x + (common.OK_R.w//2), common.OK_R.y - 24)
+        spawn common.Label(eng.tr("Give Up"), common.BACK_R.x + (common.BACK_R.w//2), common.BACK_R.y - 4)
         par :any {
-            await Ok()
+            await common.Ok()
             true
         } with {
-            await Back()
+            await common.Back()
             false
         } with {
             await :key.dn until X.in(it.key, ["P", "F", "Space", "Return"])
             true
         } with {
-            await Key("Escape")
+            await common.Key("Escape")
             false
         }
     }
@@ -72,11 +79,11 @@ task Result (r) {
 ;; Play(path): the start screen, then the game and its result, again
 ;; and again while the player retries. Returns the last result, or nil.
 task Play (path) {
-    pin lvl = level_load(path)
-    if await Start(lvl) {
+    pin lvl = level.level_load(path)
+    if await start.Start(lvl) {
         loop {
-            val r = await Game(path)
-            level_store(path, r)
+            val r = await game.Game(path)
+            common.level_store(path, r)
             val again = await Result(r)
             until !again, r
         }
@@ -84,3 +91,5 @@ task Play (path) {
         nil
     }
 }
+
+[result_message=result_message, Result=Result, Play=Play]

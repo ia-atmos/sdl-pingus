@@ -1,22 +1,27 @@
 ;; Bridger: builds up to 15 bricks, and walks up each one.
 
+val pg = import "../../../engine/sdl.atm"
+val eng = import "../../../engine/engine.atm"
+val pingu = import "../pingu.atm"
+val ground = import "../../ground.atm"
+
 val BRIDGER_BRICKS = 15
 
 ;; The way ahead is free to walk up the bridge.
 func bridger_free (p) {
-    !iter.any((1, 4), \(x) { (rel(p, x, 2) != GP.nothing) || head(p, x, 2) })
+    !iter.any((1, 4), \(x) { (pingu.rel(p, x, 2) != pg.GP.nothing) || pingu.head(p, x, 2) })
 }
 
 func bridger_brick (p, left) {
     if left < 4 {
-        sound "ting"
+        eng.sound "ting"
     }
     if p.dir == 1 {
-        val b = res_surface("other/brick_right")
+        val b = eng.res_surface("other/brick_right")
         val w, h = sdl.size(b)
-        ground_put(b, trunc(p.x + 10 - w), trunc(p.y), GP.bridge)
+        ground.ground_put(b, pingu.trunc(p.x + 10 - w), pingu.trunc(p.y), pg.GP.bridge)
     } else {
-        ground_put(res_surface("other/brick_left"), trunc(p.x - 10), trunc(p.y), GP.bridge)
+        ground.ground_put(eng.res_surface("other/brick_left"), pingu.trunc(p.x - 10), pingu.trunc(p.y), pg.GP.bridge)
     }
 }
 
@@ -39,35 +44,37 @@ task Bridger (p, g) {
     ;; (30 ticks), placed at the frame 7 (tick 14); a step up takes 4
     ;; frames (8 ticks), and is taken at the next tick
     pin off = [x=0, y=0]
-    pin opts = PSPR ++ [off=off]
+    pin opts = pingu.PSPR ++ [off=off]
     set p.bricks = BRIDGER_BRICKS
     bridger_off(off, p)
     loop i {
         do {
-            spawn Sprite(pspr(p, "bridger"), p, opts)
-            await Ticks(14)
+            spawn eng.Sprite(pingu.pspr(p, "bridger"), p, opts)
+            await pingu.Ticks(14)
             if i == BRIDGER_BRICKS {
                 return :waiter
             }
-            if head(p, 0, 2) {
-                turn(p)
+            if pingu.head(p, 0, 2) {
+                pingu.turn(p)
                 return :walker
             }
             bridger_brick(p, BRIDGER_BRICKS - i - 1)
             ;; the brick is placed: one less, as the original counts them
             set p.bricks = BRIDGER_BRICKS - i - 1
             bridger_off(off, p)
-            await Ticks(16)
+            await pingu.Ticks(16)
         }
         do {
-            spawn Sprite(pspr(p, "bridger_walk"), p, opts)
-            await Ticks(9)
+            spawn eng.Sprite(pingu.pspr(p, "bridger_walk"), p, opts)
+            await pingu.Ticks(9)
         }
         if !bridger_free(p) {
-            turn(p)
+            pingu.turn(p)
             return :walker
         }
         set p.x += 4 * p.dir
         set p.y -= 2
     }
 }
+
+[BRIDGER_BRICKS=BRIDGER_BRICKS, bridger_free=bridger_free, bridger_brick=bridger_brick, bridger_off=bridger_off, Bridger=Bridger]

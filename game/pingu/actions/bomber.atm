@@ -3,11 +3,17 @@
 ;; The steps follow the frames of the sprite, which signals them: there
 ;; are no flags of "sound played" or "exploded".
 
+val pg = import "../../../engine/sdl.atm"
+val eng = import "../../../engine/engine.atm"
+val pingu = import "../pingu.atm"
+val ground = import "../../ground.atm"
+val particles = import "../particles.atm"
+
 task Bomber (p, g) {
-    sound("ohno", 0.5)
+    eng.sound("ohno", 0.5)
     ;; the frames of the sprite are the clock: 16 frames of 60ms; the
     ;; pingu dies at the end of the animation
-    pin s = spawn Sprite(pspr(p, "bomber/left"), p, PSPR1)
+    pin s = spawn eng.Sprite(pingu.pspr(p, "bomber/left"), p, pingu.PSPR1)
     par :any {
         await(s)
         :dead
@@ -15,28 +21,30 @@ task Bomber (p, g) {
         ;; it moves, and may drown or splash
         loop on :tick {
             val v = p.vy
-            move(p)
-            val px = rel(p, 0, -1)
+            pingu.move(p)
+            val px = pingu.rel(p, 0, -1)
             ifs {
-                (px == GP.water) || (px == GP.lava) => return :drown
-                (px != GP.nothing) && (v > PINGU.deadly) => return :splashed
+                (px == pg.GP.water) || (px == pg.GP.lava) => return :drown
+                (px != pg.GP.nothing) && (v > pingu.PINGU.deadly) => return :splashed
                 else => nil
             }
         }
     } with {
         await :sprite.frame until it.n == 10
-        sound("plop", 0.5)
+        eng.sound("plop", 0.5)
         await(false)
     } with {
         await :sprite.frame until it.n == 13
         loop in 50 {
-            spawn @(g.particles) PinguParticle(g, trunc(p.x), trunc(p.y) - 5)
+            spawn @(g.particles) particles.PinguParticle(g, pingu.trunc(p.x), pingu.trunc(p.y) - 5)
         }
-        val gfx = res_surface("other/bomber_radius_gfx")
-        val col = res_surface("other/bomber_radius")
+        val gfx = eng.res_surface("other/bomber_radius_gfx")
+        val col = eng.res_surface("other/bomber_radius")
         val w, h = sdl.size(col)
-        ground_remove(gfx, col, trunc(p.x) - (w//2), trunc(p.y) - (w//2) - 16)
-        spawn Sprite(pspr(p, "explo"), p, PSPR1)
+        ground.ground_remove(gfx, col, pingu.trunc(p.x) - (w//2), pingu.trunc(p.y) - (w//2) - 16)
+        spawn eng.Sprite(pingu.pspr(p, "explo"), p, pingu.PSPR1)
         await(false)
     }
 }
+
+[Bomber=Bomber]

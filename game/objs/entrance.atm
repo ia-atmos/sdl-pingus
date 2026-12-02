@@ -3,6 +3,8 @@
 ;; "let's go" sound. As the original, a pingu comes when the time is
 ;; past the last release plus the rate: one every `rate + 1` ticks.
 
+val pingu = import "../pingu/pingu.atm"
+
 task Entrance (g, o) {
     val x, y = o.position@0, o.position@1
     val owner = if (o.owner_id ?? :number) && (o.owner_id >= 0) && (o.owner_id <= 3) =>
@@ -15,14 +17,16 @@ task Entrance (g, o) {
         else   => [1, -1]
     }
     watching :game.armageddon {
-        await Ticks(150)
+        await pingu.Ticks(150)
         loop {
             loop _, d in dirs {
-                if pingu_in(g) {
-                    spawn @(g.pingus) Pingu(g, x, y, d, owner)
+                if pingu.pingu_in(g) {
+                    spawn @(g.pingus) pingu.Pingu(g, x, y, d, owner)
                 }
-                await Ticks(rate + 1)
+                await pingu.Ticks(rate + 1)
             }
         }
     }
 }
+
+[Entrance=Entrance]

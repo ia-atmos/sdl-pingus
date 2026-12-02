@@ -6,14 +6,17 @@
 ;; original). A group is a list of objects. Both are expanded here, so
 ;; that the game only sees the objects it creates.
 
+val eng = import "../engine/engine.atm"
+
 ;; The kinds of objects that the game implements, and the actions.
+
 pin OBJS_KNOWN = [
     :entrance, :exit, :groundpiece, :guillotine, :hotspot, :laser_exit,
     :liquid, :smasher, :spike, :surface_background,
 ]
 
 func level_load (path) {
-    val lvl = data_load(path)
+    val lvl = eng.data_load(path)
     ;; a name in pieces, as `""Crystal-Desert" Temple"` of a level
     val n = lvl.head.levelname
     set lvl.head.levelname = ifs {
@@ -43,7 +46,7 @@ func level_flatten (objs, dx, dy, ov, out) {
             :group => level_flatten(obj.objects, dx, dy, nil, out)
             :prefab => do {
                 val name = string.sub(obj.name, #"prefabs/")
-                pin pf = data_load("data/prefabs/" ++ name ++ ".prefab.atm")
+                pin pf = eng.data_load("data/prefabs/" ++ name ++ ".prefab.atm")
                 val px = (obj.position && obj.position@0) || 0
                 val py = (obj.position && obj.position@1) || 0
                 level_flatten(pf.objects, dx + px, dy + py, obj.overrides, out)
@@ -92,9 +95,11 @@ func level_objects (lvl) {
 ;; The time of the level in ticks of the world (20ms), as a text.
 func time_str (ticks) {
     if ticks < 0 {
-        tr("unlimited")
+        eng.tr("unlimited")
     } else {
         val secs = (ticks * 20) // 1000
         string.format("%2d:%02d", secs // 60, secs % 60)
     }
 }
+
+[OBJS_KNOWN=OBJS_KNOWN, level_load=level_load, level_flatten=level_flatten, OBJ_Z=OBJ_Z, obj_z=obj_z, level_objects=level_objects, time_str=time_str]

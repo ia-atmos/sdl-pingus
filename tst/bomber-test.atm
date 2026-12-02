@@ -11,12 +11,11 @@
 ;; order of the bomber as the level test does (pingu 0 at the tick 250),
 ;; quits with Escape after 800 frames, and checks the result of the game.
 
-import "../engine/engine.atm"
-import "../game/game.atm"
+val game = import "../game/game.atm"
 
 test {
     math.randomseed(0)
-    pin g = spawn Game("data/levels/tutorial/bomber-tutorial2-grumbel.pingus.atm", "250:0:bomber")
+    pin g = spawn game.Game("data/levels/tutorial/bomber-tutorial2-grumbel.pingus.atm", "250:0:bomber")
     loop n in 800 {
         emit @:global (25000)
         emit :frame [n=n+1, us=25000]

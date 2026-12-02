@@ -1,5 +1,10 @@
 ;; Smasher: a weight that falls on the pingus under it.
 
+val pg = import "../../engine/sdl.atm"
+val eng = import "../../engine/engine.atm"
+val ground = import "../ground.atm"
+val particles = import "../pingu/particles.atm"
+
 func smasher_trigger (pos, q) {
     ((q.dir == -1) && (q.x > pos.x+65)  && (q.x < pos.x+85)) ||
     ((q.dir ==  1) && (q.x > pos.x+190) && (q.x < pos.x+210))
@@ -11,21 +16,21 @@ func smasher_any (g, pos) {
 
 task Smasher (g, o) {
     pin pos = [x=o.position@0, y=o.position@1]
-    ground_put(res_surface("traps/smasher_cmap"), pos.x, pos.y, GP.solid)
+    ground.ground_put(eng.res_surface("traps/smasher_cmap"), pos.x, pos.y, pg.GP.solid)
     pin one = [world=true, speed=33, loop=false]
     loop {
         ;; still, until a pingu walks under it
         par :any {
-            await Sprite("traps/smasher", pos, [world=true, still=true])
+            await eng.Sprite("traps/smasher", pos, [world=true, still=true])
         } with {
             await :tick until smasher_any(g, pos)
         }
 
         ;; down, one frame per tick, and it smashes
-        await Sprite("traps/smasher", pos, one)
-        sound "tenton"
+        await eng.Sprite("traps/smasher", pos, one)
+        eng.sound "tenton"
         loop in 20 {
-            spawn @(g.smoke) SmokeParticle(pos.x + 20 + math.random(0, 259), pos.y + 180,
+            spawn @(g.smoke) particles.SmokeParticle(pos.x + 20 + math.random(0, 259), pos.y + 180,
                                             math.random() - 0.5, math.random() - 0.5)
         }
         loop _, t in g.pingus {
@@ -36,6 +41,8 @@ task Smasher (g, o) {
         }
 
         ;; up
-        await Sprite("traps/smasher", pos, one ++ [back=true])
+        await eng.Sprite("traps/smasher", pos, one ++ [back=true])
     }
 }
+
+[smasher_trigger=smasher_trigger, smasher_any=smasher_any, Smasher=Smasher]

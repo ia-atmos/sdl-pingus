@@ -1,15 +1,19 @@
 ;; Slider: slides forward on the belly, slowing down at each tick.
 
+val pg = import "../../../engine/sdl.atm"
+val eng = import "../../../engine/engine.atm"
+val pingu = import "../pingu.atm"
+
 task Slider (p, g) {
-    spawn Sprite(pspr(p, "slider"), p, PSPR)
+    spawn eng.Sprite(pingu.pspr(p, "slider"), p, pingu.PSPR)
     var speed = (10.0)
     loop on :tick {
         var i = 0
         loop {
-            while (i < speed) && (rel(p, 1, 0) == GP.nothing)
+            while (i < speed) && (pingu.rel(p, 1, 0) == pg.GP.nothing)
             set p.x += p.dir
-            if rel(p, 0, -1) == GP.nothing {
-                set p.vx = vel(p.vx + (math.min(speed, 5) * p.dir))
+            if pingu.rel(p, 0, -1) == pg.GP.nothing {
+                set p.vx = pingu.vel(p.vx + (math.min(speed, 5) * p.dir))
                 return :faller
             }
             set i += 1
@@ -20,3 +24,5 @@ task Slider (p, g) {
         }
     }
 }
+
+[Slider=Slider]

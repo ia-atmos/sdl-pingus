@@ -1,6 +1,10 @@
 ;; Hotspot: an image of the level, with no effect on the pingus.
 
+val eng = import "../../engine/engine.atm"
+
 task Hotspot (g, o) {
     pin pos = [x=o.position@0, y=o.position@1]
-    await Sprite(o.surface.image, pos, [world=true])
+    await eng.Sprite(o.surface.image, pos, [world=true])
 }
+
+[Hotspot=Hotspot]

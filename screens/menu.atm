@@ -1,13 +1,19 @@
 ;; Menu: the start menu, with its moving background of icebergs.
 
+val pg = import "../engine/sdl.atm"
+val eng = import "../engine/engine.atm"
+val pingu = import "../game/pingu/pingu.atm"
+val common = import "common.atm"
+
 ;; The layers of the background, which move at their own speeds.
+
 task MenuBackground () {
     pin layers = [
-        [img=res_surface("core/menu/layer1"), y=0,   v=12],
-        [img=res_surface("core/menu/layer2"), y=150, v=25],
-        [img=res_surface("core/menu/layer3"), y=200, v=50],
-        [img=res_surface("core/menu/layer4"), y=429, v=100],
-        [img=res_surface("core/menu/layer5"), y=500, v=200],
+        [img=eng.res_surface("core/menu/layer1"), y=0,   v=12],
+        [img=eng.res_surface("core/menu/layer2"), y=150, v=25],
+        [img=eng.res_surface("core/menu/layer3"), y=200, v=50],
+        [img=eng.res_surface("core/menu/layer4"), y=429, v=100],
+        [img=eng.res_surface("core/menu/layer5"), y=500, v=200],
     ]
     var t = 0
     par {
@@ -17,9 +23,9 @@ task MenuBackground () {
     } with {
         loop on :draw {
             loop _, l in layers {
-                val x = trunc((l.v * t) // 1000000) % W
+                val x = pingu.trunc((l.v * t) // 1000000) % pg.W
                 sdl.draw(l.img, x, l.y)
-                sdl.draw(l.img, x - W, l.y)
+                sdl.draw(l.img, x - pg.W, l.y)
             }
         }
     }
@@ -27,39 +33,39 @@ task MenuBackground () {
 
 ;; MenuButton(x, y, s): a button of the menu, at `x,y` from the center.
 task MenuButton (x, y, s) {
-    val w, h = res_frame_size("core/menu/menuitem")
-    pin r = [x=(W//2) + x - (w//2), y=(H//2) + y - (h//2), w=w, h=h]
-    spawn Sprite("core/menu/menuitem", r)
-    spawn Hover(r, "core/menu/menuitem_highlight", "tick")
+    val w, h = eng.res_frame_size("core/menu/menuitem")
+    pin r = [x=(pg.W//2) + x - (w//2), y=(pg.H//2) + y - (h//2), w=w, h=h]
+    spawn eng.Sprite("core/menu/menuitem", r)
+    spawn eng.Hover(r, "core/menu/menuitem_highlight", "tick")
     spawn {
         loop on :draw {
-            text(FONT.chalk_large, tr(s), r.x + (r.w//2), r.y + (r.h//2) - 28, :center)
+            eng.text(eng.FONT.chalk_large, eng.tr(s), r.x + (r.w//2), r.y + (r.h//2) - 28, :center)
         }
     }
-    await Click(r)
+    await eng.Click(r)
 }
 
 ;; Menu(): returns the choice of the player.
 task Menu () {
     spawn MenuBackground()
-    spawn Sprite("core/misc/logo", [x=W//2, y=20], [anchor=:top_center])
-    music("pingus-1.it")
+    spawn eng.Sprite("core/misc/logo", [x=pg.W//2, y=20], [anchor=:top_center])
+    eng.music("pingus-1.it")
     spawn {
-        val f = FONT.pingus_small
+        val f = eng.FONT.pingus_small
         loop on :draw {
-            text(f, "Pingus in Atmos - Copyright (C) 1998-2011 Ingo Ruhnke <grumbelATgmail.com>\n" ++
+            eng.text(f, "Pingus in Atmos - Copyright (C) 1998-2011 Ingo Ruhnke <grumbelATgmail.com>\n" ++
                     "See the file AUTHORS for a complete list of contributors.\n" ++
                     "Pingus comes with ABSOLUTELY NO WARRANTY. This is free software, and you are\n" ++
                     "welcome to redistribute it under certain conditions; see the file LICENSE for details.\n",
-                 (W//2) - 400 + 25, H - 140)
-            sdl.fill(0x000000FF, 0, H - 26, W, 26)
-            text(f, "..:: F5: options   ::   Escape: back   ::   P: pause   ::   F: fast forward ::..",
-                 W//2, H - 20 - 8, :center)
+                 (pg.W//2) - 400 + 25, pg.H - 140)
+            sdl.fill(0x000000FF, 0, pg.H - 26, pg.W, 26)
+            eng.text(f, "..:: F5: options   ::   Escape: back   ::   P: pause   ::   F: fast forward ::..",
+                 pg.W//2, pg.H - 20 - 8, :center)
         }
     }
     par :any {
         await MenuButton(-125, -20, "Story")
-        sound "letsgo"      ;; as the original (PingusMenu::do_start)
+        eng.sound "letsgo"      ;; as the original (PingusMenu::do_start)
         :story
     } with {
         await MenuButton(125, -20, "Credits")
@@ -76,7 +82,9 @@ task Menu () {
         await MenuButton(0, 120, "Exit")
         :exit
     } with {
-        await Key("Escape")
+        await common.Key("Escape")
         :exit
     }
 }
+
+[MenuBackground=MenuBackground, MenuButton=MenuButton, Menu=Menu]

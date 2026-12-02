@@ -1,25 +1,31 @@
 ;; Climber: climbs a wall up to its end.
 
+val pg = import "../../../engine/sdl.atm"
+val eng = import "../../../engine/engine.atm"
+val pingu = import "../pingu.atm"
+
 task Climber (p, g) {
-    spawn Sprite(pspr(p, "climber"), p, PSPR)
+    spawn eng.Sprite(pingu.pspr(p, "climber"), p, pingu.PSPR)
     loop on :tick {
-        val up = rel(p, 0, 1)
-        if (up == GP.nothing) || (up == GP.bridge) {
-            if rel(p, 1, 1) != GP.nothing {
+        val up = pingu.rel(p, 0, 1)
+        if (up == pg.GP.nothing) || (up == pg.GP.bridge) {
+            if pingu.rel(p, 1, 1) != pg.GP.nothing {
                 set p.y -= 1
             } else {
                 ;; the wall ended: steps over it, or turns to fall
-                if !head(p, p.dir, 1) {
+                if !pingu.head(p, p.dir, 1) {
                     set p.x += p.dir
                     set p.y -= 1
                 } else {
-                    turn(p)
+                    pingu.turn(p)
                 }
                 return :walker
             }
         } else {
-            turn(p)
+            pingu.turn(p)
             return :walker
         }
     }
 }
+
+[Climber=Climber]

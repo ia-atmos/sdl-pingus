@@ -10,3 +10,5 @@ func in_zone (pos, q, x1, y1, x2, y2) {
 func zone_any (g, pos, x1, y1, x2, y2) {
     iter.any(g.pingus, \(t) { in_zone(pos, t.pub, x1, y1, x2, y2) })
 }
+
+[in_zone=in_zone, zone_any=zone_any]
