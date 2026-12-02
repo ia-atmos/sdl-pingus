@@ -2,14 +2,14 @@
 
 val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
-val pingu = import "../pingu.atm"
+val body = import "../body.atm"
 
 task Floater (p, g) {
-    spawn eng.Sprite(pingu.pspr(p, "floater/left"), p, pingu.PSPR1)
+    spawn eng.Sprite(body.pspr(p, "floater/left"), p, body.PSPR1)
     set p.vx = 0.0
     set p.vy = 1.0
     loop on :tick {
-        if pingu.rel(p, 0, -1) == pg.GP.nothing {
+        if body.rel(p, 0, -1) == pg.GP.nothing {
             set p.y += 1
         } else {
             return :walker

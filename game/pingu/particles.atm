@@ -3,7 +3,7 @@
 
 val pg = import "../../engine/gfx.atm"
 val eng = import "../../engine/engine.atm"
-val pingu = import "pingu.atm"
+val body = import "body.atm"
 
 ;; A piece of a pingu, which bounces on the ground.
 
@@ -19,8 +19,8 @@ task PinguParticle (g, x, y) {
 
     loop in 50 + math.random(0, 74) {
         await :tick
-        set vy += pingu.PINGU.gravity
-        loop in pingu.trunc(math.abs(vy)) {
+        set vy += body.PINGU.gravity
+        loop in body.trunc(math.abs(vy)) {
             val s = if vy > 0 => 1 => -1
             set pos.y += s
             if hit() {
@@ -29,7 +29,7 @@ task PinguParticle (g, x, y) {
                 break
             }
         }
-        loop in pingu.trunc(math.abs(vx)) {
+        loop in body.trunc(math.abs(vx)) {
             val s = if vx > 0 => 1 => -1
             set pos.x += s
             if hit() {

@@ -2,12 +2,12 @@
 
 val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
-val pingu = import "../pingu.atm"
+val body = import "../body.atm"
 
 task Blocker (p, g) {
-    spawn eng.Sprite(pingu.pspr(p, "blocker"), p, pingu.PSPR)
+    spawn eng.Sprite(body.pspr(p, "blocker"), p, body.PSPR)
     loop on :tick {
-        if pingu.rel(p, 0, -1) == pg.GP.nothing {
+        if body.rel(p, 0, -1) == pg.GP.nothing {
             return :faller
         }
         loop _, t in g.pingus {

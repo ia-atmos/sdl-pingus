@@ -3,7 +3,7 @@
 
 val pg = import "../../engine/gfx.atm"
 val eng = import "../../engine/engine.atm"
-val pingu = import "../pingu/pingu.atm"
+val body = import "../pingu/body.atm"
 
 task SurfaceBackground (g, o) {
     val img = eng.res_surface(o.surface.image, o.surface.modifier)
@@ -14,8 +14,8 @@ task SurfaceBackground (g, o) {
     val sy = o.scroll_y || 0
     val color = ifs {
         o.colori => (o.colori@0 << 24) | (o.colori@1 << 16) | (o.colori@2 << 8) | o.colori@3
-        o.color  => (pingu.trunc(o.color@0*255) << 24) | (pingu.trunc(o.color@1*255) << 16) |
-                    (pingu.trunc(o.color@2*255) << 8)  |  pingu.trunc(o.color@3*255)
+        o.color  => (body.trunc(o.color@0*255) << 24) | (body.trunc(o.color@1*255) << 16) |
+                    (body.trunc(o.color@2*255) << 8)  |  body.trunc(o.color@3*255)
         else     => 0
     }
 
@@ -44,8 +44,8 @@ task SurfaceBackground (g, o) {
     }
 
     loop on :draw {
-        var x0 = pingu.trunc((-eng.CAM.x * para_x) + scroll.x) % w
-        var y0 = pingu.trunc((-eng.CAM.y * para_y) + scroll.y) % h
+        var x0 = body.trunc((-eng.CAM.x * para_x) + scroll.x) % w
+        var y0 = body.trunc((-eng.CAM.y * para_y) + scroll.y) % h
         if x0 > 0 { set x0 -= w }
         if y0 > 0 { set y0 -= h }
         var y = y0

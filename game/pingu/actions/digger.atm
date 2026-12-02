@@ -2,11 +2,11 @@
 
 val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
-val pingu = import "../pingu.atm"
+val body = import "../body.atm"
 val ground = import "../../ground.atm"
 
 func digger_something (p) {
-    match pingu.rel(p, 0, -1) {
+    match body.rel(p, 0, -1) {
         pg.GP.nothing => false
         pg.GP.solid   => do {
             eng.sound "chink"
@@ -22,17 +22,17 @@ func digger_dig (p, final) {
                           eng.res_surface("pingus/common/digger_radius_gfx")
     val col = if final => gfx => r
     val w, h = sdl.size(r)
-    ground.ground_remove(gfx, col, pingu.trunc(p.x) - (w//2), pingu.trunc(p.y) - h + 2)
-    set p.x = pingu.trunc(p.x)
-    set p.y = pingu.trunc(p.y) + 1
+    ground.ground_remove(gfx, col, body.trunc(p.x) - (w//2), body.trunc(p.y) - h + 2)
+    set p.x = body.trunc(p.x)
+    set p.y = body.trunc(p.y) + 1
 }
 
 task Digger (p, g) {
-    spawn eng.Sprite(pingu.pspr(p, "digger/left"), p, pingu.PSPR1)
+    spawn eng.Sprite(body.pspr(p, "digger/left"), p, body.PSPR1)
     loop {
         loop k in 4 {
             await :tick
-            val px = pingu.rel(p, 0, -1)
+            val px = body.rel(p, 0, -1)
             if (px == pg.GP.water) || (px == pg.GP.lava) {
                 return :drown
             }

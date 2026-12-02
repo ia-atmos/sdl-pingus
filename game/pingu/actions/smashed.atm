@@ -2,10 +2,10 @@
 ;; never ends.
 
 val eng = import "../../../engine/engine.atm"
-val pingu = import "../pingu.atm"
+val body = import "../body.atm"
 
 task Smashed (p, g) {
-    await eng.Sprite(pingu.pspr(p, "splat"), p, pingu.PSPR1)
+    await eng.Sprite(body.pspr(p, "splat"), p, body.PSPR1)
     await(false)
 }
 

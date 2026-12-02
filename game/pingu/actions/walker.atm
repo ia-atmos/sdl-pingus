@@ -3,17 +3,17 @@
 
 val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
-val pingu = import "../pingu.atm"
+val body = import "../body.atm"
 
 val WALKER_MAX_STEPS = 5   ;; max nr. of pixels that a pingu walks up/down
 
 task Walker (p, g) {
     set p.vx = 0.0
     set p.vy = 0.0
-    spawn eng.Sprite(pingu.pspr(p, "walker"), p, pingu.PSPR)
+    spawn eng.Sprite(body.pspr(p, "walker"), p, body.PSPR)
     spawn {
         await :tick until p.fall == :floater
-        await eng.Sprite("other/floaterlayer", p, pingu.PSPR)
+        await eng.Sprite("other/floaterlayer", p, body.PSPR)
     }
 
     loop on :tick {
@@ -21,19 +21,19 @@ task Walker (p, g) {
             val ox, oy = p.x, p.y
 
             ;; the end of the level ahead: one more step, to die there
-            if pingu.rel(p, 1, 0) == pg.GP.outofscreen {
+            if body.rel(p, 1, 0) == pg.GP.outofscreen {
                 set p.x += p.dir
                 escape :step
             }
-            if pingu.rel(p, 0, -1) == pg.GP.water {
+            if body.rel(p, 0, -1) == pg.GP.water {
                 return :drown
             }
 
             ;; 1) The ground under the pingu may have gone (a digger, a
             ;; bomber): it looks for ground a few pixels below, or falls.
-            if pingu.rel(p, 0, -1) == pg.GP.nothing {
+            if body.rel(p, 0, -1) == pg.GP.nothing {
                 val i = loop _, i in [-2, -3, -4] {
-                    until pingu.rel(p, 0, i) != pg.GP.nothing, i
+                    until body.rel(p, 0, i) != pg.GP.nothing, i
                 }
                 if i {
                     set p.y -= i
@@ -43,27 +43,27 @@ task Walker (p, g) {
             }
 
             ;; 2) A bridge ahead: the pingu floats through it.
-            if (pingu.rel(p, 1, 0) == pg.GP.bridge) && !pingu.head(p, 1, 1) {
+            if (body.rel(p, 1, 0) == pg.GP.bridge) && !body.head(p, 1, 1) {
                 set p.x += p.dir
                 set p.y -= 1
             } else {
                 ;; 3) Up or down hill: the highest free step ahead.
                 val step = loop _, y in [5,4,3,2,1,0,-1,-2,-3,-4,-5] {
-                    val px = pingu.rel(p, 1, y)
+                    val px = body.rel(p, 1, y)
                     until ((px == pg.GP.nothing) || (px == pg.GP.bridge)) &&
-                          (pingu.rel(p, 1, y-1) != pg.GP.nothing), y
+                          (body.rel(p, 1, y-1) != pg.GP.nothing), y
                 }
                 ifs {
                     step != nil => {
                         set p.x += p.dir
                         set p.y -= step
                     }
-                    pingu.rel(p, 1, 0) != pg.GP.nothing => {
+                    body.rel(p, 1, 0) != pg.GP.nothing => {
                         ;; a wall: the persistent ability, or turn
                         if p.wall {
                             return p.wall
                         }
-                        pingu.turn(p)
+                        body.turn(p)
                     }
                     else => {
                         ;; a cliff: one step into the air
@@ -75,8 +75,8 @@ task Walker (p, g) {
             }
 
             ;; 4) Stuck in a wall after the step: back, and turn.
-            if pingu.head(p, 0, 0) {
-                pingu.turn(p)
+            if body.head(p, 0, 0) {
+                body.turn(p)
                 set p.x = ox
                 set p.y = oy
             }

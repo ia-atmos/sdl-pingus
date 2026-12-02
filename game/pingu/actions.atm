@@ -1,7 +1,7 @@
-;; The actions of a pingu, one file each, and the table that maps the
-;; tag of an action to its task.
+;; The actions of a pingu, one file each: the module is the table that
+;; maps the tag of an action to its task (the Pingu task of pingu.atm
+;; runs them).
 
-val pingu = import "pingu.atm"
 val angel = import "actions/angel.atm"
 val basher = import "actions/basher.atm"
 val blocker = import "actions/blocker.atm"
@@ -25,15 +25,11 @@ val superman = import "actions/superman.atm"
 val waiter = import "actions/waiter.atm"
 val walker = import "actions/walker.atm"
 
-;; the table is pinned in pingu.atm, which the actions import: they are
-;; its fields
-loop k, v in [
+[
     angel = angel.Angel, basher = basher.Basher, blocker = blocker.Blocker, boarder = boarder.Boarder, bomber = bomber.Bomber,
     bridger = bridger.Bridger, climber = climber.Climber, dead = dead.Dead, digger = digger.Digger,
     drown = drown.Drown, exiter = exiter.Exiter, faller = faller.Faller, floater = floater.Floater,
     jumper = jumper.Jumper, laserkill = laserkill.Laserkill, miner = miner.Miner,
     slider = slider.Slider, smashed = smashed.Smashed, splashed = splashed.Splashed, superman = superman.Superman,
     waiter = waiter.Waiter, walker = walker.Walker,
-] {
-    set pingu.ACTIONS@k = v
-}
+]

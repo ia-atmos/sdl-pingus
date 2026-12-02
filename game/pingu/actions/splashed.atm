@@ -1,13 +1,13 @@
 ;; Splashed: hit the ground too fast.
 
 val eng = import "../../../engine/engine.atm"
-val pingu = import "../pingu.atm"
+val body = import "../body.atm"
 
 task Splashed (p, g) {
     eng.sound("splash", 0.5)
-    spawn eng.Sprite(pingu.pspr(p, "splat"), p, pingu.PSPR1)
+    spawn eng.Sprite(body.pspr(p, "splat"), p, body.PSPR1)
     ;; 16 frames of 33ms, as the clock of the original
-    await pingu.Ticks(16)
+    await body.Ticks(16)
     :dead
 }
 

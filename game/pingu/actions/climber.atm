@@ -2,27 +2,27 @@
 
 val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
-val pingu = import "../pingu.atm"
+val body = import "../body.atm"
 
 task Climber (p, g) {
-    spawn eng.Sprite(pingu.pspr(p, "climber"), p, pingu.PSPR)
+    spawn eng.Sprite(body.pspr(p, "climber"), p, body.PSPR)
     loop on :tick {
-        val up = pingu.rel(p, 0, 1)
+        val up = body.rel(p, 0, 1)
         if (up == pg.GP.nothing) || (up == pg.GP.bridge) {
-            if pingu.rel(p, 1, 1) != pg.GP.nothing {
+            if body.rel(p, 1, 1) != pg.GP.nothing {
                 set p.y -= 1
             } else {
                 ;; the wall ended: steps over it, or turns to fall
-                if !pingu.head(p, p.dir, 1) {
+                if !body.head(p, p.dir, 1) {
                     set p.x += p.dir
                     set p.y -= 1
                 } else {
-                    pingu.turn(p)
+                    body.turn(p)
                 }
                 return :walker
             }
         } else {
-            pingu.turn(p)
+            body.turn(p)
             return :walker
         }
     }

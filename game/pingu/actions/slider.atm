@@ -2,18 +2,18 @@
 
 val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
-val pingu = import "../pingu.atm"
+val body = import "../body.atm"
 
 task Slider (p, g) {
-    spawn eng.Sprite(pingu.pspr(p, "slider"), p, pingu.PSPR)
+    spawn eng.Sprite(body.pspr(p, "slider"), p, body.PSPR)
     var speed = (10.0)
     loop on :tick {
         var i = 0
         loop {
-            while (i < speed) && (pingu.rel(p, 1, 0) == pg.GP.nothing)
+            while (i < speed) && (body.rel(p, 1, 0) == pg.GP.nothing)
             set p.x += p.dir
-            if pingu.rel(p, 0, -1) == pg.GP.nothing {
-                set p.vx = pingu.vel(p.vx + (math.min(speed, 5) * p.dir))
+            if body.rel(p, 0, -1) == pg.GP.nothing {
+                set p.vx = body.vel(p.vx + (math.min(speed, 5) * p.dir))
                 return :faller
             }
             set i += 1

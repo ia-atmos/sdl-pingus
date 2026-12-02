@@ -3,7 +3,7 @@
 
 val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
-val pingu = import "../pingu.atm"
+val body = import "../body.atm"
 
 ;; Pushes the pingu, one pixel up, as `apply_force` of the original.
 
@@ -14,19 +14,19 @@ func push (p, fx, fy) {
 }
 
 task Boarder (p, g) {
-    spawn eng.Sprite(pingu.pspr(p, "boarder"), p, pingu.PSPR)
+    spawn eng.Sprite(body.pspr(p, "boarder"), p, body.PSPR)
     var speed = 0.0
     loop on :tick {
-        if (pingu.rel(p, 0, -1) != pg.GP.nothing) || (pingu.rel(p, 0, -2) != pg.GP.nothing) {
+        if (body.rel(p, 0, -1) != pg.GP.nothing) || (body.rel(p, 0, -2) != pg.GP.nothing) {
             set speed = (math.min(15.0, speed + (15 * 25 / 1000)))
             ;; one pixel at a time, then the fraction (the original steps
             ;; until the position is the target, which with a fraction
             ;; never happens)
             val nx = (p.x + (p.dir * speed))
-            loop in pingu.trunc(speed) {
+            loop in body.trunc(speed) {
                 val ox = p.x
                 set p.x = ox + p.dir
-                if pingu.rel(p, 1, 0) != pg.GP.nothing {
+                if body.rel(p, 1, 0) != pg.GP.nothing {
                     set p.x = ox
                     push(p, speed * p.dir * 0.5, -speed * 0.5)
                     return :walker

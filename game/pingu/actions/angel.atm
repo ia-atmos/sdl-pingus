@@ -1,10 +1,10 @@
 ;; Angel: flies up, waving, until it leaves the level.
 
 val eng = import "../../../engine/engine.atm"
-val pingu = import "../pingu.atm"
+val body = import "../body.atm"
 
 task Angel (p, g) {
-    spawn eng.Sprite(pingu.pspr(p, "angel"), p, pingu.PSPR1)
+    spawn eng.Sprite(body.pspr(p, "angel"), p, body.PSPR1)
     val x0 = p.x
     var t = 0.0
     loop on :tick {

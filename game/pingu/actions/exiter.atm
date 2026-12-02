@@ -1,11 +1,11 @@
 ;; Exiter: the animation of the exit, then saved.
 
 val eng = import "../../../engine/engine.atm"
-val pingu = import "../pingu.atm"
+val body = import "../body.atm"
 
 task Exiter (p, g) {
     eng.sound "yipee"
-    await eng.Sprite(pingu.pspr(p, "exit"), p, pingu.PSPR)
+    await eng.Sprite(body.pspr(p, "exit"), p, body.PSPR)
     :exited
 }
 

@@ -13,7 +13,7 @@
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val pingu = import "pingu/pingu.atm"
-import "pingu/actions.atm"     ;; the actions, into pingu.ACTIONS
+val body = import "pingu/body.atm"
 val ground = import "ground.atm"
 val level = import "level.atm"
 val playfield = import "playfield.atm"
@@ -240,7 +240,7 @@ task Game (path, orders) {
         await :game.armageddon
         eng.sound "goodidea"
         loop {
-            await pingu.Ticks(4)
+            await body.Ticks(4)
             val t = iter.find(pingus, \(t) { pingu.can(t.pub, :bomber) })
             while t
             emit @t :pingu.go [act=:bomber]
@@ -299,7 +299,7 @@ task Game (path, orders) {
         true
     }
     if quit != true {
-        await pingu.Ticks(125)
+        await body.Ticks(125)
     }
 
     [

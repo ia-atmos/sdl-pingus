@@ -2,7 +2,7 @@
 
 val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
-val pingu = import "../pingu.atm"
+val body = import "../body.atm"
 val ground = import "../../ground.atm"
 
 val BASHER_MIN_HEIGHT = 5
@@ -13,7 +13,7 @@ func basher_bash (p) {
     val gfx = eng.res_surface("pingus/common/bash_radius_gfx")
     val col = eng.res_surface("pingus/common/bash_radius")
     val w, h = sdl.size(col)
-    ground.ground_remove(gfx, col, pingu.trunc(p.x) - (w//2), pingu.trunc(p.y) - h + 1)
+    ground.ground_remove(gfx, col, body.trunc(p.x) - (w//2), body.trunc(p.y) - h + 1)
 }
 
 ;; Something to bash within reach: from 0 to the width of the radius,
@@ -21,14 +21,14 @@ func basher_bash (p) {
 func basher_something (p) {
     val w, h = sdl.size(eng.res_surface("pingus/common/bash_radius"))
     iter.any((0, w), \(x) {
-        iter.any((BASHER_MIN_HEIGHT, BASHER_MAX_HEIGHT), \(y) { pingu.rel(p, x, y) == pg.GP.ground })
+        iter.any((BASHER_MIN_HEIGHT, BASHER_MAX_HEIGHT), \(y) { body.rel(p, x, y) == pg.GP.ground })
     })
 }
 
 ;; One step forward, down up to 3 pixels. False to fall.
 func basher_walk (p) {
     val down = loop i in (0, BASHER_MAX_DOWN) {
-        until pingu.rel(p, 0, -i-1) != pg.GP.nothing, i
+        until body.rel(p, 0, -i-1) != pg.GP.nothing, i
     }
     if down != nil {
         set p.x += p.dir
@@ -40,25 +40,25 @@ func basher_walk (p) {
 }
 
 task Basher (p, g) {
-    spawn eng.Sprite(pingu.pspr(p, "basher"), p, pingu.PSPR)
+    spawn eng.Sprite(body.pspr(p, "basher"), p, body.PSPR)
     basher_bash(p)
     ;; a step every 3 ticks, a bash every 2 steps; with nothing to bash,
     ;; it stops past 60% of its cycle of 12 frames of 100ms (the frame
     ;; comes from the ticks of the loop, as the clock of the original)
     loop i {
-        await pingu.Ticks(3)
+        await body.Ticks(3)
         val c = 3 * (i + 1)
         if !basher_walk(p) {
             return :faller
         }
-        val px = pingu.rel(p, 0, -1)
+        val px = body.rel(p, 0, -1)
         ifs {
             (px == pg.GP.water) || (px == pg.GP.lava) => return :drown
             px != pg.GP.nothing => {
                 ifs {
-                    (pingu.rel(p, 0, 0) == pg.GP.solid) || (pingu.rel(p, 0, pingu.PINGU.height) == pg.GP.solid) => {
+                    (body.rel(p, 0, 0) == pg.GP.solid) || (body.rel(p, 0, body.PINGU.height) == pg.GP.solid) => {
                         eng.sound "chink"
-                        pingu.turn(p)
+                        body.turn(p)
                         return :walker
                     }
                     basher_something(p) => {

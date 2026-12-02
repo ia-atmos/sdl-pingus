@@ -4,6 +4,7 @@
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val pingu = import "pingu/pingu.atm"
+val body = import "pingu/body.atm"
 
 ;; Keeps the view inside the level.
 
@@ -58,8 +59,8 @@ task Playfield (g) {
                 } else {
                     par {
                         loop us on :clock {
-                            set eng.CAM.x += pingu.trunc((eng.MOUSE.x - e.x) * 0.2)
-                            set eng.CAM.y += pingu.trunc((eng.MOUSE.y - e.y) * 0.2)
+                            set eng.CAM.x += body.trunc((eng.MOUSE.x - e.x) * 0.2)
+                            set eng.CAM.y += body.trunc((eng.MOUSE.y - e.y) * 0.2)
                             cam_clamp(g)
                         }
                     } with {

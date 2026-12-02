@@ -1,0 +1,121 @@
+;; The body of a pingu: the physics and the helpers that every action
+;; uses (the pixels around it, the mover, the sprites), apart from the
+;; Pingu task, which runs the actions (pingu.atm).
+
+val pg = import "../../engine/gfx.atm"
+
+pin PINGU = [               ;; reals of 32 bits, as the `float` of the original
+    gravity  = 0.2,
+    deadly   = 10.4,            ;; deadly velocity
+    terminal = 11.0,            ;; terminal velocity
+    height   = 26,
+]
+
+;; The pixel of the collision map at `x,y` relative to the pingu: `x`
+;; forward, and `y` upwards.
+func rel (p, x, y) {
+    pg.map_get(p.x + (x * p.dir), p.y - y)
+}
+
+;; A head collision when walking to `x,y`: anything but nothing, and
+;; the types with the bit of bridges (bridge, water, lava).
+func head (p, x, y) {
+    val px = rel(p, x, y + PINGU.height)
+    (px != pg.GP.nothing) && ((px & pg.GP.bridge) == 0)
+}
+
+func turn (p) {
+    set p.dir = -p.dir
+}
+
+func clamp (v, a, b) {
+    math.max(a, math.min(b, v))
+}
+
+func trunc (v) {
+    if v < 0 => math.ceil(v) => math.floor(v)
+}
+
+;; The name of a sprite of a pingu.
+func pspr (p, name) {
+    "pingus/player" ++ p.owner ++ "/" ++ name
+}
+
+;; The options of the sprites of pingus: in the world, with the feet at
+;; the position, and following the direction.
+pin PSPR = [world=true, anchor=:bottom_center, turn=true]
+pin PSPR1 = [world=true, anchor=:bottom_center]
+
+;;; MOVER ;;;
+
+;; Whether a step `sx,sy` from `x,y` collides, as `PinguCollider` of
+;; the original: a step to another column checks the whole height of the
+;; pingu; a step up, its head; a step down, its feet. A bridge stops only
+;; a fall.
+func collides (x, y, sx, sy) {
+    val nx, ny = x + sx, y + sy
+    val falling = sy > 0.0
+    ifs {
+        ;; from the feet up to the head
+        trunc(nx) != trunc(x) => iter.any((0, PINGU.height), \(i) {
+            val px = pg.map_get(trunc(nx), trunc(ny - i))
+            (px != pg.GP.nothing) && !((px == pg.GP.bridge) && !falling)
+        })
+        !falling => do {
+            val px = pg.map_get(trunc(nx), trunc(ny - PINGU.height))
+            (px != pg.GP.nothing) && (px != pg.GP.bridge)
+        }
+        else => pg.map_get(trunc(nx), trunc(ny)) != pg.GP.nothing
+    }
+}
+
+;; Moves the pingu with its velocity, one unit at a time, up to a
+;; collision, as `LinearMover` of the original; returns whether it
+;; collided. The reals are `float` (main.cfg has `float=32`): the
+;; rounding of 32 bits decides when a falling pingu crosses a pixel.
+func move (p) {
+    if (p.vx == 0) && (p.vy == 0) {
+        return false
+    }
+    val len2 = (p.vx * p.vx) + (p.vy * p.vy)
+    val inv = 1.0 / math.sqrt(len2)
+    val sx, sy = p.vx * inv, p.vy * inv
+    var x, y = p.x, p.y
+    val hit = loop in trunc(math.sqrt(len2)) {
+        val h = collides(x, y, sx, sy)
+        set x += sx
+        set y += sy
+        until h
+    }
+    if hit {
+        set x -= sx
+        set y -= sy
+    }
+    set p.x = x
+    set p.y = y
+    hit
+}
+
+;; A velocity of the original: clamped to the terminal velocity.
+func vel (v) {
+    clamp(v, -PINGU.terminal, PINGU.terminal)
+}
+
+;; Mover(p): moves the pingu at each tick, and signals each collision
+;; to its parent task with `:collided`.
+task Mover (p) {
+    loop on :tick {
+        if move(p) {
+            emit @:parent :collided
+        }
+    }
+}
+
+;; Ticks(n): awaits `n` ticks of the world.
+task Ticks (n) {
+    loop in n {
+        await :tick
+    }
+}
+
+[PINGU=PINGU, rel=rel, head=head, turn=turn, clamp=clamp, trunc=trunc, pspr=pspr, PSPR=PSPR, PSPR1=PSPR1, collides=collides, move=move, vel=vel, Mover=Mover, Ticks=Ticks]

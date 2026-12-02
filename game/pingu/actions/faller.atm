@@ -8,39 +8,39 @@
 
 val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
-val pingu = import "../pingu.atm"
+val body = import "../body.atm"
 
 func tumbling (p) {
-    (math.abs(p.vx) > pingu.PINGU.deadly) || (math.abs(p.vy) > pingu.PINGU.deadly)
+    (math.abs(p.vx) > body.PINGU.deadly) || (math.abs(p.vy) > body.PINGU.deadly)
 }
 
 task Faller (p, g, prev) {
     spawn {
         watching :tick until tumbling(p) {
-            await eng.Sprite(pingu.pspr(p, "faller"), p, pingu.PSPR)
+            await eng.Sprite(body.pspr(p, "faller"), p, body.PSPR)
         }
-        await eng.Sprite(pingu.pspr(p, "tumbler"), p, pingu.PSPR)
+        await eng.Sprite(body.pspr(p, "tumbler"), p, body.PSPR)
     }
     loop on :tick {
         if (p.vy > 5.0) && p.fall {
             return p.fall
         }
-        set p.vy = pingu.vel(p.vy + pingu.PINGU.gravity)
-        if pingu.move(p) {
+        set p.vy = body.vel(p.vy + body.PINGU.gravity)
+        if body.move(p) {
             ifs {
-                (pingu.rel(p,0,-1) == pg.GP.nothing) && (pingu.rel(p,0,-2) == pg.GP.nothing) &&
-                (pingu.rel(p,0,-3) == pg.GP.nothing) && (pingu.rel(p,1,0) != pg.GP.nothing) &&
-                (pingu.rel(p,1,0) != pg.GP.bridge) => {
+                (body.rel(p,0,-1) == pg.GP.nothing) && (body.rel(p,0,-2) == pg.GP.nothing) &&
+                (body.rel(p,0,-3) == pg.GP.nothing) && (body.rel(p,1,0) != pg.GP.nothing) &&
+                (body.rel(p,1,0) != pg.GP.bridge) => {
                     ;; a wall: bounces off it
-                    set p.vx = pingu.vel(-(p.vx / 3.0))
+                    set p.vx = body.vel(-(p.vx / 3.0))
                     set p.dir = if p.vx > 0.0 => 1 => -1
                 }
                 p.vy > 0.0 => {
                     ;; the ground, the water, or too fast
-                    val px = pingu.rel(p, 0, -1)
+                    val px = body.rel(p, 0, -1)
                     return ifs {
                         (px == pg.GP.water) || (px == pg.GP.lava) => :drown
-                        math.abs(p.vy) > pingu.PINGU.deadly       => :splashed
+                        math.abs(p.vy) > body.PINGU.deadly       => :splashed
                         prev == :blocker                    => :blocker
                         else                                => :walker
                     }
@@ -48,7 +48,7 @@ task Faller (p, g, prev) {
                 else => {
                     ;; the ceiling
                     set p.vy = 0.0
-                    set p.vx = pingu.vel(p.vx / 3.0)
+                    set p.vx = body.vel(p.vx / 3.0)
                 }
             }
         }

@@ -9,6 +9,7 @@
 val pg = import "../../engine/gfx.atm"
 val eng = import "../../engine/engine.atm"
 val pingu = import "../pingu/pingu.atm"
+val body = import "../pingu/body.atm"
 val ground = import "../ground.atm"
 val zones = import "zone.atm"
 
@@ -74,10 +75,10 @@ task SnowFlake (g, x, colliding) {
         until pos.y > g.h
         set vx += (math.random() - 0.5) / 10
         if colliding {
-            val px = pg.map_get(pingu.trunc(pos.x), pingu.trunc(pos.y))
+            val px = pg.map_get(body.trunc(pos.x), body.trunc(pos.y))
             if (px != pg.GP.nothing) && (px != pg.GP.water) && (px != pg.GP.outofscreen) {
-                ground.ground_put(eng.res_surface("particles/ground_snow"), pingu.trunc(pos.x) - 1,
-                           pingu.trunc(pos.y) - 1, pg.GP.transparent)
+                ground.ground_put(eng.res_surface("particles/ground_snow"), body.trunc(pos.x) - 1,
+                           body.trunc(pos.y) - 1, pg.GP.transparent)
                 break
             }
         }
@@ -100,7 +101,7 @@ task RainDrop (g, x) {
     val m = 1.0 + (math.random() * 3.0)
     val name = if math.random(0, 2) == 0 => "particles/rain2" => "particles/rain1"
     pin hit = \{
-        val px = pg.map_get(pingu.trunc(pos.x), pingu.trunc(pos.y))
+        val px = pg.map_get(body.trunc(pos.x), body.trunc(pos.y))
         ((px != pg.GP.nothing) && (px != pg.GP.outofscreen) && (math.random(0, 1) == 0)) || (pos.y > g.h)
     }
     par :any {
@@ -117,7 +118,7 @@ task RainDrop (g, x) {
         par :any {
             await eng.Sprite("particles/rain_splash", pos, [world=true, still=true])
         } with {
-            await pingu.Ticks(4)
+            await body.Ticks(4)
         }
     }
 }
@@ -127,7 +128,7 @@ task RainGenerator (g, o) {
     spawn {
         loop {
             ;; at least 2 ticks between thunders, then one chance in 150
-            await pingu.Ticks(2)
+            await body.Ticks(2)
             await :tick until math.random(0, 149) == 0
             eng.sound "thunder"
             ;; the flash fades in 4 ticks
@@ -265,7 +266,7 @@ task IceBlock (g, o) {
         val n = d.array@0 * d.array@1
         loop on :draw {
             pin k = eng.look(d, nil)
-            val f = pingu.trunc((1.0 - ice.thick) * (n - 1))
+            val f = body.trunc((1.0 - ice.thick) * (n - 1))
             sdl.part(k.img, k.fw * f, 0, k.fw, k.fh, pos.x - eng.CAM.x, pos.y - eng.CAM.y)
         }
     }
@@ -275,7 +276,7 @@ task IceBlock (g, o) {
         par :any {
             loop {
                 val again = par :any {
-                    await pingu.Ticks(1000)
+                    await body.Ticks(1000)
                     false
                 } with {
                     await :tock until contact()

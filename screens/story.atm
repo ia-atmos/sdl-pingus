@@ -5,7 +5,7 @@
 
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
-val pingu = import "../game/pingu/pingu.atm"
+val body = import "../game/pingu/body.atm"
 val common = import "common.atm"
 
 task Story (path) {
@@ -38,7 +38,7 @@ task Story (path) {
             par :any {
                 loop us on :clock {
                     set shown.t += us / 1000
-                    set shown.n = math.min(#txt, pingu.trunc(shown.t * 0.02))
+                    set shown.n = math.min(#txt, body.trunc(shown.t * 0.02))
                     until shown.n >= #txt
                 }
             } with {

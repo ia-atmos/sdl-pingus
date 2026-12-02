@@ -1,10 +1,10 @@
 ;; Drown: the animation of drowning, then dead.
 
 val eng = import "../../../engine/engine.atm"
-val pingu = import "../pingu.atm"
+val body = import "../body.atm"
 
 task Drown (p, g) {
-    await eng.Sprite(pingu.pspr(p, "drownfall"), p, pingu.PSPR)
+    await eng.Sprite(body.pspr(p, "drownfall"), p, body.PSPR)
     :dead
 }
 

@@ -4,6 +4,7 @@
 ;; past the last release plus the rate: one every `rate + 1` ticks.
 
 val pingu = import "../pingu/pingu.atm"
+val body = import "../pingu/body.atm"
 
 task Entrance (g, o) {
     val x, y = o.position@0, o.position@1
@@ -17,13 +18,13 @@ task Entrance (g, o) {
         else   => [1, -1]
     }
     watching :game.armageddon {
-        await pingu.Ticks(150)
+        await body.Ticks(150)
         loop {
             loop _, d in dirs {
                 if pingu.pingu_in(g) {
                     spawn @(g.pingus) pingu.Pingu(g, x, y, d, owner)
                 }
-                await pingu.Ticks(rate + 1)
+                await body.Ticks(rate + 1)
             }
         }
     }
