@@ -16,7 +16,7 @@
 ;;      wall, fall  the persistent abilities: `:climber`, `:floater`
 ;;      owner       the player, for the names of the sprites
 
-val pg = import "../../engine/sdl.atm"
+val pg = import "../../engine/gfx.atm"
 
 pin PINGU = [               ;; reals of 32 bits, as the `float` of the original
     gravity  = 0.2,
@@ -135,7 +135,7 @@ func collides (x, y, sx, sy) {
 
 ;; Moves the pingu with its velocity, one unit at a time, up to a
 ;; collision, as `LinearMover` of the original; returns whether it
-;; collided. The reals are `float` (the build has `ATMOS_FLOAT=32`): the
+;; collided. The reals are `float` (main.cfg has `float=32`): the
 ;; rounding of 32 bits decides when a falling pingu crosses a pixel.
 func move (p) {
     if (p.vx == 0) && (p.vy == 0) {

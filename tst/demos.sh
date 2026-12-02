@@ -9,7 +9,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
 OUT=$ROOT/out/demos
 mkdir -p "$OUT"
-[ -n "$PINGUS_BIN" ] || { ./run.sh -o out/pingus main.atm || exit 1; PINGUS_BIN=$ROOT/out/pingus; }
+[ -n "$PINGUS_BIN" ] || { "${ATMOS:-atmos}" -o out/pingus main || exit 1; PINGUS_BIN=$ROOT/out/pingus; }
 export PINGUS_BIN
 for d in $(find data/levels -name '*.pingus-demo.atm' | sort); do
     set -- $(tools/demo.py "$d")

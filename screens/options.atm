@@ -9,7 +9,7 @@
 ;; of 32 pixels. The renderer of the original (sdl or opengl) has no
 ;; counterpart here: the port has one renderer.
 
-val pg = import "../engine/sdl.atm"
+val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val common = import "common.atm"
 

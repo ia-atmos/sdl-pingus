@@ -1,7 +1,7 @@
 ;; Pingus in Atmos.
 ;;
-;;      ./run.sh                    the menu
-;;      ./run.sh main.atm FILE      a level (.pingus.atm), a worldmap
+;;      atmos main                  the menu
+;;      atmos main FILE             a level (.pingus.atm), a worldmap
 ;;                                  (.worldmap.atm), a story (.story.atm),
 ;;                                  or a levelset (.levelset.atm)
 ;;

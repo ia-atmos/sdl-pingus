@@ -2,9 +2,9 @@
 ;; reacts to a scripted click.
 ;;
 ;;      SDL_ATM_FRAMES=40:25 SDL_ATM_MOUSE="20:dn:400:300:1,21:up:400:300:1" \
-;;      SDL_ATM_SHOT="10:/tmp/engine.png" ./run.sh tst/engine.atm
+;;      SDL_ATM_SHOT="10:/tmp/engine.png" atmos tst/engine
 
-val pg = import "../engine/sdl.atm"
+val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 
 spawn eng.Wood()

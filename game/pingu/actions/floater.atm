@@ -1,6 +1,6 @@
 ;; Floater: floats down slowly, with the umbrella.
 
-val pg = import "../../../engine/sdl.atm"
+val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
 val pingu = import "../pingu.atm"
 

@@ -1,6 +1,6 @@
 ;; Smasher: a weight that falls on the pingus under it.
 
-val pg = import "../../engine/sdl.atm"
+val pg = import "../../engine/gfx.atm"
 val eng = import "../../engine/engine.atm"
 val ground = import "../ground.atm"
 val particles = import "../pingu/particles.atm"

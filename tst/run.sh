@@ -21,6 +21,9 @@ OUT=$ROOT/out
 mkdir -p "$OUT" tst/golden tst/shots
 FAIL=0
 export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy SDL_ATM_MUTE=1
+# the compiler (`atmos` in the PATH, or ATMOS): each program builds with
+# its .cfg (main.cfg, tst/*.cfg, tools/*.cfg)
+export ATMOS=${ATMOS:-atmos}
 
 check () {     # name, file
     if [ "$UPDATE" = 1 ]; then
@@ -44,20 +47,20 @@ fi
 
 # one build of the game for all the tests
 if [ -n "$ASAN" ]; then
-    ATMOS_ASAN=1 ATMOS_CFLAGS="-O1 -g" ./run.sh -o "$OUT/pingus" main.atm 2>/dev/null || exit 1
+    ATMOS_ASAN=1 ATMOS_CFLAGS="-O1 -g" "$ATMOS" -o "$OUT/pingus" main 2>/dev/null || exit 1
 else
-    ./run.sh -o "$OUT/pingus" main.atm || exit 1
+    "$ATMOS" -o "$OUT/pingus" main || exit 1
 fi
 export PINGUS_BIN="$OUT/pingus"
 
 # data
 find data -name '*.atm' | sort > "$OUT/files.txt"
-./run.sh tools/check.atm "$OUT/files.txt" | sed 's/slowest.*//' > "$OUT/data.out" 2>&1
+"$ATMOS" tools/check "$OUT/files.txt" | sed 's/slowest.*//' > "$OUT/data.out" 2>&1
 check data "$OUT/data.out"
 
 # engine
 SDL_ATM_FRAMES=40:25 SDL_ATM_MOUSE="15:mv:400:300,20:dn:400:300:1,21:up:400:300:1" \
-    ./run.sh tst/engine.atm > "$OUT/engine.out" 2>&1
+    "$ATMOS" tst/engine > "$OUT/engine.out" 2>&1
 check engine "$OUT/engine.out"
 
 # screens: the menu, the levelsets, a level started
@@ -107,7 +110,7 @@ done
 # (built first, apart: the notes of the C compiler are not their output)
 for t in bomber-test levels-test; do
     rm -f "$OUT/$t"
-    ./run.sh -t -o "$OUT/$t" tst/$t.atm > /dev/null 2>&1
+    "$ATMOS" -t -o "$OUT/$t" tst/$t > /dev/null 2>&1
     env -u SDL_VIDEODRIVER -u SDL_AUDIODRIVER -u SDL_ATM_MUTE \
         "$OUT/$t" > "$OUT/$t.out" 2>&1
     check $t "$OUT/$t.out"

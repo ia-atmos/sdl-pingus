@@ -1,6 +1,6 @@
 ;; Bridger: builds up to 15 bricks, and walks up each one.
 
-val pg = import "../../../engine/sdl.atm"
+val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
 val pingu = import "../pingu.atm"
 val ground = import "../../ground.atm"

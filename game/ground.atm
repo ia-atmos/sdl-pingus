@@ -1,7 +1,7 @@
 ;; The ground of the level: the collision map and the ground map, in C
 ;; (`engine/pingus.h`). Both change together.
 
-val pg = import "../engine/sdl.atm"
+val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 
 func ground_put (img, x, y, type) {

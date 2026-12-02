@@ -119,7 +119,7 @@ Read in the official code first:
 Found with the traces of both games:
 
 - positions and velocities are `float` (32 bits), as the original:
-  the build has `ATMOS_FLOAT=32` (`run.sh`), so the reals of Atmos are
+  the build has `float=32` (`main.cfg`), so the reals of Atmos are
   `float`, and the mover and the gravity are in Atmos (the mover was in
   C, `pg_move`, until #18);
 - objects are at their real positions (the conversion had rounded

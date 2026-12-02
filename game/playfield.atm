@@ -1,7 +1,7 @@
 ;; The playfield: the view over the level, the scrolling, the pingu
 ;; under the mouse, and the clicks that give actions.
 
-val pg = import "../engine/sdl.atm"
+val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val pingu = import "pingu/pingu.atm"
 

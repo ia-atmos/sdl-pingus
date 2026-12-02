@@ -1,7 +1,7 @@
 ;; Miner: mines diagonally down, one step every 4 ticks (the 4th, 8th,
 ;; ...).
 
-val pg = import "../../../engine/sdl.atm"
+val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
 val pingu = import "../pingu.atm"
 val ground = import "../../ground.atm"

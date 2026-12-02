@@ -1,7 +1,7 @@
 ;; What the screens share: the blackboard, its buttons, and the saved
 ;; progress.
 
-val pg = import "../engine/sdl.atm"
+val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 
 ;; The blackboard in the middle of the screen, as a rectangle.

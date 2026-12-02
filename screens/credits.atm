@@ -1,7 +1,7 @@
 ;; Credits: the names, scrolling up over the blackboard. Fast forward
 ;; scrolls faster.
 
-val pg = import "../engine/sdl.atm"
+val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val pingu = import "../game/pingu/pingu.atm"
 val common = import "common.atm"

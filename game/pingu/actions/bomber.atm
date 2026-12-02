@@ -3,7 +3,7 @@
 ;; The steps follow the frames of the sprite, which signals them: there
 ;; are no flags of "sound played" or "exploded".
 
-val pg = import "../../../engine/sdl.atm"
+val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
 val pingu = import "../pingu.atm"
 val ground = import "../../ground.atm"

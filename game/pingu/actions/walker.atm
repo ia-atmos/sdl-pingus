@@ -1,7 +1,7 @@
 ;; Walker: walks, up and down hills, turns at walls, and falls at
 ;; cliffs. With the floater ability, it shows the floater layer.
 
-val pg = import "../../../engine/sdl.atm"
+val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
 val pingu = import "../pingu.atm"
 

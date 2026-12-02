@@ -1,7 +1,7 @@
 ;; Result: how the level went. On success, ok goes on; on failure, the
 ;; player retries or gives up. Returns whether to retry.
 
-val pg = import "../engine/sdl.atm"
+val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val level = import "../game/level.atm"
 val game = import "../game/game.atm"

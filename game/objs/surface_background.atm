@@ -1,7 +1,7 @@
 ;; SurfaceBackground: a tiled image behind the level, which moves with
 ;; a parallax and may scroll by itself. A color may cover it.
 
-val pg = import "../../engine/sdl.atm"
+val pg = import "../../engine/gfx.atm"
 val eng = import "../../engine/engine.atm"
 val pingu = import "../pingu/pingu.atm"
 

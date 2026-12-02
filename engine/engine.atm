@@ -6,7 +6,7 @@
 ;; terminates when an animation that does not loop ends. Its users keep
 ;; no frame counters and no "is finished" flags: they await the sprite.
 
-val pg = import "sdl.atm"
+val pg = import "gfx.atm"
 
 ;;; FILES ;;;
 

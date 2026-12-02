@@ -1,7 +1,7 @@
 ;; Particles: the pieces of an exploding pingu, and the smoke of the
 ;; smasher. They live in pools of the game, and end with their time.
 
-val pg = import "../../engine/sdl.atm"
+val pg = import "../../engine/gfx.atm"
 val eng = import "../../engine/engine.atm"
 val pingu = import "pingu.atm"
 

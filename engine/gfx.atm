@@ -1,8 +1,8 @@
-;; The platform of the game: the environment `ia-atmos/env-sdl` (a
+;; The graphics of the game over the environment `ia-atmos/env-sdl` (a
 ;; checkout next to this repository, `../env-sdl`, at the commit that the
-;; README gives, loaded from outside: `atmos --env=../env-sdl/`, as
-;; run.sh does), and what the game adds to it in `engine/pingus.h`:
-;; images with modifiers and crops, bitmap fonts, the ground maps.
+;; README gives, which main.cfg names): what the game adds to it in
+;; `engine/pingus.h`, images with modifiers and crops, bitmap fonts, the
+;; ground maps.
 ;;
 ;; The C of pingus.h uses the C door of the environment (its renderer,
 ;; its images), which the environment exports to modules in its

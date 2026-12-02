@@ -4,7 +4,7 @@
 ;; the logic (the pingus, the objects, the ground maps).
 ;;
 ;;      LEVEL=data/levels/....pingus.atm ORDERS="t:n:act,..." \
-;;          ./run.sh -t tools/logic.atm
+;;          atmos -t tools/logic
 
 val game = import "../game/game.atm"
 

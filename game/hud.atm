@@ -7,7 +7,7 @@
 ;; `:game.ff.on` and `:game.ff.off`. None of them keeps a flag of its
 ;; state: the state is where its code is.
 
-val pg = import "../engine/sdl.atm"
+val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val pingu = import "pingu/pingu.atm"
 val level = import "level.atm"

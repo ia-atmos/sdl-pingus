@@ -43,7 +43,7 @@ with no screen (see below what could not be checked).
    git clone https://github.com/ia-atmos/lang
    git clone https://github.com/ia-atmos/env-sdl
    git clone https://github.com/ia-atmos/sdl-pingus
-   git -C lang checkout 7a51792       # the branch import-mod
+   git -C lang checkout b4e1d7d       # the branch import-mod
    git -C env-sdl checkout 63b61f4
    ```
 
@@ -52,21 +52,23 @@ with no screen (see below what could not be checked).
    tests of this repository last passed; `sdl-pingus` at `main`. The two
    go together: a newer compiler may need a newer environment.
 
-3. The compiler (about 15 s):
+3. The compiler (about 15 s), in the PATH:
 
    ```
    make -C lang
+   export PATH=$PWD/lang:$PATH
    ```
 
 4. The game, with a window and sound (the first build takes about
-   30 s; `./run.sh` builds and runs):
+   30 s; `atmos main` builds and runs it, with what `main.cfg` says the
+   build needs: the environment `../env-sdl/`, reals of 32 bits, `-O2`):
 
    ```
    cd sdl-pingus
-   ./run.sh                                                    # the menu
-   ./run.sh main.atm data/levels/tutorial/snow7-grumbel.pingus.atm   # a level
-   ./run.sh main.atm data/worldmaps/tutorial.worldmap.atm      # the worldmap
-   ./run.sh -o pingus main.atm && ./pingus                     # build once, run many times
+   atmos main                                                  # the menu
+   atmos main data/levels/tutorial/snow7-grumbel.pingus.atm    # a level
+   atmos main data/worldmaps/tutorial.worldmap.atm             # the worldmap
+   atmos -o pingus main && ./pingus                            # build once, run many times
    ```
 
 5. Play. The mouse: choose an action in the panel at the left (or with
@@ -91,14 +93,9 @@ with no screen (see below what could not be checked).
    (`tools/compare-all.sh`), also needs the official game built with a
    patch: see `tools/bench/README.md` and `doc/fidelity.md`.
 
-On macOS (not checked): `brew install sdl2 sdl2_image sdl2_ttf
-sdl2_mixer`, the same steps 2 and 3, and, before `./run.sh`, the paths
-of Homebrew:
-
-```
-export ATMOS_CFLAGS="-O2 -I$(brew --prefix)/include"
-export ATMOS_LDFLAGS="-L$(brew --prefix)/lib"
-```
+On macOS (not checked): `brew install pkg-config sdl2 sdl2_image
+sdl2_ttf sdl2_mixer`, and the same steps: the environment finds the
+libraries with `pkg-config` (its `env.cfg`).
 
 What was checked in a container with no screen: the packages, the
 clones, the build of the compiler and of the game, the menu, a level
@@ -112,8 +109,8 @@ and macOS.
 main.atm            the sequence of screens
 engine/             the engine
     pingus.h        C of the game: images with modifiers, fonts, ground maps
-    sdl.atm         the Atmos functions over pingus.h (the environment env-sdl
-                    comes from outside: `atmos --env=../env-sdl/`, in run.sh)
+    gfx.atm         the Atmos functions over pingus.h (the module `pg`; the
+                    environment env-sdl comes from main.cfg)
     engine.atm      sprites (a task each), fonts, mouse, widgets
 game/               the game screen
     game.atm        layers, clock, pause, armageddon, goal

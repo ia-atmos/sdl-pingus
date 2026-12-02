@@ -6,7 +6,7 @@
 ;; The objects drawn behind the pingus react to them at `:tock`, after
 ;; the pingus moved in the tick (see Clock in game/game.atm).
 
-val pg = import "../../engine/sdl.atm"
+val pg = import "../../engine/gfx.atm"
 val eng = import "../../engine/engine.atm"
 val pingu = import "../pingu/pingu.atm"
 val ground = import "../ground.atm"

@@ -7,7 +7,7 @@
 # cursor of the game and the frames per second.
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT=${OUT:-$ROOT/out/tst}
-BIN=${PINGUS_BIN:-"$ROOT/run.sh main.atm"}
+BIN=${PINGUS_BIN:-"${ATMOS:-atmos} $ROOT/main"}
 export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy SDL_ATM_MUTE=1
 mkdir -p "$OUT"
 

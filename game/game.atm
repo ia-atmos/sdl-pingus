@@ -10,7 +10,7 @@
 ;;  - the game ends when its goal is reached; then the block ends, and
 ;;    with it every pingu, particle, and object.
 
-val pg = import "../engine/sdl.atm"
+val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val pingu = import "pingu/pingu.atm"
 import "pingu/actions.atm"     ;; the actions, into pingu.ACTIONS

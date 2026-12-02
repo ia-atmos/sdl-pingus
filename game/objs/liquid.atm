@@ -1,7 +1,7 @@
 ;; Liquid: water or lava, repeated along its width. The pingus drown in
 ;; it, through the collision map.
 
-val pg = import "../../engine/sdl.atm"
+val pg = import "../../engine/gfx.atm"
 val eng = import "../../engine/engine.atm"
 val ground = import "../ground.atm"
 
