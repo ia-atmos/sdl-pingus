@@ -32,8 +32,8 @@ task Walker (p, g) {
             ;; 1) The ground under the pingu may have gone (a digger, a
             ;; bomber): it looks for ground a few pixels below, or falls.
             if body.rel(p, 0, -1) == pg.GP.nothing {
-                val i = loop _, i in [-2, -3, -4] {
-                    until body.rel(p, 0, i) != pg.GP.nothing, i
+                val i = loop _, d in [-2, -3, -4] {
+                    until body.rel(p, 0, d) != pg.GP.nothing, d
                 }
                 if i {
                     set p.y -= i

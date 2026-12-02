@@ -94,11 +94,11 @@ pin pg = [
     map_get = func (x, y) {
         `:number pg_map_get(pg_int($x), pg_int($y))`
     },
-    map_put = func (img, x, y, type) {
-        `pg_map_put($img, pg_int($x), pg_int($y), pg_int($type));`
+    map_put = func (img, x, y, kind) {
+        `pg_map_put($img, pg_int($x), pg_int($y), pg_int($kind));`
     },
-    map_col = func (img, x, y, type) {
-        `pg_map_col($img, pg_int($x), pg_int($y), pg_int($type));`
+    map_col = func (img, x, y, kind) {
+        `pg_map_col($img, pg_int($x), pg_int($y), pg_int($kind));`
     },
     map_remove = func (gfx, col, x, y) {
         `pg_map_remove($gfx, $col, pg_int($x), pg_int($y));`

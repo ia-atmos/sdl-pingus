@@ -348,10 +348,10 @@ task SwitchDoor (g, o) {
     val _, bh = sdl.size(box)
     val _, th = sdl.size(tcmap)
     val _, tth = sdl.size(tile)
-    pin col = \(type) {
-        pg.map_col(box, pos.x, pos.y, type)
+    pin col = \(kind) {
+        pg.map_col(box, pos.x, pos.y, kind)
         loop i in n {
-            pg.map_col(tcmap, pos.x, pos.y + (i * th) + bh, type)
+            pg.map_col(tcmap, pos.x, pos.y + (i * th) + bh, kind)
         }
     }
     col(pg.GP.solid)

@@ -241,7 +241,7 @@ task Game (path, orders) {
         eng.sound "goodidea"
         loop {
             await body.Ticks(4)
-            val t = iter.find(pingus, \(t) { pingu.can(t.pub, :bomber) })
+            val t = iter.find(pingus, \(q) { pingu.can(q.pub, :bomber) })
             while t
             emit @t :pingu.go [act=:bomber]
         }

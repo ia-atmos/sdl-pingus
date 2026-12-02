@@ -83,8 +83,8 @@ task ChoiceBox (key, s, choices, col, row, names) {
     par {
         loop {
             val e = await :mouse.button.dn until (it.button == :left) && eng.inside(box, it.x, it.y)
-            val i = loop i, c in choices {
-                until c == eng.OPTIONS@key, i
+            val i = loop j, c in choices {
+                until c == eng.OPTIONS@key, j
             } || 0
             val d = if (e.x - box.x) > (box.w // 2) => 1 => (#choices - 1)
             option_set(key, choices@((i + d) % #choices))

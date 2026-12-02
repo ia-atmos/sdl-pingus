@@ -4,8 +4,8 @@
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 
-func ground_put (img, x, y, type) {
-    pg.map_put(img, x, y, type)
+func ground_put (img, x, y, kind) {
+    pg.map_put(img, x, y, kind)
 }
 
 func ground_remove (gfx, col, x, y) {
