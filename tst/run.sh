@@ -47,9 +47,9 @@ fi
 
 # one build of the game for all the tests
 if [ -n "$ASAN" ]; then
-    ATMOS_ASAN=1 ATMOS_CFLAGS="-O1 -g" "$ATMOS" -o "$OUT/pingus" main 2>/dev/null || exit 1
+    "$ATMOS" --debug=asan,syms --emit=exe:"$OUT/pingus" main 2>/dev/null || exit 1
 else
-    "$ATMOS" -o "$OUT/pingus" main || exit 1
+    "$ATMOS" --emit=exe:"$OUT/pingus" main || exit 1
 fi
 export PINGUS_BIN="$OUT/pingus"
 
@@ -105,12 +105,12 @@ for s in options overlay; do
 done
 
 # levels as `test` blocks that drive the game themselves (the pilot
-# atmos-lang#76): under -t the environment opens no window and no audio,
+# atmos-lang#76): under --test the environment opens no window and no audio,
 # so they run with none of the variables of the test mode
 # (built first, apart: the notes of the C compiler are not their output)
 for t in bomber-test levels-test; do
     rm -f "$OUT/$t"
-    "$ATMOS" -t -o "$OUT/$t" tst/$t > /dev/null 2>&1
+    "$ATMOS" --test --emit=exe:"$OUT/$t" tst/$t > /dev/null 2>&1
     env -u SDL_VIDEODRIVER -u SDL_AUDIODRIVER -u SDL_ATM_MUTE \
         "$OUT/$t" > "$OUT/$t.out" 2>&1
     check $t "$OUT/$t.out"

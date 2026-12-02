@@ -2,7 +2,7 @@
 ;; `test` block: the game is driven by the block, with no environment
 ;; variable of the test mode (the pilot atmos-lang#76).
 ;;
-;;      atmos -t tst/bomber-test
+;;      atmos --test tst/bomber-test
 ;;
 ;; Under -t the environment opens no window and no audio (env-sdl).
 ;;

@@ -43,7 +43,7 @@ with no screen (see below what could not be checked).
    git clone https://github.com/ia-atmos/lang
    git clone https://github.com/ia-atmos/env-sdl
    git clone https://github.com/ia-atmos/sdl-pingus
-   git -C lang checkout 8507724
+   git -C lang checkout a4c48e5
    git -C env-sdl checkout 34a99f5
    ```
 
@@ -68,7 +68,7 @@ with no screen (see below what could not be checked).
    atmos main                                                  # the menu
    atmos main data/levels/tutorial/snow7-grumbel.pingus.atm    # a level
    atmos main data/worldmaps/tutorial.worldmap.atm             # the worldmap
-   atmos -o pingus main && ./pingus                            # build once, run many times
+   atmos --emit=exe:pingus main && ./pingus                    # build once, run many times
    ```
 
 5. Play. The mouse: choose an action in the panel at the left (or with

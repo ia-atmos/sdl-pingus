@@ -5,7 +5,7 @@ Measured in a container with no screen (Ubuntu 24.04, 4 cores, SDL2
 with `tools/measure.py`:
 
 ```
-atmos -o /tmp/pingus main
+atmos --emit=exe:/tmp/pingus main
 env SDL_VIDEODRIVER=dummy SDL_ATM_MUTE=1 PINGUS_COUNT=1 [PINGUS_FPS=0] \
     [SDL_ATM_KEYS=...] tools/measure.py 10 /tmp/pingus [LEVEL]
 ```
