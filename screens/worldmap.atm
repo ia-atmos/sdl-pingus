@@ -23,6 +23,7 @@ func wm_load (path) {
     val wm = eng.data_load(path)
     set wm.head.default_node = xto.tag(wm.head.default_node, true)
     set wm.head.final_node = xto.tag(wm.head.final_node, true)
+    set wm.head.short_name = xto.tag(wm.head.short_name, true)     ;; a key of the progress
     val nodes = []
     loop _, n in wm.graph.nodes {
         val name = xto.tag(n.dot.name, true)
@@ -118,9 +119,9 @@ task WmPingu (wm, me) {
     pin speed = [k=1]
     spawn {
         loop {
-            await :key.dn until iter.any([:F, :Space], \(x) { x == it.key })
+            await :key.dn until xis.in(it.key, [:F, :Space])
             set speed.k = 4
-            await :key.up until iter.any([:F, :Space], \(x) { x == it.key })
+            await :key.up until xis.in(it.key, [:F, :Space])
             set speed.k = 1
         }
     }
@@ -162,7 +163,7 @@ task WmPingu (wm, me) {
             set cur = nxt
         }
         set me.at = cur
-        set common.SAVE.worldmaps@(xto.tag(wm.head.short_name, true)) = cur
+        set common.SAVE.worldmaps@(wm.head.short_name) = cur
         common.save()
     }
 }
@@ -218,7 +219,7 @@ task WmDot (wm, n, v) {
 
 ;; WmView(wm): the worldmap, until the player chooses something.
 task WmView (wm) {
-    pin me = [at = common.SAVE.worldmaps@(xto.tag(wm.head.short_name, true)) || wm.head.default_node, goal=nil]
+    pin me = [at = common.SAVE.worldmaps@(wm.head.short_name) || wm.head.default_node, goal=nil]
     set me.goal = me.at
     pin ims = tasks()
     loop _, o in wm.objects {
@@ -280,9 +281,10 @@ task Worldmap (path) {
     pin wm = wm_load(path)
     set common.SAVE.worldmaps = common.SAVE.worldmaps || []
     set common.SAVE.stories = common.SAVE.stories || []
-    if wm.intro_story && !common.SAVE.stories@(xto.tag(wm.intro_story, true)) {
+    val intro = wm.intro_story && xto.tag(wm.intro_story, true)
+    if intro && !common.SAVE.stories@intro {
         await story.Story("data/" ++ wm.intro_story ++ ".atm")
-        set common.SAVE.stories@(xto.tag(wm.intro_story, true)) = true
+        set common.SAVE.stories@intro = true
         common.save()
     }
     loop {

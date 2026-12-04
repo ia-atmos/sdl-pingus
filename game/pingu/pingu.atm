@@ -55,10 +55,10 @@ pin ACTION_UNCATCHABLE = [ drown=true, laserkill=true, smashed=true, splashed=tr
 ;; `CHANGE_ALLOWED` of the Céu rewrite was stricter).
 func allowed (a, b) {
     ifs {
-        iter.any([:bomber, :splashed], \{ it == a }) => false
-        a == :faller  => iter.any([:floater, :climber, :bomber], \{ it == b })
+        xis.in(a, [:bomber, :splashed]) => false
+        a == :faller  => xis.in(b, [:floater, :climber, :bomber])
         a == :floater => b == :bomber
-        a == :climber => iter.any([:floater, :bomber, :jumper], \{ it == b })
+        a == :climber => xis.in(b, [:floater, :bomber, :jumper])
         else => true
     }
 }
@@ -177,7 +177,7 @@ task Pingu (g, x, y, dir, owner) {
         }
     }
     ;; the forced action, drown or splashed, ends in death
-    val st = if iter.any([:drown, :splashed], \{ it == end }) {
+    val st = if xis.in(end, [:drown, :splashed]) {
         set p.act = end
         trace(g, p, end)
         await ACTIONS@end(p, g)

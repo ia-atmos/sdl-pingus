@@ -37,7 +37,7 @@ task Start (lvl) {
         await common.Back()
         false
     } with {
-        await :key.dn until iter.any([:P, :F, :Space, :Return], \(x) { x == it.key })
+        await :key.dn until xis.in(it.key, [:P, :F, :Space, :Return])
         true
     } with {
         await common.Key(:Escape)
