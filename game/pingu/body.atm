@@ -38,7 +38,7 @@ func trunc (v) {
 
 ;; The name of a sprite of a pingu.
 func pspr (p, name) {
-    "pingus/player" ++ p.owner ++ "/" ++ name
+    string.format("pingus/player%d/%s", p.owner, name)
 }
 
 ;; The options of the sprites of pingus: in the world, with the feet at
@@ -57,7 +57,7 @@ func collides (x, y, sx, sy) {
     val falling = sy > 0.0
     ifs {
         ;; from the feet up to the head
-        trunc(nx) != trunc(x) => iter.any((0, PINGU.height), \(i) {
+        trunc(nx) != trunc(x) => iter.any((0, PINGU.height + 1), \(i) {
             val px = pg.map_get(trunc(nx), trunc(ny - i))
             (px != pg.GP.nothing) && !((px == pg.GP.bridge) && !falling)
         })

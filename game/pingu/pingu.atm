@@ -55,10 +55,10 @@ pin ACTION_UNCATCHABLE = [ drown=true, laserkill=true, smashed=true, splashed=tr
 ;; `CHANGE_ALLOWED` of the Céu rewrite was stricter).
 func allowed (a, b) {
     ifs {
-        X.in(a, [:bomber, :splashed]) => false
-        a == :faller  => X.in(b, [:floater, :climber, :bomber])
+        iter.any([:bomber, :splashed], \{ it == a }) => false
+        a == :faller  => iter.any([:floater, :climber, :bomber], \{ it == b })
         a == :floater => b == :bomber
-        a == :climber => X.in(b, [:floater, :bomber, :jumper])
+        a == :climber => iter.any([:floater, :bomber, :jumper], \{ it == b })
         else => true
     }
 }
@@ -125,11 +125,11 @@ task Go (p, g) {
         match ACTION_MODE@(e.act) {
             :wall => do {
                 set p.wall = e.act
-                trace(g, p, "+" ++ e.act)
+                trace(g, p, string.format("+%s", e.act))
             }
             :fall => do {
                 set p.fall = e.act
-                trace(g, p, "+" ++ e.act)
+                trace(g, p, string.format("+%s", e.act))
             }
             else  => return e.act
         }
@@ -147,7 +147,7 @@ task Pingu (g, x, y, dir, owner) {
     val p = pub
     ;; tests: the position of the first pingu at each tick
     spawn {
-        if (os.getenv("PINGUS_TRACE") == "2") && (p.id == (tonumber(os.getenv("PINGUS_TRACE_ID") || "0") || 0)) {
+        if (os.getenv("PINGUS_TRACE") ?? "2") && (p.id == (xto.number(os.getenv("PINGUS_TRACE_ID") || "0") || 0)) {
             loop on :tock {
                 print(string.format("tick %d %.3f %.3f %.3f %.3f %d %s", g.time, p.x, p.y, p.vx, p.vy, p.dir, p.act))
             }
@@ -177,7 +177,7 @@ task Pingu (g, x, y, dir, owner) {
         }
     }
     ;; the forced action, drown or splashed, ends in death
-    val st = if X.in(end, [:drown, :splashed]) {
+    val st = if iter.any([:drown, :splashed], \{ it == end }) {
         set p.act = end
         trace(g, p, end)
         await ACTIONS@end(p, g)

@@ -15,7 +15,7 @@ loop path in io.lines(list) {
     io.close(f)
     val t0 = os.clock()
     pin ok, v = catch true {
-        X.load(src)
+        xval.load(src)
     }
     val dt = os.clock() - t0
     if !ok {

@@ -28,9 +28,9 @@ func options_apply () {
     val o = eng.OPTIONS
     sdl.volume((o.master * o.sound) / 10000.0, (o.master * o.music) / 10000.0)
     eng.lang_set(o.lang)
-    pin r = string.split(o.resolution, "x")
+    pin r = vector.split(o.resolution, "x")
     ;; the cursor of the system is shown unless the game draws its own
-    sdl.display(o.fullscreen, tonumber(r@0) || pg.W, tonumber(r@1) || pg.H, o.grab, !o.cursor)
+    sdl.display(o.fullscreen, xto.number(r@0) || pg.W, xto.number(r@1) || pg.H, o.grab, !o.cursor)
 }
 
 ;; the saved options over the defaults, if of the same type (the saves of
@@ -44,7 +44,8 @@ set common.SAVE.options = eng.OPTIONS
 options_apply()
 
 func option_set (key, v) {
-    set eng.OPTIONS@key = v
+    ;; a copy of a text: the choices are of the screen
+    set eng.OPTIONS@key = if v ?? :bytes => xval.copy(v) => v
     options_apply()
     common.save()
     emit @:global :options [key=key]
@@ -84,7 +85,7 @@ task ChoiceBox (key, s, choices, col, row, names) {
         loop {
             val e = await :mouse.button.dn until (it.button == :left) && eng.inside(box, it.x, it.y)
             val i = loop j, c in choices {
-                until c == eng.OPTIONS@key, j
+                until c ?? eng.OPTIONS@key, j
             } || 0
             val d = if (e.x - box.x) > (box.w // 2) => 1 => (#choices - 1)
             option_set(key, choices@((i + d) % #choices))
@@ -96,7 +97,7 @@ task ChoiceBox (key, s, choices, col, row, names) {
             eng.text(f, "<", box.x, box.y)
             eng.text(f, ">", box.x + box.w, box.y, :right)
             val v = eng.OPTIONS@key
-            eng.text(f, (names && names@v) || v, box.x + (box.w // 2), box.y, :center)
+            eng.text(f, (names && names@(xto.tag(v, true))) || v, box.x + (box.w // 2), box.y, :center)
         }
     }
 }
@@ -132,7 +133,7 @@ task SliderBox (key, s, col, row) {
             if n == 0 {
                 eng.text(f, eng.tr("off"), box.x + (box.w // 2), box.y, :center)
             } else {
-                loop i in (0, n) {
+                loop i in (0, n + 1) {
                     eng.text(f, "|", box.x + ((i * (box.w - 12)) // STEPS) + 6, box.y)
                 }
             }
@@ -160,7 +161,7 @@ task Options () {
     spawn ChoiceBox(:resolution, "Resolution:", RESOLUTIONS, 1, 0)
     ;; the languages in the order of their names, as the original
     pin ls = eng.langs()
-    vector.sort(ls, \(a, b) { (LANG_NAMES@a || a) < (LANG_NAMES@b || b) })
+    vector.sort(ls, \(a, b) { (LANG_NAMES@(xto.tag(a, true)) || a) < (LANG_NAMES@(xto.tag(b, true)) || b) })
     spawn ChoiceBox(:lang,       "Language:",   ls,          1, 3, LANG_NAMES)
     spawn SliderBox(:master, "Master Volume:", 1, 5)
     spawn SliderBox(:sound,  "Sound Volume:",  1, 6)
@@ -173,7 +174,7 @@ task Options () {
         await eng.Button(ok, "core/start/ok", "core/start/ok_hover", "core/start/ok_clicked")
         eng.sound "yipee"
     } with {
-        await common.Key("Escape")
+        await common.Key(:Escape)
     }
 }
 
@@ -198,7 +199,7 @@ task Overlay () {
                     par {
                         loop {
                             await 1s
-                            set s = tostring(n) ++ " fps"
+                            set s = xto.string(n) ++ " fps"
                             set n = 0
                         }
                     } with {

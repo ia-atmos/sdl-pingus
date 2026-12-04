@@ -22,7 +22,7 @@ task Story (path) {
         loop _, page in st.pages {
             val img = page.surface.image
             val iw, ih = eng.res_frame_size(img)
-            val all = if page.text ?? :table => string.join(page.text, "") => page.text
+            val all = if page.text ?? :table => vector.join(page.text, "") => page.text
             val txt = eng.break_lines(eng.FONT.chalk_normal, eng.tr(all), 560)
             spawn eng.Sprite(img, [x=(pg.W//2) - (iw//2), y=(pg.H//2) + 10 - ih])
             ;; the text, letter by letter, until it is all there or the
@@ -31,7 +31,7 @@ task Story (path) {
             spawn {
                 loop on :draw {
                     if shown.n > 0 {
-                        eng.text(eng.FONT.chalk_normal, string.sub(txt, 0, shown.n - 1), (pg.W//2) - 280, (pg.H//2) + 35)
+                        eng.text(eng.FONT.chalk_normal, txt@(0, shown.n), (pg.W//2) - 280, (pg.H//2) + 35)
                     }
                 }
             }
@@ -44,13 +44,13 @@ task Story (path) {
             } with {
                 await eng.Button(nr, "core/misc/next", "core/misc/next_hover", "core/misc/next")
             } with {
-                await :key.dn until X.in(it.key, ["F", "Space", "Return"])
+                await :key.dn until iter.any([:F, :Space, :Return], \(x) { x == it.key })
             }
             set shown.n = #txt
             par :any {
                 await eng.Button(nr, "core/misc/next", "core/misc/next_hover", "core/misc/next")
             } with {
-                await :key.dn until X.in(it.key, ["F", "Space", "Return"])
+                await :key.dn until iter.any([:F, :Space, :Return], \(x) { x == it.key })
             }
         }
         true
@@ -58,7 +58,7 @@ task Story (path) {
         await common.LabelButton(eng.tr("skip"), pg.W - 60, pg.H - 30)
         true
     } with {
-        await common.Key("Escape")
+        await common.Key(:Escape)
         false
     }
 }

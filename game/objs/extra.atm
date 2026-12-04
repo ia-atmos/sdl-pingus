@@ -27,11 +27,11 @@ task SolidColorBackground (g, o) {
 ;; are data: one task moves and draws them all.
 task StarfieldBackground (g, o) {
     pin stars = []
-    loop _, k in [:small, :middle, :large] {
+    loop _, k in ["small", "middle", "large"] {
         val img = eng.res_surface("game/stars/" ++ k ++ "_star")
-        loop in o@(k ++ "_stars") || 0 {
-            vector.insert(stars, [img=img, x=math.random(0, g.w - 1),
-                                  y=math.random(0, g.h - 1), dx=math.random(1, 5)])
+        loop in o@(xto.tag(k ++ "_stars", true)) || 0 {
+            vector.insert(stars, [img=img, x=math.random(g.w),
+                                  y=math.random(g.h), dx=math.random(1, 6)])
         }
     }
     par {
@@ -40,7 +40,7 @@ task StarfieldBackground (g, o) {
                 set s.x += s.dx
                 if s.x > g.w {
                     set s.x = -32
-                    set s.y = math.random(0, g.h - 1)
+                    set s.y = math.random(g.h)
                 }
             }
         }
@@ -57,7 +57,7 @@ task StarfieldBackground (g, o) {
 
 ;; A flake of snow, which falls, drifts, and may pile on the ground.
 task SnowFlake (g, x, colliding) {
-    val k = math.random(0, 9)
+    val k = math.random(10)
     val name = ifs {
         k == 0 => "particles/snow1"
         k == 1 => "particles/snow2"
@@ -90,7 +90,7 @@ task SnowGenerator (g, o) {
     val n = if o.intensity == nil => 1.0 => o.intensity
     loop on :tick {
         loop in math.floor(n) + (if (n - math.floor(n)) > math.random() => 1 => 0) {
-            spawn @(g.weather) SnowFlake(g, math.random(0, g.w - 1), math.random(0, 2) == 0)
+            spawn @(g.weather) SnowFlake(g, math.random(g.w), math.random(3) == 0)
         }
     }
 }
@@ -99,10 +99,10 @@ task SnowGenerator (g, o) {
 task RainDrop (g, x) {
     pin pos = [x=x, y=-32]
     val m = 1.0 + (math.random() * 3.0)
-    val name = if math.random(0, 2) == 0 => "particles/rain2" => "particles/rain1"
+    val name = if math.random(3) == 0 => "particles/rain2" => "particles/rain1"
     pin hit = \{
         val px = pg.map_get(body.trunc(pos.x), body.trunc(pos.y))
-        ((px != pg.GP.nothing) && (px != pg.GP.outofscreen) && (math.random(0, 1) == 0)) || (pos.y > g.h)
+        ((px != pg.GP.nothing) && (px != pg.GP.outofscreen) && (math.random(2) == 0)) || (pos.y > g.h)
     }
     par :any {
         await eng.Sprite(name, pos, [world=true])
@@ -129,7 +129,7 @@ task RainGenerator (g, o) {
         loop {
             ;; at least 2 ticks between thunders, then one chance in 150
             await body.Ticks(2)
-            await :tick until math.random(0, 149) == 0
+            await :tick until math.random(150) == 0
             eng.sound "thunder"
             ;; the flash fades in 4 ticks
             pin a = [v=255]
@@ -147,7 +147,7 @@ task RainGenerator (g, o) {
     }
     loop on :tick {
         loop in 16 {
-            spawn @(g.weather) RainDrop(g, math.random(0, (g.w * 2) - 1))
+            spawn @(g.weather) RainDrop(g, math.random(g.w * 2))
         }
     }
 }

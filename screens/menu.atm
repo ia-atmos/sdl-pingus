@@ -82,7 +82,7 @@ task Menu () {
         await MenuButton(0, 120, "Exit")
         :exit
     } with {
-        await common.Key("Escape")
+        await common.Key(:Escape)
         :exit
     }
 }

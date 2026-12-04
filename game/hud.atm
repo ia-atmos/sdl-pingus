@@ -22,7 +22,7 @@ task ActionButton (g, i, act, n) {
     pin r = [x=0, y=(pg.H//2) + (i*38) - ((n*38)//2) - 19, w=60, h=38]
     pin sp = [x=r.x+3+16, y=r.y+16]
     val name = do {
-        val s = "pingus/player0/" ++ act
+        val s = string.format("pingus/player0/%s", act)
         if eng.file_exists("data/images/" ++ s ++ "/right.sprite.atm") => s ++ "/right" => s
     }
     par {
@@ -66,7 +66,7 @@ task ActionKeys (g, acts) {
     val n = #acts
     loop {
         val e = await :key.dn
-        val k = tonumber(e.key)
+        val k = xto.number(xto.string(e.key, true))     ;; the keys 0 to 9: :"0" to :"9"
         if k && (k >= 0) && (k <= 9) {
             val i = if k == 0 => 9 => k - 1
             if i < n {
@@ -127,7 +127,7 @@ task SmallMap (g) {
         loop on :draw {
             pg.map_small(r.x, r.y, r.w, r.h)
             loop _, m in g.marks {
-                if m.tag == :entrance {
+                if tag(m) == :entrance {
                     sdl.draw(ent, r.x + ((m.x*r.w)//g.w) - (ew//2), r.y + ((m.y*r.h)//g.h) - eh)
                 } else {
                     sdl.draw(ext, r.x + ((m.x*r.w)//g.w) - (xw//2), r.y + ((m.y*r.h)//g.h) - xh)

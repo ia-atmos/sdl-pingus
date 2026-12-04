@@ -15,14 +15,19 @@ val story = import "story.atm"
 val credits = import "credits.atm"
 
 ;; The graph of a worldmap: nodes by name, and their neighbors with the
-;; points of the paths between them.
+;; points of the paths between them. The names are tags (a text is a
+;; key by identity, and is compared by `??`): the nodes, the first and
+;; the last one.
 
 func wm_load (path) {
     val wm = eng.data_load(path)
+    set wm.head.default_node = xto.tag(wm.head.default_node, true)
+    set wm.head.final_node = xto.tag(wm.head.final_node, true)
     val nodes = []
     loop _, n in wm.graph.nodes {
-        set nodes@(n.dot.name) = [
-            name = n.dot.name, tag = n.tag,
+        val name = xto.tag(n.dot.name, true)
+        set nodes@name = [
+            name = name, tag = tag(n),
             x = n.dot.position@0, y = n.dot.position@1,
             level = if n.levelname => "data/levels/" ++ n.levelname ++ ".pingus.atm" => nil,
             story = if n.story => "data/" ++ n.story ++ ".atm" => nil,
@@ -31,8 +36,8 @@ func wm_load (path) {
         ]
     }
     loop _, e in wm.graph.edges {
-        val a = nodes@(e.source)
-        val b = nodes@(e.destination)
+        val a = nodes@(xto.tag(e.source, true))
+        val b = nodes@(xto.tag(e.destination, true))
         ;; the nodes own their paths, which are filled in place
         set a.next@(b.name) = []
         set b.next@(a.name) = []
@@ -113,9 +118,9 @@ task WmPingu (wm, me) {
     pin speed = [k=1]
     spawn {
         loop {
-            await :key.dn until X.in(it.key, ["F", "Space"])
+            await :key.dn until iter.any([:F, :Space], \(x) { x == it.key })
             set speed.k = 4
-            await :key.up until X.in(it.key, ["F", "Space"])
+            await :key.up until iter.any([:F, :Space], \(x) { x == it.key })
             set speed.k = 1
         }
     }
@@ -157,7 +162,7 @@ task WmPingu (wm, me) {
             set cur = nxt
         }
         set me.at = cur
-        set common.SAVE.worldmaps@(wm.head.short_name) = cur
+        set common.SAVE.worldmaps@(xto.tag(wm.head.short_name, true)) = cur
         common.save()
     }
 }
@@ -171,7 +176,7 @@ task WmDot (wm, n, v) {
     val name = if n.level => level.level_load(n.level).head.levelname => n.name
     do {
         val open = wm_open(wm, n)
-        val ok = !n.level || common.LEVELS_OK@(n.level)
+        val ok = !n.level || common.LEVELS_OK@(xto.tag(n.level, true))
         val img = ifs {
             n.story => "core/worldmap/story_dot"
             !ok || !open => "core/worldmap/dot_invalid"
@@ -213,7 +218,7 @@ task WmDot (wm, n, v) {
 
 ;; WmView(wm): the worldmap, until the player chooses something.
 task WmView (wm) {
-    pin me = [at = common.SAVE.worldmaps@(wm.head.short_name) || wm.head.default_node, goal=nil]
+    pin me = [at = common.SAVE.worldmaps@(xto.tag(wm.head.short_name, true)) || wm.head.default_node, goal=nil]
     set me.goal = me.at
     pin ims = tasks()
     loop _, o in wm.objects {
@@ -256,7 +261,7 @@ task WmView (wm) {
         ;; over the button
         await common.Label(eng.tr("Leave?"), 44, pg.H - 25, eng.FONT.chalk_small)
     } with {
-        await common.Key("Escape")
+        await common.Key(:Escape)
         nil
     } with {
         loop {
@@ -275,9 +280,9 @@ task Worldmap (path) {
     pin wm = wm_load(path)
     set common.SAVE.worldmaps = common.SAVE.worldmaps || []
     set common.SAVE.stories = common.SAVE.stories || []
-    if wm.intro_story && !common.SAVE.stories@(wm.intro_story) {
+    if wm.intro_story && !common.SAVE.stories@(xto.tag(wm.intro_story, true)) {
         await story.Story("data/" ++ wm.intro_story ++ ".atm")
-        set common.SAVE.stories@(wm.intro_story) = true
+        set common.SAVE.stories@(xto.tag(wm.intro_story, true)) = true
         common.save()
     }
     loop {

@@ -25,32 +25,32 @@ func data_load (path) {
     pin f = io.open(path) --> assert
     val s = io.read(f, :all)
     io.close(f)
-    X.load(s)
+    xval.load(s)
 }
 
 ;; The directory of a path, with no trailing `/`.
 func dirname (path) {
     var i = nil
-    var j = string.find(path, "/")
+    var j = vector.find(path, "/")
     loop {
         while j
         set i = j
-        set j = string.find(path, "/", i + 1)
+        set j = vector.find(path, "/", i + 1)
     }
-    if i => string.sub(path, 0, i - 1) => "."
+    if i => path@(0, i) => "."
 }
 
 ;; A path with no `.` and `..`.
 func path_norm (path) {
     pin out = []
-    loop _, s in string.split(path, "/") {
+    loop _, s in vector.split(path, "/") {
         ifs {
-            s == ".." => vector.remove(out)
-            s == "."  => nil
+            s ?? ".." => vector.remove(out)
+            s ?? "."  => nil
             else      => vector.insert(out, s)
         }
     }
-    string.join(out, "/")
+    vector.join(out, "/")
 }
 
 ;;; SPRITE DESCRIPTIONS ;;;
@@ -61,13 +61,14 @@ func path_norm (path) {
 pin DESCS = []
 
 func res_desc (name) {
-    val c = DESCS@name
+    val k = xto.tag(name, true)
+    val c = DESCS@k
     if c {
         return c
     }
     val base = "data/images/" ++ name
     ;; the cache owns the description, which is completed in place
-    set DESCS@name = ifs {
+    set DESCS@k = ifs {
         file_exists(base ++ ".sprite.atm") => data_load(base ++ ".sprite.atm")
         file_exists(base ++ ".png") => [path = base ++ ".png"]
         file_exists(base ++ ".jpg") => [path = base ++ ".jpg"]
@@ -76,10 +77,10 @@ func res_desc (name) {
             [path = "data/images/core/misc/404.png"]
         }
     }
-    val d = DESCS@name
+    val d = DESCS@k
     if d.path == nil {
         ;; a sprite: an absolute path is relative to the data
-        set d.path = if string.sub(d.image, 0, 0) == "/" =>
+        set d.path = if d.image@0 == '/' =>
             "data" ++ d.image =>
             path_norm(dirname(base) ++ "/" ++ d.image)
     }
@@ -255,7 +256,8 @@ task Image (img, pos) {
 pin FONTS_CACHE = []
 
 func font (name) {
-    val c = FONTS_CACHE@name
+    val k = xto.tag(name, true)
+    val c = FONTS_CACHE@k
     if c ?? :number {
         return c
     }
@@ -268,7 +270,7 @@ func font (name) {
                           g.offset@0, g.offset@1, g.advance)
         }
     }
-    set FONTS_CACHE@name = f
+    set FONTS_CACHE@k = f
     f
 }
 
@@ -285,30 +287,30 @@ pin ORIGIN = [left=0, center=1, right=2]
 ;; text(font, s, x, y [, origin [, alpha]]): a text, with the origin at
 ;; the top (`:left`, `:center`, or `:right`).
 func text (f, s, x, y, o, a) {
-    pg.font_draw(f, tostring(s), x, y, ORIGIN@(o || :left), a)
+    pg.font_draw(f, xto.string(s), x, y, ORIGIN@(o || :left), a)
 }
 
 func text_width (f, s) {
-    pg.font_width(f, tostring(s))
+    pg.font_width(f, xto.string(s))
 }
 
 ;; Breaks a text in lines of at most `w` pixels.
 func break_lines (f, s, w) {
     pin lines = []
     var cur = ""
-    loop _, word in string.split(s) {
-        val try = if cur == "" => word => cur ++ " " ++ word
-        if (text_width(f, try) > w) && (cur != "") {
+    loop _, word in string.words(s) {
+        val try = if cur ?? "" => word => cur ++ " " ++ word
+        if (text_width(f, try) > w) && (cur !? "") {
             vector.insert(lines, cur)
             set cur = word
         } else {
             set cur = try
         }
     }
-    if cur != "" {
+    if cur !? "" {
         vector.insert(lines, cur)
     }
-    string.join(lines, "\n")
+    vector.join(lines, "\n")
 }
 
 ;;; TRANSLATIONS ;;;
@@ -319,12 +321,19 @@ func break_lines (f, s, w) {
 pin LANG = [texts=nil]
 
 func tr (s) {
-    (LANG.texts && LANG.texts@s) || s
+    (LANG.texts && LANG.texts@(xto.tag(s, true))) || s
 }
 
+;; The texts by the tags of the English texts (a text is a key by
+;; identity, a tag by its name).
 func lang_set (code) {
-    set LANG.texts = if (code == nil) || (code == "en") => nil =>
-        data_load("data/po/" ++ code ++ ".po.atm").texts
+    set LANG.texts = if (code == nil) || (code ?? "en") => nil => do {
+        val t = []
+        loop k, v in data_load("data/po/" ++ code ++ ".po.atm").texts {
+            set t@(xto.tag(k, true)) = v
+        }
+        t
+    }
 }
 
 ;; The languages with enough texts, with English first.
@@ -333,7 +342,7 @@ func langs () {
     pin idx = data_load("data/po/index.atm")
     loop _, l in idx {
         if l.texts >= 100 {
-            vector.insert(v, l.lang)
+            vector.insert(v, xval.copy(l.lang))     ;; a copy: idx owns its texts
         }
     }
     v
@@ -346,7 +355,7 @@ func sound (name, vol) {
 }
 
 func music (name) {
-    if (name == nil) || (name == "") || (name == "none") {
+    if (name == nil) || (name ?? "") || (name ?? "none") {
         sdl.music_stop()
     } else {
         sdl.music("data/music/" ++ name)
@@ -447,8 +456,8 @@ task Wood () {
     val img = res_surface("core/menu/wood")
     val w, h = sdl.size(img)
     loop on :draw {
-        loop y in (0, pg.H // h) {
-            loop x in (0, pg.W // w) {
+        loop y in (0, (pg.H // h) + 1) {
+            loop x in (0, (pg.W // w) + 1) {
                 sdl.draw(img, x*w, y*h)
             }
         }

@@ -36,7 +36,7 @@ sdl.window [
     width   = W,
     height  = H,
     logical = [W, H],
-    fps     = tonumber(os.getenv("PINGUS_FPS") || "40"),
+    fps     = xto.number(os.getenv("PINGUS_FPS") || "40"),
 ]
 
 ;; The images, by their path, modifier and crop: each one is loaded once.
@@ -50,8 +50,8 @@ pin pg = [
     ;; rotated or flipped by the modifier), or nil
     img = func (path, mod, c) {
         val cx, cy, cw, ch = if c => (c@0, c@1, c@2, c@3) => (0, 0, 0, 0)
-        val k = path ++ "#" ++ tostring(mod) ++ "#" ++ tostring(cx) ++ "," ++
-                tostring(cy) ++ "," ++ tostring(cw) ++ "," ++ tostring(ch)
+        ;; a text is a key by identity: the cache is by the tag of the text
+        val k = xto.tag(string.format("%s#%s#%s,%s,%s,%s", path, mod, cx, cy, cw, ch), true)
         if IMGS@k == nil {
             set IMGS@k = `:atmos pg_img_load(pg_cstr($path), pg_int($mod), pg_int($cx), pg_int($cy), pg_int($cw), pg_int($ch))`
         }
@@ -60,10 +60,11 @@ pin pg = [
 
     ;; pg.sound(path [, vol]): plays a sound, loaded once
     sound = func (path, vol) {
-        if SOUNDS@path == nil {
-            set SOUNDS@path = sdl.sound(path)
+        val k = xto.tag(path, true)
+        if SOUNDS@k == nil {
+            set SOUNDS@k = sdl.sound(path)
         }
-        val snd = SOUNDS@path
+        val snd = SOUNDS@k
         if snd {
             sdl.play(snd, if vol == nil => 1.0 => vol)
         }
@@ -115,7 +116,7 @@ pin pg = [
 spawn {
     if os.getenv("PINGUS_COUNT") {
         defer {
-            print("frames: " ++ tostring(sdl.frame()))
+            print("frames: " ++ xto.string(sdl.frame()))
         }
         await(false)
     }

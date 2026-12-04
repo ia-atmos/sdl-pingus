@@ -30,7 +30,7 @@ task Smasher (g, o) {
         await eng.Sprite("traps/smasher", pos, one)
         eng.sound "tenton"
         loop in 20 {
-            spawn @(g.smoke) particles.SmokeParticle(pos.x + 20 + math.random(0, 259), pos.y + 180,
+            spawn @(g.smoke) particles.SmokeParticle(pos.x + 20 + math.random(260), pos.y + 180,
                                             math.random() - 0.5, math.random() - 0.5)
         }
         loop _, t in g.pingus {

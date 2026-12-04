@@ -21,7 +21,7 @@ test {
         emit :frame [n=n+1, us=25000]
         emit :draw
     }
-    emit :key.dn [key="Escape"]
+    emit :key.dn [key=:Escape]
     ;; the bomber died at the tick 280 (as tst/golden/bomber.out), and
     ;; no pingu is out yet
     val r = g.ret

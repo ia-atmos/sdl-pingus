@@ -17,7 +17,7 @@ task PinguParticle (g, x, y) {
         pg.map_get(pos.x, pos.y) != pg.GP.nothing
     }
 
-    loop in 50 + math.random(0, 74) {
+    loop in 50 + math.random(75) {
         await :tick
         set vy += body.PINGU.gravity
         loop in body.trunc(math.abs(vy)) {
@@ -44,9 +44,9 @@ task PinguParticle (g, x, y) {
 ;; Smoke, which goes away.
 task SmokeParticle (x, y, vx, vy) {
     pin pos = [x=x, y=y]
-    val name = if math.random(0, 1) == 0 => "particles/smoke" => "particles/smoke2"
+    val name = if math.random(2) == 0 => "particles/smoke" => "particles/smoke2"
     spawn eng.Sprite(name, pos, [world=true])
-    loop in 25 + math.random(0, 9) {
+    loop in 25 + math.random(10) {
         await :tick
         set pos.x += vx
         set pos.y += vy

@@ -26,12 +26,12 @@ val objs = import "objs.atm"
 
 task Orders (g, orders) {
     val s = orders || os.getenv("PINGUS_ORDERS")
-    if !s || (s == "") {
+    if !s || (s ?? "") {
         await(false)
     }
-    loop _, o in string.split(s, ",") {
-        pin f = string.split(o, ":")
-        val t, n, act = tonumber(f@0), tonumber(f@1), f@2
+    loop _, o in vector.split(s, ",") {
+        pin f = vector.split(o, ":")
+        val t, n, act = xto.number(f@0), xto.number(f@1), xto.tag(f@2, true)
         ;; after the whole tick, as the original applies the events of
         ;; a demo after the update of the world
         if g.time < t {
@@ -43,7 +43,7 @@ task Orders (g, orders) {
                     set g.actions@act -= 1
                     emit @k :pingu.go [act=act]
                 } else {
-                    pingu.trace(g, k.pub, "refuses:" ++ act)
+                    pingu.trace(g, k.pub, string.format("refuses:%s", act))
                 }
             }
         }
@@ -135,7 +135,7 @@ task Game (path, orders) {
             released = 0, alive = 0, exited = 0, killed = 0,
             allowed = head.number_of_pingus, to_save = head.number_to_save,
         ],
-        actions = if head.actions => X.copy(head.actions) => [],
+        actions = if head.actions => xval.copy(head.actions) => [],
         next = acts@0,
         time = 0,
         limit = if head.time == nil => -1 => head.time,
@@ -146,7 +146,7 @@ task Game (path, orders) {
     pin ids = []
     loop _, o in items {
         if o.id {
-            set ids@(o.id) = o
+            set ids@(xto.tag(o.id, true)) = o
         }
     }
     loop _, o in items {
@@ -180,7 +180,7 @@ task Game (path, orders) {
                 spawn @back objs.FakeExit(g, o)
             }
             :hammer            => spawn @traps objs.Hammer(g, o)
-            :teleporter        => spawn @back objs.Teleporter(g, o, ids@(o.target_id))
+            :teleporter        => spawn @back objs.Teleporter(g, o, ids@(xto.tag(o.target_id, true)))
             :teleporter_target => spawn @back objs.TeleporterTarget(g, o)
             :iceblock          => spawn @back objs.IceBlock(g, o)
             :conveyorbelt      => spawn @back objs.ConveyorBelt(g, o)
@@ -194,7 +194,7 @@ task Game (path, orders) {
     do {
         var x, y, n = 0, 0, 0
         loop _, m in g.marks {
-            if m.tag == :entrance {
+            if tag(m) == :entrance {
                 set x, y, n = x + m.x, y + m.y, n + 1
             }
         }
@@ -251,17 +251,17 @@ task Game (path, orders) {
     spawn {
         loop e on :key.dn {
             match e.key {
-                "P"     => emit :game.pause
-                "S"     => emit :game.step
-                "A"     => emit :game.armageddon
-                "F"     => emit :game.ff.on
-                "Space" => emit :game.ff.on
+                :P      => emit :game.pause
+                :S      => emit :game.step
+                :A      => emit :game.armageddon
+                :F      => emit :game.ff.on
+                :Space  => emit :game.ff.on
                 else    => nil
             }
         }
     }
     spawn {
-        loop on :key.up until (it.key == "F") || (it.key == "Space") {
+        loop on :key.up until (it.key == :F) || (it.key == :Space) {
             emit :game.ff.off
         }
     }
@@ -295,7 +295,7 @@ task Game (path, orders) {
         }
         await :tick until g.time >= g.limit
     } with {
-        await :key.dn until it.key == "Escape"
+        await :key.dn until it.key == :Escape
         true
     }
     if quit != true {
@@ -305,7 +305,7 @@ task Game (path, orders) {
     [
         saved = c.exited, killed = c.killed, total = c.allowed,
         needed = c.to_save, time = g.time, limit = g.limit,
-        name = head.levelname,
+        name = xval.copy(head.levelname),     ;; lvl owns its texts
     ]
 }
 

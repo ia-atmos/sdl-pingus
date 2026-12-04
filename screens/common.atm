@@ -70,9 +70,19 @@ task Key (name) {
 
 ;;; PROGRESS ;;;
 
-;; The progress of the player, saved with `X.dump`: the levels solved,
-;; and the dots of the worldmaps.
+;; The progress of the player, saved with `xval.dump`: the levels solved,
+;; the stories seen, and the dots of the worldmaps. The keys are tags (a
+;; text is a key by identity): a save of texts, as the first versions
+;; wrote, is read as tags.
 val SAVE_PATH = (os.getenv("PINGUS_HOME") || os.getenv("HOME") || "/tmp") ++ "/.pingus-atmos.atm"
+
+func tags (t) {
+    val r = []
+    loop k, v in t {
+        set r@(if k ?? :bytes => xto.tag(k, true) => k) = if v ?? :bytes => xto.tag(v, true) => v
+    }
+    r
+}
 
 func save_load () {
     pin f = io.open(SAVE_PATH)
@@ -82,9 +92,15 @@ func save_load () {
     val s = io.read(f, :all)
     io.close(f)
     val ok, v = catch true {
-        X.load(s)
+        xval.load(s)
     }
-    if ok && (v ?? :table) => v => [levels=[]]
+    if !(ok && (v ?? :table)) {
+        return [levels=[]]
+    }
+    set v.levels = tags(v.levels || [])
+    set v.stories = v.stories && tags(v.stories)
+    set v.worldmaps = v.worldmaps && tags(v.worldmaps)
+    v
 }
 
 pin SAVE = save_load()
@@ -92,16 +108,17 @@ pin SAVE = save_load()
 func save () {
     pin f = io.open(SAVE_PATH, "w")
     if f {
-        io.write(f, X.dump(SAVE), "\n")
+        io.write(f, xval.dump(SAVE), "\n")
         io.close(f)
     }
 }
 
 ;; A level is solved, or only played.
 func level_store (path, r) {
-    val old = SAVE.levels@path
+    val k = xto.tag(path, true)
+    val old = SAVE.levels@k
     val ok = r.saved >= r.needed
-    set SAVE.levels@path = [
+    set SAVE.levels@k = [
         solved = (old && old.solved) || ok,
         saved  = math.max((old && old.saved) || 0, r.saved),
     ]
@@ -109,7 +126,7 @@ func level_store (path, r) {
 }
 
 func level_solved (path) {
-    val l = SAVE.levels@path
+    val l = SAVE.levels@(xto.tag(path, true))
     l && l.solved
 }
 
@@ -120,7 +137,7 @@ pin LEVELS_OK = do {
     loop i in #idx {
         val l = idx@i
         if l.ok {
-            set t@("data/" ++ l.file) = true
+            set t@(xto.tag("data/" ++ l.file, true)) = true
         }
     }
     t

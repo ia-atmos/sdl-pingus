@@ -29,7 +29,7 @@ if sdl.testing() {
 }
 
 func ends (s, suffix) {
-    (#s >= #suffix) && (string.sub(s, #s - #suffix) == suffix)
+    (#s >= #suffix) && (s@((#s) - #suffix, +) ?? suffix)
 }
 
 val file = ...
@@ -73,7 +73,7 @@ par :any {
     }
 } with {
     loop {
-        await <:go.options || :key.dn [key="F5"]>
+        await <:go.options || :key.dn [key=:F5]>
         emit :screens.mute [true]
         await options.Options()
         emit :screens.mute [false]

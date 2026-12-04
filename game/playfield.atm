@@ -95,11 +95,11 @@ task Playfield (g) {
     } with {
         ;; scrolling: the arrow keys, while pressed
         loop {
-            val e = await :key.dn until X.in(it.key, ["Left", "Right", "Up", "Down"])
+            val e = await :key.dn until iter.any([:Left, :Right, :Up, :Down], \(x) { x == it.key })
             val dx, dy = match e.key {
-                "Left"  => (-1, 0)
-                "Right" => (1, 0)
-                "Up"    => (0, -1)
+                :Left   => (-1, 0)
+                :Right  => (1, 0)
+                :Up     => (0, -1)
                 else    => (0, 1)
             }
             watching :key.up until it.key == e.key {
@@ -131,7 +131,7 @@ task Playfield (g) {
                 center(if q.dir == -1 => left => right, x, y)
                 var s = eng.tr(pingu.ACTION_NAME@(q.act))
                 if q.act == :bridger {
-                    set s = s ++ " (" ++ (q.bricks || 0) ++ ")"
+                    set s = s ++ string.format(" (%d)", q.bricks || 0)
                 }
                 if q.wall || q.fall {
                     set s = s ++ "[" ++ (if q.wall => "c" => "") ++ (if q.fall => "f" => "") ++ "]"
