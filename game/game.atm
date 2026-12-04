@@ -146,7 +146,7 @@ task Game (path, orders) {
     pin ids = []
     loop _, o in items {
         if o.id {
-            set ids@(xto.tag(o.id, true)) = o
+            set ids@(o.id) = o
         }
     }
     loop _, o in items {
@@ -180,7 +180,7 @@ task Game (path, orders) {
                 spawn @back objs.FakeExit(g, o)
             }
             :hammer            => spawn @traps objs.Hammer(g, o)
-            :teleporter        => spawn @back objs.Teleporter(g, o, ids@(xto.tag(o.target_id, true)))
+            :teleporter        => spawn @back objs.Teleporter(g, o, ids@(o.target_id))
             :teleporter_target => spawn @back objs.TeleporterTarget(g, o)
             :iceblock          => spawn @back objs.IceBlock(g, o)
             :conveyorbelt      => spawn @back objs.ConveyorBelt(g, o)

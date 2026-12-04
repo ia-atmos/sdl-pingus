@@ -54,6 +54,10 @@ func level_flatten (objs, dx, dy, ov, out) {
             else => do {
                 ;; the list owns the copy, which is completed in place
                 val c = vector.insert(out, xval.copy(obj))      ;; with its tag
+                ;; the ids are tags: a text is compared by identity, and
+                ;; is a key by identity (the teleporters, the doors)
+                set c.id = c.id && xto.tag(c.id, true)
+                set c.target_id = c.target_id && xto.tag(c.target_id, true)
                 if c.position {
                     set c.position = [
                         ;; reals, as the original: a pingu starts at the
