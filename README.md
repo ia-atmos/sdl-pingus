@@ -43,8 +43,8 @@ with no screen (see below what could not be checked).
    git clone https://github.com/ia-atmos/lang
    git clone https://github.com/ia-atmos/env-sdl
    git clone https://github.com/ia-atmos/sdl-pingus
-   git -C lang checkout 461298a       # the branch lang-next
-   git -C env-sdl checkout fad71dc    # the branch lang-next
+   git -C lang checkout e414ef85       # the branch lang-next
+   git -C env-sdl checkout 9affe8f    # the branch lang-next
    ```
 
    The compiler (`lang`) and the environment (`env-sdl`: the window, the

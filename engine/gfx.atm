@@ -53,7 +53,7 @@ pin pg = [
         ;; a text is a key by identity: the cache is by the tag of the text
         val k = xto.tag(string.format("%s#%s#%s,%s,%s,%s", path, mod, cx, cy, cw, ch), true)
         if IMGS@k == nil {
-            set IMGS@k = `:atmos pg_img_load(pg_cstr($path), pg_int($mod), pg_int($cx), pg_int($cy), pg_int($cw), pg_int($ch))`
+            set IMGS@k = `:atmos pg_img_load($path:text, pg_int($mod), pg_int($cx), pg_int($cy), pg_int($cw), pg_int($ch))`
         }
         IMGS@k
     },
@@ -79,10 +79,10 @@ pin pg = [
     },
     font_draw = func (f, txt, x, y, origin, a) {
         val alpha = if a == nil => 255 => a
-        `pg_font_draw(pg_int($f), pg_cstr($txt), pg_int($x), pg_int($y), pg_int($origin), pg_int($alpha));`
+        `pg_font_draw(pg_int($f), $txt:text, pg_int($x), pg_int($y), pg_int($origin), pg_int($alpha));`
     },
     font_width = func (f, txt) {
-        `:number pg_font_width(pg_int($f), pg_cstr($txt))`
+        `:number pg_font_width(pg_int($f), $txt:text)`
     },
 
     ;; the ground: see `engine/pingus.h`
