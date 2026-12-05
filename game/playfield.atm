@@ -1,7 +1,7 @@
 ;; The playfield: the view over the level, the scrolling, the pingu
 ;; under the mouse, and the clicks that give actions.
 
-import math, string, is
+import math, string, is, iter
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val pingu = import "pingu/pingu.atm"
@@ -31,11 +31,17 @@ func pingu_at (g, mx, my) {
     best
 }
 
+;; A click on the panel, the small map or a button of the HUD is theirs,
+;; not of the playfield, as the components of the original.
+func on_hud (g, x, y) {
+    iter.any(g.hud, \(r) { eng.inside(r, x, y) })
+}
+
 task Playfield (g) {
     par {
         ;; a click on a pingu gives it the selected action, if there is
         ;; one left
-        loop e on :mouse.button.dn until e.button == :left {
+        loop e on :mouse.button.dn until (e.button == :left) && !on_hud(g, e.x, e.y) {
             val t = pingu_at(g, e.x, e.y)
             val act = g.next
             if t && act && pingu.can(t.pub, act) && ((g.actions@act || 0) > 0) {
@@ -48,7 +54,7 @@ task Playfield (g) {
         ;; level follows the mouse (drag and drop), or scrolls at a speed
         ;; from the point of the click (a band)
         loop {
-            val e = await :mouse.button.dn until it.button == :right
+            val e = await :mouse.button.dn until (it.button == :right) && !on_hud(g, it.x, it.y)
             watching :mouse.button.up until it.button == :right {
                 if eng.OPTIONS.dragdrop {
                     val cx, cy = eng.CAM.x, eng.CAM.y
@@ -103,12 +109,13 @@ task Playfield (g) {
                 :Up     => (0, -1)
                 else    => (0, 1)
             }
-            watching :key.up until it.key == e.key {
-                loop us on :clock {
-                    set eng.CAM.x += dx * (us // 2000)
-                    set eng.CAM.y += dy * (us // 2000)
-                    cam_clamp(g)
-                }
+            ;; while the key is down: its state, not its release, which a
+            ;; muted screen (the options over it) would not see
+            loop us on :clock {
+                while sdl.key(e.key)
+                set eng.CAM.x += dx * (us // 2000)
+                set eng.CAM.y += dy * (us // 2000)
+                cam_clamp(g)
             }
         }
     } with {
