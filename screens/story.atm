@@ -28,26 +28,34 @@ task Story (path) {
             spawn eng.Sprite(img, [x=(pg.W//2) - (iw//2), y=(pg.H//2) + 10 - ih])
             ;; the text, letter by letter, until it is all there or the
             ;; player wants it all
-            pin shown = [n=0, t=0]
+            ;; by characters, as the original (UTF-8): where each one starts
+            pin starts = []
+            loop k, b in txt {
+                if (b & 0xC0) != 0x80 {
+                    vector.insert(starts, k)
+                }
+            }
+            pin shown = [n=0, t=0]      ;; characters
             spawn {
                 loop on :draw {
                     if shown.n > 0 {
-                        eng.text(eng.FONT.chalk_normal, txt@(0, shown.n), (pg.W//2) - 280, (pg.H//2) + 35)
+                        val j = if shown.n < #starts => starts@(shown.n) => #txt
+                        eng.text(eng.FONT.chalk_normal, txt@(0, j), (pg.W//2) - 280, (pg.H//2) + 35)
                     }
                 }
             }
             par :any {
                 loop us on :clock {
                     set shown.t += us / 1000
-                    set shown.n = math.min(#txt, body.trunc(shown.t * 0.02))
-                    until shown.n >= #txt
+                    set shown.n = math.min(#starts, body.trunc(shown.t * 0.02))
+                    until shown.n >= #starts
                 }
             } with {
                 await eng.Button(nr, "core/misc/next", "core/misc/next_hover", "core/misc/next")
             } with {
                 await :key.dn until is.in(it.key, [:F, :Space, :Return])
             }
-            set shown.n = #txt
+            set shown.n = #starts
             par :any {
                 await eng.Button(nr, "core/misc/next", "core/misc/next_hover", "core/misc/next")
             } with {
