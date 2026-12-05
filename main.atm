@@ -29,7 +29,7 @@ if sdl.testing() {
 }
 
 func ends (s, suffix) {
-    (#s >= #suffix) && (s@((#s) - #suffix, +) ?? suffix)
+    (#s >= #suffix) && (s@(#s - #suffix, +) ?? suffix)
 }
 
 val file = ...
