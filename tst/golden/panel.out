@@ -1,0 +1,10 @@
+view 0 440
+  150 pingu  0 faller     325  640
+  191 pingu  0 walker     325  784
+  210 pingu  0 basher     344  784
+  237 pingu  0 walker     353  785
+view 0 440
+  150 pingu  0 faller     325  640
+  191 pingu  0 walker     325  784
+  210 pingu  0 bomber     344  784
+  240 pingu  0 dead       344  784

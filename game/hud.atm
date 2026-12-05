@@ -7,7 +7,7 @@
 ;; `:game.ff.on` and `:game.ff.off`. None of them keeps a flag of its
 ;; state: the state is where its code is.
 
-import math, string, to
+import math, string, to, data, vector
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val pingu = import "pingu/pingu.atm"
@@ -21,20 +21,27 @@ val playfield = import "playfield.atm"
 
 task ActionButton (g, i, act, n) {
     pin r = [x=0, y=(pg.H//2) + (i*38) - ((n*38)//2) - 19, w=60, h=38]
+    vector.insert(g.hud, data.copy(r))     ;; the clicks here are not of the playfield
     pin sp = [x=r.x+3+16, y=r.y+16]
     val name = do {
         val s = string.format("pingus/player0/%s", act)
         if eng.file_exists("data/images/" ++ s ++ "/right.sprite.atm") => s ++ "/right" => s
     }
     par {
-        loop {
-            ;; selected
-            if (i != 0) || (g.next != act) {
-                ;; not selected: until clicked, or selected by key
-                watching :game.select until it.i == i {
+        ;; the first button starts selected: its first turn skips the
+        ;; state of not selected (the state is the position, not g.next,
+        ;; which another button sets only after its own emit)
+        loop k {
+            if (k > 0) || (i != 0) {
+                ;; not selected: until clicked, or selected by key; the
+                ;; click is announced after the watching, which the
+                ;; announce itself would abort
+                val clicked = watching :game.select until it.i == i {
                     spawn eng.Sprite("core/buttons/buttonbackground", r)
                     spawn eng.Sprite(name, sp, [anchor=:center, still=true])
                     await eng.Click(r)
+                }
+                if clicked {
                     emit @:parent :game.select [i=i, act=act]
                 }
             }
@@ -105,6 +112,7 @@ task Time (g) {
 ;; exits. A click (or a drag) on it moves the view.
 task SmallMap (g) {
     pin r = [x=5, y=pg.H-105, w=175, h=100]
+    vector.insert(g.hud, data.copy(r))     ;; the clicks here are not of the playfield
     val ent = eng.res_surface("core/misc/smallmap_entrance")
     val ext = eng.res_surface("core/misc/smallmap_exit")
     val ew, eh = sdl.size(ent)
@@ -156,6 +164,7 @@ task SmallMap (g) {
 ;; variable, only a loop and a timeout.
 task Armageddon (g) {
     pin r = [x=pg.W-44, y=pg.H-65, w=38, h=60]
+    vector.insert(g.hud, data.copy(r))     ;; the clicks here are not of the playfield
     pin pos = [x=r.x+19, y=r.y+30]
     spawn eng.Sprite("core/buttons/hbuttonbgb", r)
     do {
@@ -176,6 +185,7 @@ task Armageddon (g) {
 ;; Fast forward: on while the button is pressed.
 task FastForward (g) {
     pin r = [x=pg.W-84, y=pg.H-65, w=38, h=60]
+    vector.insert(g.hud, data.copy(r))     ;; the clicks here are not of the playfield
     pin pos = [x=r.x+19, y=r.y+30]
     spawn {
         loop {
@@ -198,6 +208,7 @@ task FastForward (g) {
 ;; Pause: shows the state of the pause, and toggles it on click.
 task Pause (g) {
     pin r = [x=pg.W-124, y=pg.H-65, w=38, h=60]
+    vector.insert(g.hud, data.copy(r))     ;; the clicks here are not of the playfield
     pin pos = [x=r.x+19, y=r.y+30]
     spawn {
         loop {

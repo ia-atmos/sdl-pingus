@@ -11,6 +11,7 @@
 #   - the engine: a sprite, a text, and a scripted click;
 #   - the screens: screenshots at fixed frames, compared with tst/shots/;
 #   - the mouse: tst/clicks.sh, buttons and clicks on a pingu;
+#   - the panel: tst/panel.sh, actions chosen and chosen again;
 #   - the options: tst/options.sh, the screen, the save, the scrolling;
 #   - the levels: the scripted levels of tst/levels.txt, whose traces are
 #     compared with tst/golden/.
@@ -86,6 +87,10 @@ check screens "$OUT/screens.out"
 # the game with the mouse only
 tst/clicks.sh > "$OUT/clicks.out" 2>&1
 check clicks "$OUT/clicks.out"
+
+# the panel: a button chosen again, the first one after another
+tst/panel.sh > "$OUT/panel.out" 2>&1
+check panel "$OUT/panel.out"
 
 # the worldmap: a click walks the pingu to an open dot
 tst/worldmap.sh > "$OUT/worldmap.out" 2>&1
