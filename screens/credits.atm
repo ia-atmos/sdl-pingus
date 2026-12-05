@@ -8,7 +8,7 @@ val common = import "common.atm"
 
 task Credits () {
     pin lines = []
-    loop l in io.lines("data/credits/pingus.credits") {
+    loop _, l in io.lines("data/credits/pingus.credits") {
         vector.insert(lines, l)
     }
     spawn common.Board()

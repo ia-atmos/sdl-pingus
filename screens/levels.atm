@@ -99,7 +99,7 @@ task Item (it_, i, r, draw, can, marker) {
 ;; The levelsets, with the levels that the game supports.
 func levelsets () {
     val out = []
-    loop f in io.lines("data/levelsets/index.txt") {
+    loop _, f in io.lines("data/levelsets/index.txt") {
         ;; the list owns the levelset, which is completed in place, and
         ;; removed if it has no level the port supports
         val ls = vector.insert(out, eng.data_load("data/levelsets/" ++ f))
