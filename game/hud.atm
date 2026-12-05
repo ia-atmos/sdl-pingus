@@ -138,7 +138,7 @@ task SmallMap (g) {
             val vh = math.min(r.h, (pg.H*r.h)//g.h)
             sdl.rect(0x00FF00FF, r.x + ((eng.CAM.x*r.w)//g.w), r.y + ((eng.CAM.y*r.h)//g.h), vw, vh)
             ;; the pingus
-            loop _, t in g.pingus {
+            loop t in g.pingus {
                 val q = t.pub
                 val x = r.x + ((q.x*r.w)//g.w)
                 val y = r.y + ((q.y*r.h)//g.h)

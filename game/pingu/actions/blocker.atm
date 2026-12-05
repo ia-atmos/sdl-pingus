@@ -10,7 +10,7 @@ task Blocker (p, g) {
         if body.rel(p, 0, -1) == pg.GP.nothing {
             return :faller
         }
-        loop _, t in g.pingus {
+        loop t in g.pingus {
             val q = t.pub
             if (q != p) && (q.x > p.x-16) && (q.x < p.x+16) &&
                (q.y > p.y-32) && (q.y < p.y+5)

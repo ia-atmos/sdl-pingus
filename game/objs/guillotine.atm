@@ -9,7 +9,7 @@ task Guillotine (g, o) {
         val _, dir = watching :guillotine.kill {
             spawn eng.Sprite("traps/guillotineidle", pos, [world=true])
             loop on :tick {
-                loop _, t in g.pingus {
+                loop t in g.pingus {
                     val q = t.pub
                     if (q.x > pos.x+38) && (q.x < pos.x+42) && (q.y > pos.y+90) && (q.y < pos.y+98) {
                         val d = q.dir

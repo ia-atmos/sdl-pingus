@@ -8,7 +8,7 @@ task LaserExit (g, o) {
         watching :laser.kill {
             spawn eng.Sprite("traps/laser_exit", pos, [world=true, still=true])
             loop on :tick {
-                loop _, t in g.pingus {
+                loop t in g.pingus {
                     val q = t.pub
                     if (q.x < pos.x+34+10) && (q.x > pos.x+34) && (q.y < pos.y+43+20) && (q.y > pos.y+43) {
                         emit @t :pingu.set [act=:laserkill]

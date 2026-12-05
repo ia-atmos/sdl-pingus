@@ -18,7 +18,7 @@ func pingu_at (g, mx, my) {
     val lx = mx + eng.CAM.x
     val ly = my + eng.CAM.y
     var best, dist = nil, 500.0
-    loop _, t in g.pingus {
+    loop t in g.pingus {
         val q = t.pub
         if (lx > q.x-16) && (lx < q.x+16) && (ly > q.y-32) && (ly < q.y) {
             val d = math.sqrt(((q.x-lx)*(q.x-lx)) + ((q.y-16-ly)*(q.y-16-ly)))

@@ -33,7 +33,7 @@ task Smasher (g, o) {
             spawn @(g.smoke) particles.SmokeParticle(pos.x + 20 + math.random(260), pos.y + 180,
                                             math.random() - 0.5, math.random() - 0.5)
         }
-        loop _, t in g.pingus {
+        loop t in g.pingus {
             val q = t.pub
             if (q.x > pos.x+30) && (q.x < pos.x+250) && (q.y > pos.y+90) && (q.y < pos.y+190) {
                 emit @t :pingu.set [act=:splashed]

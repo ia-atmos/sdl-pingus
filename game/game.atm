@@ -37,7 +37,7 @@ task Orders (g, orders) {
         if g.time < t {
             await :tock until g.time >= t
         }
-        loop _, k in g.pingus {
+        loop k in g.pingus {
             if k.pub.id == n {
                 if pingu.can(k.pub, act) && ((g.actions@act || 0) > 0) {
                     set g.actions@act -= 1

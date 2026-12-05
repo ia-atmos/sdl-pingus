@@ -169,7 +169,7 @@ task FakeExit (g, o) {
             await(s)
         } with {
             await :sprite.frame until it.n == 4
-            loop _, t in g.pingus {
+            loop t in g.pingus {
                 if zone(t.pub) {
                     emit @t :pingu.set [act=:splashed]
                 }
@@ -186,7 +186,7 @@ task Hammer (g, o) {
     ;; down, one frame per tick, it splashes, and goes up
     loop {
         await eng.Sprite("traps/hammer", pos, one)
-        loop _, t in g.pingus {
+        loop t in g.pingus {
             val q = t.pub
             if (q.act != :splashed) && zones.in_zone(pos, q, 55, 146, 77, 185) {
                 emit @t :pingu.set [act=:splashed]
@@ -221,7 +221,7 @@ task Teleporter (g, o, target) {
     loop on :tock {
         val hit = iter.any(g.pingus, \(t) { zones.in_zone(pos, t.pub, -3, -52, 3, 0) })
         if hit {
-            loop _, t in g.pingus {
+            loop t in g.pingus {
                 if zones.in_zone(pos, t.pub, -3, -52, 3, 0) {
                     set t.pub.x = target.position@0
                     set t.pub.y = target.position@1
@@ -316,7 +316,7 @@ task ConveyorBelt (g, o) {
     }
     spawn @ss eng.Sprite("worldobjs/conveyorbelt_right", [x=pos.x + lw + (n*mw), y=pos.y], [world=true])
     loop on :tock {
-        loop _, t in g.pingus {
+        loop t in g.pingus {
             if zones.in_zone(pos, t.pub, 0, -2, 15 * (n + 2), 10) {
                 set t.pub.x -= speed * 0.025
             }
