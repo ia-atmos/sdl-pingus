@@ -195,16 +195,17 @@ task Sprite (name, pos, o) {
     ;; the frame is the data of the drawing, which the time advances
     var frame = if opt.back => n - 1 - (opt.frame || 0) => opt.frame || 0
 
-    var t = 0
-    val total = delay * n
-    val func advance (ms) {
-        set t += ms
+    var t = 0                       ;; microseconds
+    val us_frame = delay * 1000
+    val total = us_frame * n
+    val func advance (us) {
+        set t += us
         val done = t >= total
         if done && loops {
             set t = t % total
         }
         if !done || loops {
-            val f = if opt.back => n - 1 - (t // delay) => t // delay
+            val f = if opt.back => n - 1 - (t // us_frame) => t // us_frame
             if f != frame {
                 set frame = f
                 emit @:parent :sprite.frame [n=f]
@@ -219,11 +220,11 @@ task Sprite (name, pos, o) {
         } else {
             if opt.world {
                 loop on :tick {
-                    until advance(33)
+                    until advance(33000)
                 }
             } else {
                 loop us on :clock {
-                    until advance(us // 1000)
+                    until advance(us)
                 }
             }
         }
