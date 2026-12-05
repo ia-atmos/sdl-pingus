@@ -338,14 +338,9 @@ func lang_set (code) {
 
 ;; The languages with enough texts, with English first.
 func langs () {
-    val v = ["en"]
-    pin idx = data_load("data/po/index.atm")
-    loop _, l in idx {
-        if l.texts >= 100 {
-            vector.insert(v, xval.copy(l.lang))     ;; a copy: idx owns its texts
-        }
-    }
-    v
+    ["en"] <++ data_load("data/po/index.atm")
+        -> iter.filter(\{ it.texts >= 100 })
+        -> iter.map(\{ it.lang })
 }
 
 ;;; SOUNDS ;;;

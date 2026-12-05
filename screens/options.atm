@@ -44,8 +44,8 @@ set common.SAVE.options = eng.OPTIONS
 options_apply()
 
 func option_set (key, v) {
-    ;; a copy of a text: the choices are of the screen
-    set eng.OPTIONS@key = if v ?? :bytes => xval.copy(v) => v
+    ;; a copy: a choice (a text) is of the screen
+    set eng.OPTIONS@key = xval.copy(v)
     options_apply()
     common.save()
     emit @:global :options [key=key]
