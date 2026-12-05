@@ -21,7 +21,7 @@ func level_load (path) {
     ;; a name in pieces, as `""Crystal-Desert" Temple"` of a level
     val n = lvl.head.levelname
     set lvl.head.levelname = ifs {
-        n == nil     => path
+        n == nil     => data.copy(path)    ;; its own: Game unpins it
         n ?? :table  => vector.join(n, "\"")
         else         => n
     }
