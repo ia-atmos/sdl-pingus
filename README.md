@@ -43,7 +43,7 @@ with no screen (see below what could not be checked).
    git clone https://github.com/ia-atmos/lang
    git clone https://github.com/ia-atmos/env-sdl
    git clone https://github.com/ia-atmos/sdl-pingus
-   git -C lang checkout cbcb5180# the branch lang-next
+   git -C lang checkout 57b41c90      # the branch lang-next
    git -C env-sdl checkout 9affe8f    # the branch lang-next
    ```
 
@@ -191,7 +191,9 @@ fixed random seed, and scripted keys and mouse:
       the official game ([doc/bench.md](doc/bench.md))
 - [x] P9 Later items: the 12 objects and 4 actions that Céu did not have
 - [x] The levels of the official game, and its timings: compared tick by
-      tick on its demos: all the 154 that it plays give the same trace
+      tick on its demos: all the 154 that it plays gave the same trace
+      (`3ef9c0f`); since some timings were relaxed for expressiveness,
+      146 do, and the 8 others differ on purpose
       ([doc/fidelity.md](doc/fidelity.md))
 - [x] Translations: the `.po` files of the game, chosen in the options
 - [x] The options of the official game (all but its choice of renderer)
