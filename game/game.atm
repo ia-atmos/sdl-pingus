@@ -305,7 +305,7 @@ task Game (path, orders) {
     [
         saved = c.exited, killed = c.killed, total = c.allowed,
         needed = c.to_save, time = g.time, limit = g.limit,
-        name = xval.copy(head.levelname),     ;; lvl owns its texts
+        name = unpin head.levelname,      ;; out of lvl, which ends here
     ]
 }
 

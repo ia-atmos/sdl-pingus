@@ -44,7 +44,8 @@ set common.SAVE.options = eng.OPTIONS
 options_apply()
 
 func option_set (key, v) {
-    ;; a copy: a choice (a text) is of the screen
+    ;; a copy: a choice (a text) is of the screen, whose list keeps it for
+    ;; the next turn (an unpin would leave a hole in the list)
     set eng.OPTIONS@key = xval.copy(v)
     options_apply()
     common.save()
