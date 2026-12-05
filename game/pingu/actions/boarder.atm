@@ -1,6 +1,7 @@
 ;; Boarder: rides a board, faster and faster, until a wall or the end
 ;; of the ground, where it jumps off as a walker.
 
+import math
 val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
 val body = import "../body.atm"

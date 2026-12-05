@@ -6,6 +6,7 @@
 ;; terminates when an animation that does not loop ends. Its users keep
 ;; no frame counters and no "is finished" flags: they await the sprite.
 
+import string, vector, iter, io, to, data
 val pg = import "gfx.atm"
 
 ;;; FILES ;;;
@@ -25,7 +26,7 @@ func data_load (path) {
     pin f = io.open(path) --> assert
     val s = io.read(f, :all)
     io.close(f)
-    xval.load(s)
+    data.load(s)
 }
 
 ;; The directory of a path, with no trailing `/`.
@@ -37,7 +38,7 @@ func dirname (path) {
         set i = j
         set j = vector.find(path, "/", i + 1)
     }
-    if i => xval.copy(path@(0, i)) => "."
+    if i => data.copy(path@(0, i)) => "."
 }
 
 ;; A path with no `.` and `..`.
@@ -61,7 +62,7 @@ func path_norm (path) {
 pin DESCS = []
 
 func res_desc (name) {
-    val k = xto.tag(name, true)
+    val k = to.tag(name, true)
     val c = DESCS@k
     if c {
         return c
@@ -256,7 +257,7 @@ task Image (img, pos) {
 pin FONTS_CACHE = []
 
 func font (name) {
-    val k = xto.tag(name, true)
+    val k = to.tag(name, true)
     val c = FONTS_CACHE@k
     if c ?? :number {
         return c
@@ -287,11 +288,11 @@ pin ORIGIN = [left=0, center=1, right=2]
 ;; text(font, s, x, y [, origin [, alpha]]): a text, with the origin at
 ;; the top (`:left`, `:center`, or `:right`).
 func text (f, s, x, y, o, a) {
-    pg.font_draw(f, xto.string(s), x, y, ORIGIN@(o || :left), a)
+    pg.font_draw(f, to.string(s), x, y, ORIGIN@(o || :left), a)
 }
 
 func text_width (f, s) {
-    pg.font_width(f, xto.string(s))
+    pg.font_width(f, to.string(s))
 }
 
 ;; Breaks a text in lines of at most `w` pixels.
@@ -321,7 +322,7 @@ func break_lines (f, s, w) {
 pin LANG = [texts=nil]
 
 func tr (s) {
-    (LANG.texts && LANG.texts@(xto.tag(s, true))) || s
+    (LANG.texts && LANG.texts@(to.tag(s, true))) || s
 }
 
 ;; The texts by the tags of the English texts (a text is a key by
@@ -330,7 +331,7 @@ func lang_set (code) {
     set LANG.texts = if (code == nil) || (code ?? "en") => nil => do {
         val t = []
         loop k, v in data_load("data/po/" ++ code ++ ".po.atm").texts {
-            set t@(xto.tag(k, true)) = v
+            set t@(to.tag(k, true)) = v
         }
         t
     }

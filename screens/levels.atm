@@ -1,6 +1,7 @@
 ;; Levelsets and levels: two lists on the blackboard, with pages that
 ;; scroll with the arrows.
 
+import math, string, vector, io, to
 val eng = import "../engine/engine.atm"
 val level = import "../game/level.atm"
 val common = import "common.atm"
@@ -107,7 +108,7 @@ func levelsets () {
         if !ls.developer_only {
             loop _, l in ls.levels {
                 val path = "data/levels/" ++ l.filename ++ ".pingus.atm"
-                if common.LEVELS_OK@(xto.tag(path, true)) {
+                if common.LEVELS_OK@(to.tag(path, true)) {
                     vector.insert(ls.paths, path)
                 }
             }

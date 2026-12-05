@@ -1,10 +1,12 @@
-;; Checks that every converted data file loads with `X.load`.
+;; Checks that every converted data file loads with `data.load`.
 ;;
 ;;      find data -name '*.atm' > /tmp/files.txt
 ;;      atmos tools/check.atm /tmp/files.txt
 ;;
 ;; It receives a file with one path per line, and shows the number of
 ;; files and the one that takes the longest to load.
+
+import string, io, os, data
 
 val list = ...
 var n = 0
@@ -15,7 +17,7 @@ loop _, path in io.lines(list) {
     io.close(f)
     val t0 = os.clock()
     pin ok, v = catch true {
-        xval.load(src)
+        data.load(src)
     }
     val dt = os.clock() - t0
     if !ok {

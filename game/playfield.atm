@@ -1,6 +1,7 @@
 ;; The playfield: the view over the level, the scrolling, the pingu
 ;; under the mouse, and the clicks that give actions.
 
+import math, string, is
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val pingu = import "pingu/pingu.atm"
@@ -95,7 +96,7 @@ task Playfield (g) {
     } with {
         ;; scrolling: the arrow keys, while pressed
         loop {
-            val e = await :key.dn until xis.in(it.key, [:Left, :Right, :Up, :Down])
+            val e = await :key.dn until is.in(it.key, [:Left, :Right, :Up, :Down])
             val dx, dy = match e.key {
                 :Left   => (-1, 0)
                 :Right  => (1, 0)

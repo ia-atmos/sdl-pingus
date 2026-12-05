@@ -10,6 +10,7 @@
 ;;  - the game ends when its goal is reached; then the block ends, and
 ;;    with it every pingu, particle, and object.
 
+import string, vector, iter, os, to, data
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val pingu = import "pingu/pingu.atm"
@@ -31,7 +32,7 @@ task Orders (g, orders) {
     }
     loop _, o in vector.split(s, ",") {
         pin f = vector.split(o, ":")
-        val t, n, act = xto.number(f@0), xto.number(f@1), xto.tag(f@2, true)
+        val t, n, act = to.number(f@0), to.number(f@1), to.tag(f@2, true)
         ;; after the whole tick, as the original applies the events of
         ;; a demo after the update of the world
         if g.time < t {
@@ -135,7 +136,7 @@ task Game (path, orders) {
             released = 0, alive = 0, exited = 0, killed = 0,
             allowed = head.number_of_pingus, to_save = head.number_to_save,
         ],
-        actions = if head.actions => xval.copy(head.actions) => [],
+        actions = if head.actions => data.copy(head.actions) => [],
         next = acts@0,
         time = 0,
         limit = if head.time == nil => -1 => head.time,

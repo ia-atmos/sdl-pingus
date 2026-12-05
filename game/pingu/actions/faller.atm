@@ -6,6 +6,7 @@
 ;; original. (The Céu rewrite waited one tick, a workaround of the order
 ;; of its mover and its pingu.)
 
+import math
 val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
 val body = import "../body.atm"

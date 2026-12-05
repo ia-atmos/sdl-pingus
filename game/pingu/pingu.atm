@@ -18,6 +18,7 @@
 ;;
 ;; The physics and the helpers of the actions are in body.atm.
 
+import string, os, to, is
 val pg = import "../../engine/gfx.atm"
 val body = import "body.atm"
 
@@ -55,10 +56,10 @@ pin ACTION_UNCATCHABLE = [ drown=true, laserkill=true, smashed=true, splashed=tr
 ;; `CHANGE_ALLOWED` of the Céu rewrite was stricter).
 func allowed (a, b) {
     ifs {
-        xis.in(a, [:bomber, :splashed]) => false
-        a == :faller  => xis.in(b, [:floater, :climber, :bomber])
+        is.in(a, [:bomber, :splashed]) => false
+        a == :faller  => is.in(b, [:floater, :climber, :bomber])
         a == :floater => b == :bomber
-        a == :climber => xis.in(b, [:floater, :bomber, :jumper])
+        a == :climber => is.in(b, [:floater, :bomber, :jumper])
         else => true
     }
 }
@@ -147,7 +148,7 @@ task Pingu (g, x, y, dir, owner) {
     val p = pub
     ;; tests: the position of the first pingu at each tick
     spawn {
-        if (os.getenv("PINGUS_TRACE") ?? "2") && (p.id == (xto.number(os.getenv("PINGUS_TRACE_ID") || "0") || 0)) {
+        if (os.getenv("PINGUS_TRACE") ?? "2") && (p.id == (to.number(os.getenv("PINGUS_TRACE_ID") || "0") || 0)) {
             loop on :tock {
                 print(string.format("tick %d %.3f %.3f %.3f %.3f %d %s", g.time, p.x, p.y, p.vx, p.vy, p.dir, p.act))
             }
@@ -177,7 +178,7 @@ task Pingu (g, x, y, dir, owner) {
         }
     }
     ;; the forced action, drown or splashed, ends in death
-    val st = if xis.in(end, [:drown, :splashed]) {
+    val st = if is.in(end, [:drown, :splashed]) {
         set p.act = end
         trace(g, p, end)
         await ACTIONS@end(p, g)

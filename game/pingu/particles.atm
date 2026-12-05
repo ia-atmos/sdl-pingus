@@ -1,6 +1,7 @@
 ;; Particles: the pieces of an exploding pingu, and the smoke of the
 ;; smasher. They live in pools of the game, and end with their time.
 
+import math
 val pg = import "../../engine/gfx.atm"
 val eng = import "../../engine/engine.atm"
 val body = import "body.atm"

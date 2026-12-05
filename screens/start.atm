@@ -1,5 +1,6 @@
 ;; Start: the level, its goal, and the choice to play it or go back.
 
+import is
 val eng = import "../engine/engine.atm"
 val level = import "../game/level.atm"
 val common = import "common.atm"
@@ -37,7 +38,7 @@ task Start (lvl) {
         await common.Back()
         false
     } with {
-        await :key.dn until xis.in(it.key, [:P, :F, :Space, :Return])
+        await :key.dn until is.in(it.key, [:P, :F, :Space, :Return])
         true
     } with {
         await common.Key(:Escape)

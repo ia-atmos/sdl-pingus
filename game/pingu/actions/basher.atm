@@ -1,5 +1,6 @@
 ;; Basher: bashes horizontally, while there is something to bash.
 
+import iter
 val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
 val body = import "../body.atm"

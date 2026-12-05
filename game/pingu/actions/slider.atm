@@ -1,5 +1,6 @@
 ;; Slider: slides forward on the belly, slowing down at each tick.
 
+import math
 val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
 val body = import "../body.atm"

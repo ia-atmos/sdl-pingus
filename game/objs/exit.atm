@@ -1,6 +1,7 @@
 ;; Exit: the pingus that reach it are saved. Its image is cut out of
 ;; the ground, so that they can walk into it.
 
+import to
 val eng = import "../../engine/engine.atm"
 val ground = import "../ground.atm"
 
@@ -13,7 +14,7 @@ task Exit (g, o) {
     ground.ground_remove(img, img, pos.x - (fw//2), pos.y - fh)
 
     spawn eng.Sprite(o.surface.image, pos, [world=true])
-    spawn eng.Sprite("core/misc/flag" ++ xto.string(owner), [x=pos.x+40, y=pos.y], [world=true])
+    spawn eng.Sprite("core/misc/flag" ++ to.string(owner), [x=pos.x+40, y=pos.y], [world=true])
 
     ;; after the pingus moved
     loop on :tock {

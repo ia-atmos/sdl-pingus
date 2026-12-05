@@ -13,6 +13,7 @@
 ;; overlay (the cursor of the game, the frames per second) is the last
 ;; branch, so that it draws over all the others.
 
+import math, string, os
 val eng = import "engine/engine.atm"
 val result = import "screens/result.atm"
 val menu = import "screens/menu.atm"

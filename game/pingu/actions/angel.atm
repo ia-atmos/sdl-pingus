@@ -1,5 +1,6 @@
 ;; Angel: flies up, waving, until it leaves the level.
 
+import math
 val eng = import "../../../engine/engine.atm"
 val body = import "../body.atm"
 

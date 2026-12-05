@@ -3,6 +3,7 @@
 ;; page. A case of the study: continuation passing, the next page is
 ;; the next iteration.
 
+import math, vector, is
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val body = import "../game/pingu/body.atm"
@@ -44,13 +45,13 @@ task Story (path) {
             } with {
                 await eng.Button(nr, "core/misc/next", "core/misc/next_hover", "core/misc/next")
             } with {
-                await :key.dn until xis.in(it.key, [:F, :Space, :Return])
+                await :key.dn until is.in(it.key, [:F, :Space, :Return])
             }
             set shown.n = #txt
             par :any {
                 await eng.Button(nr, "core/misc/next", "core/misc/next_hover", "core/misc/next")
             } with {
-                await :key.dn until xis.in(it.key, [:F, :Space, :Return])
+                await :key.dn until is.in(it.key, [:F, :Space, :Return])
             }
         }
         true

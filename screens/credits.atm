@@ -1,6 +1,7 @@
 ;; Credits: the names, scrolling up over the blackboard. Fast forward
 ;; scrolls faster.
 
+import vector, io, is
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val body = import "../game/pingu/body.atm"
@@ -47,12 +48,12 @@ task Credits () {
     } with {
         ;; the speed: slow, or fast while fast forward is on
         loop {
-            watching :key.dn until xis.in(it.key, [:F, :Space]) {
+            watching :key.dn until is.in(it.key, [:F, :Space]) {
                 loop us on :clock {
                     set y.v -= (us / 1000) * 0.035
                 }
             }
-            watching :key.dn until xis.in(it.key, [:F, :Space]) {
+            watching :key.dn until is.in(it.key, [:F, :Space]) {
                 loop us on :clock {
                     set y.v -= (us / 1000) * 0.45
                 }

@@ -5,6 +5,7 @@
 ;;
 ;;      atmos --test tst/levels-test
 
+import math, string
 val game = import "../game/game.atm"
 
 ;; Plays a level for 1200 frames of 25ms (1500 ticks of the world),

@@ -6,6 +6,7 @@
 ;;      LEVEL=data/levels/....pingus.atm ORDERS="t:n:act,..." \
 ;;          atmos --test tools/logic
 
+import math, string, os
 val game = import "../game/game.atm"
 
 test {
