@@ -11,7 +11,7 @@ val eng = import "../engine/engine.atm"
 
 ;; The kinds of objects that the game implements, and the actions.
 
-pin OBJS_KNOWN = [
+pin OBJS_KNOWN = &[
     :entrance, :exit, :groundpiece, :guillotine, :hotspot, :laser_exit,
     :liquid, :smasher, :spike, :surface_background,
 ]
@@ -76,7 +76,7 @@ func level_flatten (objs, dx, dy, ov, out) {
 
 ;; The depth of an object: the third coordinate of its position, or a
 ;; fixed one for some kinds, as the official game.
-pin OBJ_Z = [
+pin OBJ_Z = &[
     solidcolor_background = -10, starfield_background = -10,
     snow_generator = 1000, rain_generator = 1000,
     switchdoor_door = 100, switchdoor_switch = 100,

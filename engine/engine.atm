@@ -137,7 +137,7 @@ func res_surface (name, mod) {
 ;; The position of the level in the screen: a point `p` of the level
 ;; is drawn at `p - CAM`. The playfield moves it.
 pin CAM = [x=0, y=0]
-pin ZERO = [x=0, y=0]
+pin ZERO = &[x=0, y=0]
 
 ;; How a description is drawn: its image, the size of its frames, the
 ;; number of frames per row, and the offset of the drawing.
@@ -178,7 +178,7 @@ func look (d, anchor) {
 ;; It emits `:sprite.frame [n]` to its parent task at each new frame, and
 ;; terminates when an animation that does not loop ends.
 ;; The options of a sprite that has none.
-pin NO_OPTS = []
+pin NO_OPTS = &[]
 
 task Sprite (name, pos, o) {
     val opt = o || NO_OPTS
@@ -277,14 +277,14 @@ func font (name) {
 }
 
 ;; The fonts of the original, by their names there.
-pin FONT = [
+pin FONT = &[
     chalk_large  = font("chalk-40px"),
     chalk_normal = font("chalk-20px"),
     chalk_small  = font("chalk-16px"),
     pingus_small = font("pingus-small-20px"),
 ]
 
-pin ORIGIN = [left=0, center=1, right=2]
+pin ORIGIN = &[left=0, center=1, right=2]
 
 ;; text(font, s, x, y [, origin [, alpha]]): a text, with the origin at
 ;; the top (`:left`, `:center`, or `:right`).
