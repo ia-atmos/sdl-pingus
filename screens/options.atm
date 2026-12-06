@@ -14,17 +14,6 @@ val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val common = import "common.atm"
 
-pin LANG_NAMES = &[
-    en="English", ast="Asturian", bg="Bulgarian", ca="Catalan", cs="Czech",
-    da="Danish", de="German", eo="Esperanto", es="Spanish", fi="Finnish",
-    fr="French", gd="Scottish Gaelic", gl="Galician", hu="Hungarian",
-    it="Italian", ja="Japanese", lt="Lithuanian", pl="Polish",
-    pt="Portuguese", ru="Russian", sq="Albanian", sr="Serbian",
-    sv="Swedish", th="Thai", tr="Turkish", uk="Ukrainian",
-]
-
-pin RESOLUTIONS = &["800x600", "1024x768", "1280x960", "1280x720", "1600x900", "1920x1080"]
-
 func options_apply () {
     val o = eng.OPTIONS
     sdl.volume((o.master * o.sound) / 10000.0, (o.master * o.music) / 10000.0)
@@ -146,6 +135,16 @@ task SliderBox (key, s, col, row) {
 }
 
 task Options () {
+    pin LANG_NAMES = &[
+        en="English", ast="Asturian", bg="Bulgarian", ca="Catalan", cs="Czech",
+        da="Danish", de="German", eo="Esperanto", es="Spanish", fi="Finnish",
+        fr="French", gd="Scottish Gaelic", gl="Galician", hu="Hungarian",
+        it="Italian", ja="Japanese", lt="Lithuanian", pl="Polish",
+        pt="Portuguese", ru="Russian", sq="Albanian", sr="Serbian",
+        sv="Swedish", th="Thai", tr="Turkish", uk="Ukrainian",
+    ]
+    pin RESOLUTIONS = &["800x600", "1024x768", "1280x960", "1280x720", "1600x900", "1920x1080"]
+
     spawn eng.Wood()
     spawn common.Board()
     spawn {
@@ -221,4 +220,4 @@ task Overlay () {
     }
 }
 
-[LANG_NAMES=LANG_NAMES, RESOLUTIONS=RESOLUTIONS, options_apply=options_apply, option_set=option_set, option_at=option_at, CheckBox=CheckBox, ChoiceBox=ChoiceBox, SliderBox=SliderBox, Options=Options, Overlay=Overlay]
+[options_apply=options_apply, option_set=option_set, option_at=option_at, CheckBox=CheckBox, ChoiceBox=ChoiceBox, SliderBox=SliderBox, Options=Options, Overlay=Overlay]

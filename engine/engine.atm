@@ -137,7 +137,6 @@ func res_surface (name, mod) {
 ;; The position of the level in the screen: a point `p` of the level
 ;; is drawn at `p - CAM`. The playfield moves it.
 pin CAM = [x=0, y=0]
-pin ZERO = &[x=0, y=0]
 
 ;; How a description is drawn: its image, the size of its frames, the
 ;; number of frames per row, and the offset of the drawing.
@@ -177,10 +176,9 @@ func look (d, anchor) {
 ;;
 ;; It emits `:sprite.frame [n]` to its parent task at each new frame, and
 ;; terminates when an animation that does not loop ends.
-;; The options of a sprite that has none.
-pin NO_OPTS = &[]
-
 task Sprite (name, pos, o) {
+    pin NO_OPTS = &[]          ;; the options of a sprite that has none
+    pin ZERO = &[x=0, y=0]     ;; no camera, no offset
     val opt = o || NO_OPTS
     val d = if opt.turn => res_desc(name ++ "/left") => res_desc(name)
     pin l = look(d, opt.anchor)
@@ -284,11 +282,10 @@ pin FONT = &[
     pingus_small = font("pingus-small-20px"),
 ]
 
-pin ORIGIN = &[left=0, center=1, right=2]
-
 ;; text(font, s, x, y [, origin [, alpha]]): a text, with the origin at
 ;; the top (`:left`, `:center`, or `:right`).
 func text (f, s, x, y, o, a) {
+    pin ORIGIN = &[left=0, center=1, right=2]
     pg.font_draw(f, to.string(s), x, y, ORIGIN@(o || :left), a)
 }
 
@@ -461,4 +458,4 @@ task Wood () {
     }
 }
 
-[file_exists=file_exists, data_load=data_load, dirname=dirname, path_norm=path_norm, DESCS=DESCS, res_desc=res_desc, origin=origin, res_surface=res_surface, CAM=CAM, ZERO=ZERO, look=look, NO_OPTS=NO_OPTS, Sprite=Sprite, res_frame_size=res_frame_size, Image=Image, FONTS_CACHE=FONTS_CACHE, font=font, FONT=FONT, ORIGIN=ORIGIN, text=text, text_width=text_width, break_lines=break_lines, LANG=LANG, tr=tr, lang_set=lang_set, langs=langs, sound=sound, music=music, MOUSE=MOUSE, OPTIONS=OPTIONS, inside=inside, Click=Click, Hover=Hover, Button=Button, Wood=Wood]
+[file_exists=file_exists, data_load=data_load, dirname=dirname, path_norm=path_norm, DESCS=DESCS, res_desc=res_desc, origin=origin, res_surface=res_surface, CAM=CAM, look=look, Sprite=Sprite, res_frame_size=res_frame_size, Image=Image, FONTS_CACHE=FONTS_CACHE, font=font, FONT=FONT, text=text, text_width=text_width, break_lines=break_lines, LANG=LANG, tr=tr, lang_set=lang_set, langs=langs, sound=sound, music=music, MOUSE=MOUSE, OPTIONS=OPTIONS, inside=inside, Click=Click, Hover=Hover, Button=Button, Wood=Wood]

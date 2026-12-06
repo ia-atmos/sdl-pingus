@@ -9,13 +9,6 @@
 import string, vector, to, data
 val eng = import "../engine/engine.atm"
 
-;; The kinds of objects that the game implements, and the actions.
-
-pin OBJS_KNOWN = &[
-    :entrance, :exit, :groundpiece, :guillotine, :hotspot, :laser_exit,
-    :liquid, :smasher, :spike, :surface_background,
-]
-
 func level_load (path) {
     val lvl = eng.data_load(path)
     ;; a name in pieces, as `""Crystal-Desert" Temple"` of a level
@@ -76,13 +69,12 @@ func level_flatten (objs, dx, dy, ov, out) {
 
 ;; The depth of an object: the third coordinate of its position, or a
 ;; fixed one for some kinds, as the official game.
-pin OBJ_Z = &[
-    solidcolor_background = -10, starfield_background = -10,
-    snow_generator = 1000, rain_generator = 1000,
-    switchdoor_door = 100, switchdoor_switch = 100,
-]
-
 func obj_z (o) {
+    pin OBJ_Z = &[
+        solidcolor_background = -10, starfield_background = -10,
+        snow_generator = 1000, rain_generator = 1000,
+        switchdoor_door = 100, switchdoor_switch = 100,
+    ]
     OBJ_Z@(tag(o)) || (o.position && o.position@2) || 0
 }
 
@@ -106,4 +98,4 @@ func time_str (ticks) {
     }
 }
 
-[OBJS_KNOWN=OBJS_KNOWN, level_load=level_load, level_flatten=level_flatten, OBJ_Z=OBJ_Z, obj_z=obj_z, level_objects=level_objects, time_str=time_str]
+[level_load=level_load, level_flatten=level_flatten, obj_z=obj_z, level_objects=level_objects, time_str=time_str]
