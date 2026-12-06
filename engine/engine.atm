@@ -46,8 +46,8 @@ func path_norm (path) {
     pin out = []
     loop _, s in vector.split(path, "/") {
         ifs {
-            s ?? ".." => vector.remove(out)
-            s ?? "."  => nil
+            s ?? ("..") => vector.remove(out)
+            s ?? (".")  => nil
             else      => vector.insert(out, s)
         }
     }
@@ -298,15 +298,15 @@ func break_lines (f, s, w) {
     pin lines = []
     var cur = ""
     loop _, word in string.words(s) {
-        val try = if cur ?? "" => word => cur ++ " " ++ word
-        if (text_width(f, try) > w) && (cur !? "") {
+        val try = if cur ?? ("") => word => cur ++ " " ++ word
+        if (text_width(f, try) > w) && (cur !? ("")) {
             vector.insert(lines, cur)
             set cur = word
         } else {
             set cur = try
         }
     }
-    if cur !? "" {
+    if cur !? ("") {
         vector.insert(lines, cur)
     }
     vector.join(lines, "\n")
@@ -326,7 +326,7 @@ func tr (s) {
 ;; The texts by the tags of the English texts (a text is a key by
 ;; identity, a tag by its name).
 func lang_set (code) {
-    set LANG.texts = if (code == nil) || (code ?? "en") => nil => do {
+    set LANG.texts = if (code == nil) || (code ?? ("en")) => nil => do {
         val t = []
         loop k, v in data_load("data/po/" ++ code ++ ".po.atm").texts {
             set t@(to.tag(k, true)) = v
@@ -349,7 +349,7 @@ func sound (name, vol) {
 }
 
 func music (name) {
-    if (name == nil) || (name ?? "") || (name ?? "none") {
+    if (name == nil) || (name ?? ("")) || (name ?? ("none")) {
         sdl.music_stop()
     } else {
         sdl.music("data/music/" ++ name)

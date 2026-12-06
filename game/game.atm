@@ -27,7 +27,7 @@ val objs = import "objs.atm"
 
 task Orders (g, orders) {
     val s = orders || os.getenv("PINGUS_ORDERS")
-    if !s || (s ?? "") {
+    if !s || (s ?? ("")) {
         await(false)
     }
     loop _, o in vector.split(s, ",") {
