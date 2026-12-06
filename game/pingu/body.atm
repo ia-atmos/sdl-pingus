@@ -5,7 +5,7 @@
 import math, string, iter
 val pg = import "../../engine/gfx.atm"
 
-pin PINGU = [               ;; reals of 32 bits, as the `float` of the original
+val PINGU = &[               ;; reals of 32 bits, as the `float` of the original
     gravity  = 0.2,
     deadly   = 10.4,            ;; deadly velocity
     terminal = 11.0,            ;; terminal velocity
@@ -44,8 +44,8 @@ func pspr (p, name) {
 
 ;; The options of the sprites of pingus: in the world, with the feet at
 ;; the position, and following the direction.
-pin PSPR = [world=true, anchor=:bottom_center, turn=true]
-pin PSPR1 = [world=true, anchor=:bottom_center]
+val PSPR = &[world=true, anchor=:bottom_center, turn=true]
+val PSPR1 = &[world=true, anchor=:bottom_center]
 
 ;;; MOVER ;;;
 

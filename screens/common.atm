@@ -7,7 +7,7 @@ val eng = import "../engine/engine.atm"
 
 ;; The blackboard in the middle of the screen, as a rectangle.
 
-pin BOARD = do {
+val BOARD = do {
     val w, h = eng.res_frame_size("core/menu/blackboard")
     [x=(pg.W-w)//2, y=(pg.H-h)//2, w=w, h=h]
 }
@@ -27,8 +27,8 @@ func board_at (name, corner, dx, dy) {
 }
 
 ;; The buttons of the board: ok at the right, and back at the left.
-pin OK_R = board_at("core/start/ok",   :right_bottom, -50, -60)
-pin BACK_R = board_at("core/start/back", :left_bottom,   70, -2)
+val OK_R = board_at("core/start/ok",   :right_bottom, -50, -60)
+val BACK_R = board_at("core/start/back", :left_bottom,   70, -2)
 
 task Ok () {
     await eng.Button(OK_R, "core/start/ok", "core/start/ok_hover", "core/start/ok_clicked")
@@ -48,7 +48,7 @@ task Label (s, x, y, f) {
 ;; LabelButton(s, x, y): a text that is a button, at the top left `x,y`.
 task LabelButton (s, x, y) {
     val f = eng.FONT.chalk_small
-    pin r = [x=x, y=y, w=eng.text_width(f, s), h=16]
+    val r = [x=x, y=y, w=eng.text_width(f, s), h=16]
     par :any {
         await eng.Click(r)
     } with {
@@ -132,9 +132,9 @@ func level_solved (path) {
 }
 
 ;; The index of the levels that the game supports (see tools/convert.py).
-pin LEVELS_OK = do {
+val LEVELS_OK = do {
     val t = []
-    pin idx = eng.data_load("data/levels.atm")
+    val idx = eng.data_load("data/levels.atm")
     loop i in #idx {
         val l = idx@i
         if l.ok {

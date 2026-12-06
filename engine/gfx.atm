@@ -125,7 +125,7 @@ spawn {
 }
 
 ;; The ground types of the collision map.
-pin GP = [
+val GP = &[
     nothing     = 0,
     solid       = 1,
     transparent = 2,
@@ -138,7 +138,7 @@ pin GP = [
 ]
 
 ;; The modifiers of the data files, as numbers.
-pin MOD = [
+val MOD = &[
     ROT0 = 0, ROT90 = 1, ROT180 = 2, ROT270 = 3,
     ROT0FLIP = 4, ROT90FLIP = 5, ROT180FLIP = 6, ROT270FLIP = 7,
 ]

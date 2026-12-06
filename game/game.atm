@@ -31,7 +31,7 @@ task Orders (g, orders) {
         await(false)
     }
     loop _, o in vector.split(s, ",") {
-        pin f = vector.split(o, ":")
+        val f = vector.split(o, ":")
         val t, n, act = to.number(f@0), to.number(f@1), to.tag(f@2, true)
         ;; after the whole tick, as the original applies the events of
         ;; a demo after the update of the world
@@ -80,9 +80,9 @@ task Clock (g) {
 
 ;; Game(path): plays a level, and returns its result.
 task Game (path, orders) {
-    pin lvl = level.level_load(path)
+    val lvl = level.level_load(path)
     val head = lvl.head
-    pin items = level.level_objects(lvl)
+    val items = level.level_objects(lvl)
     pg.map_new(head.levelsize@0, head.levelsize@1)
     defer {
         pg.map_free()
@@ -105,7 +105,7 @@ task Game (path, orders) {
     pin weather = tasks()
 
     ;; the actions in the level, in the order of the buttons
-    pin acts = do {
+    val acts = do {
         val v = []
         loop _, a in pingu.ACTIONS_PLAYER {
             if head.actions@a {

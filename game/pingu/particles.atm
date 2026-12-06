@@ -9,7 +9,7 @@ val body = import "body.atm"
 ;; A piece of a pingu, which bounces on the ground.
 
 task PinguParticle (g, x, y) {
-    pin pos = [x=x, y=y]
+    val pos = [x=x, y=y]
     var vx = (math.random() * 7) - 3.5
     var vy = math.random() * -9
     spawn eng.Sprite("particles/pingu_explo", pos, [world=true, anchor=:bottom_left])
@@ -44,7 +44,7 @@ task PinguParticle (g, x, y) {
 
 ;; Smoke, which goes away.
 task SmokeParticle (x, y, vx, vy) {
-    pin pos = [x=x, y=y]
+    val pos = [x=x, y=y]
     val name = if math.random(2) == 0 => "particles/smoke" => "particles/smoke2"
     spawn eng.Sprite(name, pos, [world=true])
     loop in 25 + math.random(10) {

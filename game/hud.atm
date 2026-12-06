@@ -20,9 +20,9 @@ val playfield = import "playfield.atm"
 ;; `act`. It is either selected or not, and goes from one to the other.
 
 task ActionButton (g, i, act, n) {
-    pin r = [x=0, y=(pg.H//2) + (i*38) - ((n*38)//2) - 19, w=60, h=38]
+    val r = [x=0, y=(pg.H//2) + (i*38) - ((n*38)//2) - 19, w=60, h=38]
     vector.insert(g.hud, data.copy(r))     ;; the clicks here are not of the playfield
-    pin sp = [x=r.x+3+16, y=r.y+16]
+    val sp = [x=r.x+3+16, y=r.y+16]
     val name = do {
         val s = string.format("pingus/player0/%s", act)
         if eng.file_exists("data/images/" ++ s ++ "/right.sprite.atm") => s ++ "/right" => s
@@ -111,7 +111,7 @@ task Time (g) {
 ;; The level in small, with the view, the pingus, the entrances and
 ;; exits. A click (or a drag) on it moves the view.
 task SmallMap (g) {
-    pin r = [x=5, y=pg.H-105, w=175, h=100]
+    val r = [x=5, y=pg.H-105, w=175, h=100]
     vector.insert(g.hud, data.copy(r))     ;; the clicks here are not of the playfield
     val ent = eng.res_surface("core/misc/smallmap_entrance")
     val ext = eng.res_surface("core/misc/smallmap_exit")
@@ -163,9 +163,9 @@ task SmallMap (g) {
 ;; of the first. A case of the study: a state machine with no state
 ;; variable, only a loop and a timeout.
 task Armageddon (g) {
-    pin r = [x=pg.W-44, y=pg.H-65, w=38, h=60]
+    val r = [x=pg.W-44, y=pg.H-65, w=38, h=60]
     vector.insert(g.hud, data.copy(r))     ;; the clicks here are not of the playfield
-    pin pos = [x=r.x+19, y=r.y+30]
+    val pos = [x=r.x+19, y=r.y+30]
     spawn eng.Sprite("core/buttons/hbuttonbgb", r)
     do {
         spawn eng.Sprite("core/buttons/armageddon_anim", pos, [anchor=:center, still=true, frame=7])
@@ -184,9 +184,9 @@ task Armageddon (g) {
 
 ;; Fast forward: on while the button is pressed.
 task FastForward (g) {
-    pin r = [x=pg.W-84, y=pg.H-65, w=38, h=60]
+    val r = [x=pg.W-84, y=pg.H-65, w=38, h=60]
     vector.insert(g.hud, data.copy(r))     ;; the clicks here are not of the playfield
-    pin pos = [x=r.x+19, y=r.y+30]
+    val pos = [x=r.x+19, y=r.y+30]
     spawn {
         loop {
             watching :game.ff.on {
@@ -207,9 +207,9 @@ task FastForward (g) {
 
 ;; Pause: shows the state of the pause, and toggles it on click.
 task Pause (g) {
-    pin r = [x=pg.W-124, y=pg.H-65, w=38, h=60]
+    val r = [x=pg.W-124, y=pg.H-65, w=38, h=60]
     vector.insert(g.hud, data.copy(r))     ;; the clicks here are not of the playfield
-    pin pos = [x=r.x+19, y=r.y+30]
+    val pos = [x=r.x+19, y=r.y+30]
     spawn {
         loop {
             watching :game.pause {

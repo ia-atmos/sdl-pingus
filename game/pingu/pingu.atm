@@ -29,12 +29,12 @@ val body = import "body.atm"
 val ACTIONS = import "actions.atm"
 
 ;; The actions that a player can give, in the order of the buttons.
-pin ACTIONS_PLAYER = [
+val ACTIONS_PLAYER = &[
     :angel, :basher, :blocker, :boarder, :bomber, :bridger, :climber,
     :digger, :floater, :jumper, :miner, :slider, :superman,
 ]
 
-pin ACTION_NAME = [
+val ACTION_NAME = &[
     angel = "Angel", boarder = "Boarder", superman = "Superman", smashed = "Smashed",
     basher = "Basher", blocker = "Blocker", bomber = "Bomber",
     bridger = "Bridger", climber = "Climber", digger = "Digger",
@@ -46,10 +46,10 @@ pin ACTION_NAME = [
 
 ;; How an action is given: at once (the default), at the next wall
 ;; (climber), or at the next fall (floater). These two are persistent.
-pin ACTION_MODE = [ climber = :wall, floater = :fall ]
+val ACTION_MODE = &[ climber = :wall, floater = :fall ]
 
 ;; Actions that are not shown nor clicked.
-pin ACTION_UNCATCHABLE = [ drown=true, laserkill=true, smashed=true, splashed=true, dead=true ]
+val ACTION_UNCATCHABLE = &[ drown=true, laserkill=true, smashed=true, splashed=true, dead=true ]
 
 ;; Whether a pingu may change from action `a` to `b`, as the
 ;; `change_allowed` of the actions of the official game (the table

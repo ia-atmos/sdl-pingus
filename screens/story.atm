@@ -10,7 +10,7 @@ val body = import "../game/pingu/body.atm"
 val common = import "common.atm"
 
 task Story (path) {
-    pin st = eng.data_load(path)
+    val st = eng.data_load(path)
     spawn common.Board()
     eng.music(st.music)
     spawn {
@@ -18,7 +18,7 @@ task Story (path) {
             eng.text(eng.FONT.chalk_large, eng.tr(st.title), pg.W//2, (pg.H//2) - 200, :center)
         }
     }
-    pin nr = common.board_at("core/misc/next", :right_bottom, -50, -60)
+    val nr = common.board_at("core/misc/next", :right_bottom, -50, -60)
     par :any {
         loop _, page in st.pages {
             val img = page.surface.image
@@ -29,13 +29,13 @@ task Story (path) {
             ;; the text, letter by letter, until it is all there or the
             ;; player wants it all
             ;; by characters, as the original (UTF-8): where each one starts
-            pin starts = []
+            val starts = []
             loop k, b in txt {
                 if (b & 0xC0) != 0x80 {
                     vector.insert(starts, k)
                 }
             }
-            pin shown = [n=0, t=0]      ;; characters
+            val shown = [n=0, t=0]      ;; characters
             spawn {
                 loop on :draw {
                     if shown.n > 0 {

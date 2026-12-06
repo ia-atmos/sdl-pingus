@@ -24,8 +24,8 @@ task List (items, per, height, title, draw, can, marker) {
         }
     }
     val uw, uh = eng.res_frame_size("core/menu/arrow_up")
-    pin up = [x=common.BOARD.x + common.BOARD.w - 35 - uw, y=common.BOARD.y + (common.BOARD.h//2) - 10 - uh, w=uw, h=uh]
-    pin dn = [x=up.x, y=common.BOARD.y + (common.BOARD.h//2) + 10, w=uw, h=uh]
+    val up = [x=common.BOARD.x + common.BOARD.w - 35 - uw, y=common.BOARD.y + (common.BOARD.h//2) - 10 - uh, w=uw, h=uh]
+    val dn = [x=up.x, y=common.BOARD.y + (common.BOARD.h//2) + 10, w=uw, h=uh]
     var top = 0
     par :any {
         await common.Back()
@@ -69,7 +69,7 @@ task Item (it_, i, r, draw, can, marker) {
     val _, mh = sdl.size(marker)
     spawn {
         ;; the marker, under the item, while the mouse is over it
-        pin over = \(x, y) { eng.inside(r, x, y) }
+        val over = \(x, y) { eng.inside(r, x, y) }
         if !over(eng.MOUSE.x, eng.MOUSE.y) {
             await :mouse.motion until over(it.x, it.y)
         }
@@ -138,7 +138,7 @@ func level_open (ls, i) {
 }
 
 task Levelsets () {
-    pin sets = levelsets()
+    val sets = levelsets()
     await List(sets, 4, 95, "Levelsets", \(ls, i, r) {
         sdl.draw(eng.res_surface(ls.image), r.x + 25, r.y)
         eng.text(eng.FONT.chalk_normal, eng.tr(ls.title), r.x + 105, r.y + 15)
@@ -165,7 +165,7 @@ task Levels (ls) {
 
 ;; LevelsetsMenu(): the levelsets, their levels, and playing them.
 task LevelsetsMenu () {
-    pin sets = levelsets()
+    val sets = levelsets()
     loop {
         val i = await Levelsets()
         until i == nil

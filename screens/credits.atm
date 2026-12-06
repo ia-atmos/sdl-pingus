@@ -14,7 +14,7 @@ task Credits () {
     }
     spawn common.Board()
     spawn eng.Sprite("core/misc/creditpingu", [x=pg.W//2, y=(pg.H//2) - 20], [anchor=:center])
-    pin y = [v=pg.H - 50]
+    val y = [v=pg.H - 50]
     spawn {
         val cx = pg.W // 2
         loop on :draw {
