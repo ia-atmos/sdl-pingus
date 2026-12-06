@@ -44,8 +44,8 @@ task Bridger (p, g) {
     ;; as the clocks of the original: a brick takes 15 frames of 66ms
     ;; (30 ticks), placed at the frame 7 (tick 14); a step up takes 4
     ;; frames (8 ticks), and is taken at the next tick
-    val off = [x=0, y=0]
-    val opts = body.PSPR ++ [off=off]
+    pin off = [x=0, y=0]
+    pin opts = body.PSPR ++ [off=off]
     set p.bricks = BRIDGER_BRICKS
     bridger_off(off, p)
     loop i {

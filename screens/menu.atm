@@ -8,7 +8,7 @@ val common = import "common.atm"
 ;; The layers of the background, which move at their own speeds.
 
 task MenuBackground () {
-    val layers = [
+    pin layers = [
         [img=eng.res_surface("core/menu/layer1"), y=0,   v=12],
         [img=eng.res_surface("core/menu/layer2"), y=150, v=25],
         [img=eng.res_surface("core/menu/layer3"), y=200, v=50],
@@ -34,7 +34,7 @@ task MenuBackground () {
 ;; MenuButton(x, y, s): a button of the menu, at `x,y` from the center.
 task MenuButton (x, y, s) {
     val w, h = eng.res_frame_size("core/menu/menuitem")
-    val r = [x=(pg.W//2) + x - (w//2), y=(pg.H//2) + y - (h//2), w=w, h=h]
+    pin r = [x=(pg.W//2) + x - (w//2), y=(pg.H//2) + y - (h//2), w=w, h=h]
     spawn eng.Sprite("core/menu/menuitem", r)
     spawn eng.Hover(r, "core/menu/menuitem_highlight", "tick")
     spawn {

@@ -6,7 +6,7 @@ val eng = import "../../engine/engine.atm"
 val ground = import "../ground.atm"
 
 task Exit (g, o) {
-    val pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position@0, y=o.position@1]
     val owner = if (o.owner_id ?? :number) && (o.owner_id >= 0) && (o.owner_id <= 3) =>
                     o.owner_id => 0
     val img = eng.res_surface(o.surface.image, o.surface.modifier)

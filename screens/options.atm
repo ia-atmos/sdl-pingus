@@ -14,7 +14,7 @@ val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val common = import "common.atm"
 
-val LANG_NAMES = &[
+pin LANG_NAMES = [
     en="English", ast="Asturian", bg="Bulgarian", ca="Catalan", cs="Czech",
     da="Danish", de="German", eo="Esperanto", es="Spanish", fi="Finnish",
     fr="French", gd="Scottish Gaelic", gl="Galician", hu="Hungarian",
@@ -23,13 +23,13 @@ val LANG_NAMES = &[
     sv="Swedish", th="Thai", tr="Turkish", uk="Ukrainian",
 ]
 
-val RESOLUTIONS = &["800x600", "1024x768", "1280x960", "1280x720", "1600x900", "1920x1080"]
+pin RESOLUTIONS = ["800x600", "1024x768", "1280x960", "1280x720", "1600x900", "1920x1080"]
 
 func options_apply () {
     val o = eng.OPTIONS
     sdl.volume((o.master * o.sound) / 10000.0, (o.master * o.music) / 10000.0)
     eng.lang_set(o.lang)
-    val r = vector.split(o.resolution, "x")
+    pin r = vector.split(o.resolution, "x")
     ;; the cursor of the system is shown unless the game draws its own
     sdl.display(o.fullscreen, to.number(r@0) || pg.W, to.number(r@1) || pg.H, o.grab, !o.cursor)
 }
@@ -60,10 +60,10 @@ func option_at (col, row) {
 
 ;; CheckBox(key, s, col, row): a box, and its label at its right.
 task CheckBox (key, s, col, row) {
-    val r = option_at(col, row)
+    pin r = option_at(col, row)
     val yes = eng.res_surface("core/menu/checkbox_marked_small")
     val no  = eng.res_surface("core/menu/checkbox_small")
-    val box = [x=r.x, y=r.y, w=32, h=32]
+    pin box = [x=r.x, y=r.y, w=32, h=32]
     par {
         loop {
             await eng.Click(box)
@@ -81,8 +81,8 @@ task CheckBox (key, s, col, row) {
 ;; on the left half goes back, on the right half goes forward, in a
 ;; cycle. `names` shows a choice by another name.
 task ChoiceBox (key, s, choices, col, row, names) {
-    val r = option_at(col, row)
-    val box = [x=r.x + 140, y=r.y, w=r.w - 140, h=r.h]
+    pin r = option_at(col, row)
+    pin box = [x=r.x + 140, y=r.y, w=r.w - 140, h=r.h]
     par {
         loop {
             val e = await :mouse.button.dn until (it.button == :left) && eng.inside(box, it.x, it.y)
@@ -108,8 +108,8 @@ task ChoiceBox (key, s, choices, col, row, names) {
 ;; dragged with the left button.
 task SliderBox (key, s, col, row) {
     val STEPS = 20
-    val r = option_at(col, row)
-    val box = [x=r.x + 140, y=r.y, w=r.w - 140, h=r.h]
+    pin r = option_at(col, row)
+    pin box = [x=r.x + 140, y=r.y, w=r.w - 140, h=r.h]
     val func value (x) {
         val v = (STEPS * (x - box.x)) // (box.w - 12)
         math.max(0, math.min(STEPS, v)) * (100 // STEPS)
@@ -168,7 +168,7 @@ task Options () {
     spawn SliderBox(:master, "Master Volume:", 1, 5)
     spawn SliderBox(:sound,  "Sound Volume:",  1, 6)
     spawn SliderBox(:music,  "Music Volume:",  1, 7)
-    val ok = do {
+    pin ok = do {
         val w, h = eng.res_frame_size("core/start/ok")
         [x=(pg.W // 2) + 245, y=(pg.H // 2) + 150, w=w, h=h]
     }

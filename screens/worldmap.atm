@@ -75,8 +75,8 @@ func wm_open (wm, n) {
 ;; The shortest path between two nodes, through open nodes, as a vector
 ;; of names (breadth first).
 func wm_path (wm, a, b) {
-    val from = [ @a = a ]
-    val queue = [a]
+    pin from = [ @a = a ]
+    pin queue = [a]
     var i = 0
     loop {
         while i < #queue
@@ -116,8 +116,8 @@ func wm_cam (wm, x, y) {
 ;; edge at a time, at 100 pixels per second, 4 times as fast while
 ;; fast forward (F or Space) is held, as the original.
 task WmPingu (wm, me) {
-    val pos = [x=wm.nodes@(me.at).x, y=wm.nodes@(me.at).y, dir=0]
-    val speed = [k=1]
+    pin pos = [x=wm.nodes@(me.at).x, y=wm.nodes@(me.at).y, dir=0]
+    pin speed = [k=1]
     spawn {
         loop {
             await :key.dn until is.in(it.key, [:F, :Space])
@@ -139,11 +139,11 @@ task WmPingu (wm, me) {
         }
         ;; walking to the target, which may change on the way
         loop {
-            val path = wm_path(wm, cur, me.goal)
+            pin path = wm_path(wm, cur, me.goal)
             while path && (#path > 1)
             set me.at = nil
             val nxt = path@1
-            val pts = [[x=pos.x, y=pos.y]] ++ wm.nodes@cur.next@nxt ++
+            pin pts = [[x=pos.x, y=pos.y]] ++ wm.nodes@cur.next@nxt ++
                       [[x=wm.nodes@nxt.x, y=wm.nodes@nxt.y]]
             loop i in #pts - 1 {
                 val a, b = pts@i, pts@(i+1)
@@ -173,8 +173,8 @@ task WmPingu (wm, me) {
 ;; name while the mouse is over it, and its clicks, which go to the view
 ;; `v` (the parent of a task in a pool is the pool, not the view).
 task WmDot (wm, n, v) {
-    val pos = [x=n.x, y=n.y]
-    val over = \(x, y) { eng.inside([x=n.x-eng.CAM.x-12, y=n.y-eng.CAM.y-12, w=24, h=24], x, y) }
+    pin pos = [x=n.x, y=n.y]
+    pin over = \(x, y) { eng.inside([x=n.x-eng.CAM.x-12, y=n.y-eng.CAM.y-12, w=24, h=24], x, y) }
     val name = if n.level => level.level_load(n.level).head.levelname => n.name
     do {
         val open = wm_open(wm, n)
@@ -220,7 +220,7 @@ task WmDot (wm, n, v) {
 
 ;; WmView(wm): the worldmap, until the player chooses something.
 task WmView (wm) {
-    val me = [at = common.SAVE.worldmaps@(wm.head.short_name) || wm.head.default_node, goal=nil]
+    pin me = [at = common.SAVE.worldmaps@(wm.head.short_name) || wm.head.default_node, goal=nil]
     set me.goal = me.at
     pin ims = tasks()
     loop _, o in wm.objects {
@@ -246,7 +246,7 @@ task WmView (wm) {
             }
         }
     }
-    val lr = do {
+    pin lr = do {
         val w, h = eng.res_frame_size("core/worldmap/leave_button_normal")
         [x=0, y=pg.H - 37, w=w, h=h]   ;; as the original
     }
@@ -279,7 +279,7 @@ task WmView (wm) {
 
 ;; Worldmap(path): the worldmap, the levels and stories of its dots.
 task Worldmap (path) {
-    val wm = wm_load(path)
+    pin wm = wm_load(path)
     set common.SAVE.worldmaps = common.SAVE.worldmaps || []
     set common.SAVE.stories = common.SAVE.stories || []
     val intro = wm.intro_story && to.tag(wm.intro_story, true)

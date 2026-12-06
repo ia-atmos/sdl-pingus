@@ -3,7 +3,7 @@
 val eng = import "../../engine/engine.atm"
 
 task Guillotine (g, o) {
-    val pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position@0, y=o.position@1]
     loop {
         ;; idle, until a pingu is under it
         val _, dir = watching :guillotine.kill {

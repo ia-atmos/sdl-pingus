@@ -3,7 +3,7 @@
 val eng = import "../../engine/engine.atm"
 
 task Hotspot (g, o) {
-    val pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position@0, y=o.position@1]
     await eng.Sprite(o.surface.image, pos, [world=true])
 }
 

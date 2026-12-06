@@ -66,7 +66,7 @@ task SnowFlake (g, x, colliding) {
         (k == 5) || (k == 6) => "particles/snow4"
         else => "particles/snow5"
     }
-    val pos = [x=x, y=-32]
+    pin pos = [x=x, y=-32]
     var vx = 0.0
     val vy = 1 + (math.random() * 3.5)
     spawn eng.Sprite(name, pos, [world=true])
@@ -98,10 +98,10 @@ task SnowGenerator (g, o) {
 
 ;; A drop of rain, which falls in diagonal and splashes on the ground.
 task RainDrop (g, x) {
-    val pos = [x=x, y=-32]
+    pin pos = [x=x, y=-32]
     val m = 1.0 + (math.random() * 3.0)
     val name = if math.random(3) == 0 => "particles/rain2" => "particles/rain1"
-    val hit = \{
+    pin hit = \{
         val px = pg.map_get(body.trunc(pos.x), body.trunc(pos.y))
         ((px != pg.GP.nothing) && (px != pg.GP.outofscreen) && (math.random(2) == 0)) || (pos.y > g.h)
     }
@@ -133,7 +133,7 @@ task RainGenerator (g, o) {
             await :tick until math.random(150) == 0
             eng.sound "thunder"
             ;; the flash fades in 4 ticks
-            val a = [v=255]
+            pin a = [v=255]
             par :any {
                 loop in 4 {
                     await :tick
@@ -157,8 +157,8 @@ task RainGenerator (g, o) {
 
 ;; FakeExit: looks like an exit, and smashes the pingus that enter it.
 task FakeExit (g, o) {
-    val pos = [x=o.position@0, y=o.position@1]
-    val zone = \(q) { zones.in_zone(pos, q, -7, -56, 8, 0) && (q.act != :splashed) }
+    pin pos = [x=o.position@0, y=o.position@1]
+    pin zone = \(q) { zones.in_zone(pos, q, -7, -56, 8, 0) && (q.act != :splashed) }
     loop {
         par :any {
             await eng.Sprite("traps/fake_exit", pos, [world=true, still=true])
@@ -182,8 +182,8 @@ task FakeExit (g, o) {
 
 ;; Hammer: swings down and up, forever, and smashes the pingus under it.
 task Hammer (g, o) {
-    val pos = [x=o.position@0, y=o.position@1]
-    val one = [world=true, speed=33, loop=false]
+    pin pos = [x=o.position@0, y=o.position@1]
+    pin one = [world=true, speed=33, loop=false]
     ;; down, one frame per tick, it splashes, and goes up
     loop {
         await eng.Sprite("traps/hammer", pos, one)
@@ -203,7 +203,7 @@ task Hammer (g, o) {
 ;; the target with `:teleport [id]`, through the game. As the original,
 ;; it checks its zone at each tick; the animation only restarts.
 task Teleporter (g, o, target) {
-    val pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position@0, y=o.position@1]
     val img = "worldobjs/teleporter"
     spawn {
         watching :tele.go {
@@ -235,7 +235,7 @@ task Teleporter (g, o, target) {
 }
 
 task TeleporterTarget (g, o) {
-    val pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position@0, y=o.position@1]
     val img = "worldobjs/teleportertarget"
     watching :teleport until it.id == o.id {
         await eng.Sprite(img, pos, [world=true, still=true])
@@ -256,17 +256,17 @@ task TeleporterTarget (g, o) {
 ;; a pingu touched it in the last 1000 ticks (the original compares its
 ;; time in ticks with "1000", meant as milliseconds).
 task IceBlock (g, o) {
-    val pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position@0, y=o.position@1]
     val cmap = eng.res_surface("worldobjs/iceblock_cmap")
     val w, h = sdl.size(cmap)
     ground.ground_put(cmap, pos.x, pos.y, pg.GP.ground)
-    val contact = \{ zones.zone_any(g, pos, 0, -4, w, h) }
-    val ice = [thick=1.0]
+    pin contact = \{ zones.zone_any(g, pos, 0, -4, w, h) }
+    pin ice = [thick=1.0]
     spawn {
         val d = eng.res_desc("worldobjs/iceblock")
         val n = d.array@0 * d.array@1
         loop on :draw {
-            val k = eng.look(d, nil)
+            pin k = eng.look(d, nil)
             val f = body.trunc((1.0 - ice.thick) * (n - 1))
             sdl.part(k.img, k.fw * f, 0, k.fw, k.fh, pos.x - eng.CAM.x, pos.y - eng.CAM.y)
         }
@@ -301,7 +301,7 @@ task IceBlock (g, o) {
 
 ;; ConveyorBelt: solid ground that carries the pingus to the left.
 task ConveyorBelt (g, o) {
-    val pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position@0, y=o.position@1]
     val n = o.repeat || 1
     val speed = o.speed || 0
     val cmap = eng.res_surface("worldobjs/conveyorbelt_cmap")
@@ -330,7 +330,7 @@ task ConveyorBelt (g, o) {
 ;; SwitchDoorSwitch: the first pingu that passes it opens its door, with
 ;; `:door.open [id]` through the game.
 task SwitchDoorSwitch (g, o) {
-    val pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position@0, y=o.position@1]
     spawn eng.Sprite("worldobjs/switchdoor_switch", pos, [world=true])
     await :tock until zones.zone_any(g, pos, 0, 0, 15, 40)
     emit @:parent :door.open [id=o.target_id]
@@ -341,7 +341,7 @@ task SwitchDoorSwitch (g, o) {
 ;; leaves the ground when a pingu fits under it. The door is in the
 ;; collision map only: this task draws it, at its current height.
 task SwitchDoor (g, o) {
-    val pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position@0, y=o.position@1]
     val n = o.height || 1
     val box = eng.res_surface("worldobjs/switchdoor_box")
     val tile = eng.res_surface("worldobjs/switchdoor_tile")
@@ -349,14 +349,14 @@ task SwitchDoor (g, o) {
     val _, bh = sdl.size(box)
     val _, th = sdl.size(tcmap)
     val _, tth = sdl.size(tile)
-    val col = \(kind) {
+    pin col = \(kind) {
         pg.map_col(box, pos.x, pos.y, kind)
         loop i in n {
             pg.map_col(tcmap, pos.x, pos.y + (i * th) + bh, kind)
         }
     }
     col(pg.GP.solid)
-    val door = [h=n]
+    pin door = [h=n]
     spawn {
         loop on :draw {
             sdl.draw(box, pos.x - eng.CAM.x, pos.y - eng.CAM.y)

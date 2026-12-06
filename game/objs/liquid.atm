@@ -6,7 +6,7 @@ val eng = import "../../engine/engine.atm"
 val ground = import "../ground.atm"
 
 task Liquid (g, o) {
-    val pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position@0, y=o.position@1]
     val fw, fh = eng.res_frame_size(o.surface.image)
     val n = o.repeat || 1
     val mask = eng.res_surface("liquids/water_cmap")

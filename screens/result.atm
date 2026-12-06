@@ -80,7 +80,7 @@ task Result (r) {
 ;; Play(path): the start screen, then the game and its result, again
 ;; and again while the player retries. Returns the last result, or nil.
 task Play (path) {
-    val lvl = level.level_load(path)
+    pin lvl = level.level_load(path)
     if await start.Start(lvl) {
         loop {
             val r = await game.Game(path)
