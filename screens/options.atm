@@ -149,24 +149,24 @@ task Options () {
     spawn common.Board()
     spawn {
         loop on :draw {
-            eng.text(eng.FONT.chalk_large, eng.tr("Option Menu"), pg.W // 2, (pg.H // 2) - 240, :center)
-            eng.text(eng.FONT.chalk_normal, eng.tr("Close"), (pg.W // 2) + 245 + 30, (pg.H // 2) + 150 - 20, :center)
+            eng.text(eng.FONT.chalk_large, eng.tr(:option_menu), pg.W // 2, (pg.H // 2) - 240, :center)
+            eng.text(eng.FONT.chalk_normal, eng.tr(:close), (pg.W // 2) + 245 + 30, (pg.H // 2) + 150 - 20, :center)
         }
     }
-    spawn CheckBox(:fullscreen, "Fullscreen",          0, 0)
-    spawn CheckBox(:grab,       "Mouse Grab",          0, 1)
-    spawn CheckBox(:cursor,     "Software Cursor",     0, 3)
-    spawn CheckBox(:autoscroll, "Autoscrolling",       0, 4)
-    spawn CheckBox(:dragdrop,   "Drag&Drop Scrolling", 0, 5)
-    spawn CheckBox(:fps,        "Print FPS",           0, 7)
-    spawn ChoiceBox(:resolution, "Resolution:", RESOLUTIONS, 1, 0)
+    spawn CheckBox(:fullscreen, :fullscreen,          0, 0)
+    spawn CheckBox(:grab,       :mouse_grab,          0, 1)
+    spawn CheckBox(:cursor,     :software_cursor,     0, 3)
+    spawn CheckBox(:autoscroll, :autoscrolling,       0, 4)
+    spawn CheckBox(:dragdrop,   :drag_drop_scrolling, 0, 5)
+    spawn CheckBox(:fps,        :print_fps,           0, 7)
+    spawn ChoiceBox(:resolution, :resolution, RESOLUTIONS, 1, 0)
     ;; the languages in the order of their names, as the original
     pin ls = eng.langs()
     vector.sort(ls, \(a, b) { (LANG_NAMES@(to.tag(a, true)) || a) < (LANG_NAMES@(to.tag(b, true)) || b) })
-    spawn ChoiceBox(:lang,       "Language:",   ls,          1, 3, LANG_NAMES)
-    spawn SliderBox(:master, "Master Volume:", 1, 5)
-    spawn SliderBox(:sound,  "Sound Volume:",  1, 6)
-    spawn SliderBox(:music,  "Music Volume:",  1, 7)
+    spawn ChoiceBox(:lang,       :language,   ls,          1, 3, LANG_NAMES)
+    spawn SliderBox(:master, :master_volume, 1, 5)
+    spawn SliderBox(:sound,  :sound_volume,  1, 6)
+    spawn SliderBox(:music,  :music_volume,  1, 7)
     pin ok = do {
         val w, h = eng.res_frame_size("core/start/ok")
         [x=(pg.W // 2) + 245, y=(pg.H // 2) + 150, w=w, h=h]

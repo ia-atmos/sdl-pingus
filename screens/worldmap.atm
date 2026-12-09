@@ -261,7 +261,7 @@ task WmView (wm) {
         nil
     } with {
         ;; over the button
-        await common.Label(eng.tr("Leave?"), 44, pg.H - 25, eng.FONT.chalk_small)
+        await common.Label(eng.tr(:leave), 44, pg.H - 25, eng.FONT.chalk_small)
     } with {
         await common.Key(:Escape)
         nil

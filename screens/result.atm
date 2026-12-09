@@ -12,19 +12,19 @@ val start = import "start.atm"
 func result_message (r) {
     if r.saved >= r.needed {
         ifs {
-            (r.killed == 0) && (r.saved == r.total) => "Perfect! You saved everyone possible - great!"
-            r.killed == 0 => "No-one got killed, pretty good work."
-            r.saved == r.needed => "You saved exactly what you needed - you made it, but\nmaybe you can do better?"
-            r.killed >= 5 => "Not everybody was saved, but still good work!"
-            else => "What can I say, you made it - congratulations!"
+            (r.killed == 0) && (r.saved == r.total) => :result_perfect
+            r.killed == 0 => :result_none_killed
+            r.saved == r.needed => :result_exactly
+            r.killed >= 5 => :result_good
+            else => :result_made_it
         }
     } else {
         ifs {
-            r.killed == r.total => "You killed everybody, not good."
-            r.saved == 0 => "No-one got saved - I know you can do better."
-            r.saved + 1 >= r.needed => "Only one more and you would have made it - try again!"
-            r.saved + 5 >= r.needed => "Only a handful more and you would have made it - try again!"
-            else => "You didn't save enough, but you saved a few.  Next\ntime you might do better."
+            r.killed == r.total => :result_all_killed
+            r.saved == 0 => :result_none_saved
+            r.saved + 1 >= r.needed => :result_one_more
+            r.saved + 5 >= r.needed => :result_handful
+            else => :result_few
         }
     }
 }
@@ -40,13 +40,13 @@ task Result (r) {
         val cx, cy = pg.W//2, pg.H//2
         loop on :draw {
             eng.text(eng.FONT.chalk_large, eng.tr(r.name), cx, cy - 200, :center)
-            eng.text(eng.FONT.chalk_large, eng.tr(if ok => "Success!" => "Failure!"), cx, cy - 140, :center)
+            eng.text(eng.FONT.chalk_large, eng.tr(if ok => :success => :failure), cx, cy - 140, :center)
             eng.text(f, msg, cx, cy - 70, :center)
-            eng.text(f, eng.tr("Saved: "), cx - 100, cy + 10)
+            eng.text(f, eng.tr(:saved), cx - 100, cy + 10)
             eng.text(f, string.format("%d/%d", r.saved, r.needed), cx + 100, cy + 10, :right)
-            eng.text(f, eng.tr("Died: "), cx - 100, cy + 40)
+            eng.text(f, eng.tr(:died), cx - 100, cy + 40)
             eng.text(f, r.killed, cx + 100, cy + 40, :right)
-            eng.text(f, eng.tr("Time left: "), cx - 100, cy + 70)
+            eng.text(f, eng.tr(:time_left), cx - 100, cy + 70)
             eng.text(f, left, cx + 100, cy + 70, :right)
         }
     }
@@ -59,7 +59,7 @@ task Result (r) {
         }
         false
     } else {
-        spawn common.Label(eng.tr("Retry"), common.OK_R.x + (common.OK_R.w//2), common.OK_R.y - 24)
+        spawn common.Label(eng.tr(:retry), common.OK_R.x + (common.OK_R.w//2), common.OK_R.y - 24)
         spawn common.Label(eng.tr("Give Up"), common.BACK_R.x + (common.BACK_R.w//2), common.BACK_R.y - 4)
         par :any {
             await common.Ok()

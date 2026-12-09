@@ -17,7 +17,7 @@ val result = import "result.atm"
 
 task List (items, per, height, title, draw, can, marker) {
     spawn common.Board()
-    spawn common.Label(eng.tr("Back"), common.BACK_R.x + (common.BACK_R.w//2), common.BACK_R.y)
+    spawn common.Label(eng.tr(:back), common.BACK_R.x + (common.BACK_R.w//2), common.BACK_R.y)
     spawn {
         loop on :draw {
             eng.text(eng.FONT.chalk_large, eng.tr(title), common.BOARD.x + (common.BOARD.w//2), common.BOARD.y + 40, :center)
@@ -139,12 +139,12 @@ func level_open (ls, i) {
 
 task Levelsets () {
     pin sets = levelsets()
-    await List(sets, 4, 95, "Levelsets", \(ls, i, r) {
+    await List(sets, 4, 95, :levelsets, \(ls, i, r) {
         sdl.draw(eng.res_surface(ls.image), r.x + 25, r.y)
         eng.text(eng.FONT.chalk_normal, eng.tr(ls.title), r.x + 105, r.y + 15)
         eng.text(eng.FONT.chalk_small, eng.tr(ls.description), r.x + 105, r.y + 40)
-        eng.text(eng.FONT.chalk_normal, string.format("%s %d%%", eng.tr("Solved:"), levelset_solved(ls)), r.x + r.w - 25, r.y + 15, :right)
-        eng.text(eng.FONT.chalk_normal, string.format("%d %s", #ls.paths, eng.tr("levels")), r.x + r.w - 25, r.y + 40, :right)
+        eng.text(eng.FONT.chalk_normal, string.format("%s %d%%", eng.tr(:solved), levelset_solved(ls)), r.x + r.w - 25, r.y + 15, :right)
+        eng.text(eng.FONT.chalk_normal, string.format("%d %s", #ls.paths, eng.tr(:levels)), r.x + r.w - 25, r.y + 40, :right)
     }, nil, eng.res_surface("core/menu/marker"))
 }
 

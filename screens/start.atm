@@ -9,8 +9,8 @@ task Start (lvl) {
     val head = lvl.head
     val desc = eng.break_lines(eng.FONT.chalk_normal, eng.tr(head.description || ""), 800-200)
     spawn common.Board()
-    spawn common.Label(eng.tr("Play"), common.OK_R.x + (common.OK_R.w//2), common.OK_R.y - 20)
-    spawn common.Label(eng.tr("Back"), common.BACK_R.x + (common.BACK_R.w//2), common.BACK_R.y)
+    spawn common.Label(eng.tr(:play), common.OK_R.x + (common.OK_R.w//2), common.OK_R.y - 20)
+    spawn common.Label(eng.tr(:back), common.BACK_R.x + (common.BACK_R.w//2), common.BACK_R.y)
     spawn {
         val b = common.BOARD
         val f = eng.FONT.chalk_normal
@@ -20,13 +20,13 @@ task Start (lvl) {
         loop on :draw {
             eng.text(eng.FONT.chalk_large, eng.tr(head.levelname), b.x + (b.w//2), b.y + 50, :center)
             eng.text(f, desc, b.x + 70, b.y + 110)
-            eng.text(f, eng.tr("Number of Pingus: "), xl, y)
+            eng.text(f, eng.tr(:number_of_pingus), xl, y)
             eng.text(f, head.number_of_pingus, xr, y, :right)
-            eng.text(f, eng.tr("Number to Save: "), xl, y + 30)
+            eng.text(f, eng.tr(:number_to_save), xl, y + 30)
             eng.text(f, head.number_to_save, xr, y + 30, :right)
-            eng.text(f, eng.tr("Time: "), xl, y + 60)
+            eng.text(f, eng.tr(:time), xl, y + 60)
             eng.text(f, level.time_str(if head.time == nil => -1 => head.time), xr, y + 60, :right)
-            eng.text(eng.FONT.chalk_small, eng.tr("Author: ") ++ (head.author || ""),
+            eng.text(eng.FONT.chalk_small, eng.tr(:author) ++ (head.author || ""),
                  b.x + (b.w//2), b.y + b.h - 60, :center)
         }
     }

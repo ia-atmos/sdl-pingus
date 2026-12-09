@@ -61,7 +61,7 @@ task ActionButton (g, i, act, n) {
             await :mouse.motion -> filter \{ eng.inside(r, it.x, it.y) }
             watching :mouse.motion -> filter \{ !eng.inside(r, it.x, it.y) } {
                 loop on :draw {
-                    eng.text(eng.FONT.pingus_small, eng.tr(pingu.ACTION_NAME@act), r.x + r.w + 5, r.y + 9)
+                    eng.text(eng.FONT.pingus_small, eng.tr(act), r.x + r.w + 5, r.y + 9)
                 }
             }
         }
@@ -91,7 +91,7 @@ task Counters (g) {
     spawn eng.Sprite("core/buttons/info", [x=pg.W//2, y=0], [anchor=:top_center])
     loop on :draw {
         eng.text(eng.FONT.pingus_small,
-            string.format(eng.tr("Released:%3d/%d   Out:%3d   Saved:%3d/%d"),
+            string.format(eng.tr(:counters),
                 c.released, c.allowed, c.alive, c.exited, c.to_save),
             pg.W//2, -2, :center)
     }

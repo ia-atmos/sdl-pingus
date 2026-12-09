@@ -137,7 +137,7 @@ task Playfield (g) {
                 val y = q.y - 16 - eng.CAM.y
                 center(if pingu.allowed(q.act, g.next) => good => bad, x, y)
                 center(if q.dir == -1 => left => right, x, y)
-                var s = eng.tr(pingu.ACTION_NAME@(q.act))
+                var s = eng.tr(q.act)
                 if q.act == :bridger {
                     set s = s ++ string.format(" (%d)", q.bricks || 0)
                 }

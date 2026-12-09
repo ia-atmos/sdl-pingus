@@ -315,24 +315,28 @@ func break_lines (f, s, w) {
 ;;; TRANSLATIONS ;;;
 
 ;; The texts of the current language, from `data/po/` (see tools/po.py),
-;; or nil for English, the language of the data. A field of a pinned
+;; or nil for English (EN). A field of a pinned
 ;; table, which owns the texts of each language it receives.
 pin LANG = [texts=nil]
 
+;; Text is not a key: a text that the game translates is an id, a tag
+;; (`:back`, `:level.snow7_grumbel.name`, the tag of an action), and its
+;; texts are values, English included (data/po/en.po.atm, made by
+;; tools/po_ids.py). A text that has no id (a level of the player) is
+;; shown as it is.
+pin EN = data_load("data/po/en.po.atm").texts
+
 func tr (s) {
-    (LANG.texts && LANG.texts@(to.tag(s, true))) || s
+    if s ?? :tag {
+        (LANG.texts && LANG.texts@s) || EN@s || to.string(s, true)
+    } else {
+        s
+    }
 }
 
-;; The texts by the tags of the English texts (a text is a key by
-;; identity, a tag by its name).
 func lang_set (code) {
-    set LANG.texts = if (code == nil) || (code ?? ("en")) => nil => do {
-        val t = []
-        loop k, v in data_load("data/po/" ++ code ++ ".po.atm").texts {
-            set t@(to.tag(k, true)) = v
-        }
-        t
-    }
+    set LANG.texts = if (code == nil) || (code ?? ("en")) => nil =>
+        data_load("data/po/" ++ code ++ ".po.atm").texts
 }
 
 ;; The languages with enough texts, with English first.

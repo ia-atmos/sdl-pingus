@@ -64,22 +64,22 @@ task Menu () {
         }
     }
     par :any {
-        await MenuButton(-125, -20, "Story")
+        await MenuButton(-125, -20, :story)
         eng.sound "letsgo"      ;; as the original (PingusMenu::do_start)
         :story
     } with {
         await MenuButton(125, -20, "Credits")
         :credits
     } with {
-        await MenuButton(-125, 50, "Levelsets")
+        await MenuButton(-125, 50, :levelsets)
         :levelsets
     } with {
         loop {
-            await MenuButton(125, 50, "Options")
+            await MenuButton(125, 50, :options)
             emit @:global :go.options
         }
     } with {
-        await MenuButton(0, 120, "Exit")
+        await MenuButton(0, 120, :exit)
         :exit
     } with {
         await common.Key(:Escape)

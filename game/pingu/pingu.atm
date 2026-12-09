@@ -34,16 +34,6 @@ pin ACTIONS_PLAYER = &[
     :digger, :floater, :jumper, :miner, :slider, :superman,
 ]
 
-pin ACTION_NAME = &[
-    angel = "Angel", boarder = "Boarder", superman = "Superman", smashed = "Smashed",
-    basher = "Basher", blocker = "Blocker", bomber = "Bomber",
-    bridger = "Bridger", climber = "Climber", digger = "Digger",
-    drown = "Drown", exiter = "Exiter", faller = "Faller",
-    floater = "Floater", jumper = "Jumper", laserkill = "Laserkill",
-    miner = "Miner", slider = "Slider", splashed = "Splashed",
-    waiter = "Waiter", walker = "Walker", dead = "Dead",
-]
-
 ;; How an action is given: at once (the default), at the next wall
 ;; (climber), or at the next fall (floater). These two are persistent.
 pin ACTION_MODE = &[ climber = :wall, floater = :fall ]
@@ -190,4 +180,4 @@ task Pingu (g, x, y, dir, owner) {
     st
 }
 
-[ACTIONS=ACTIONS, ACTIONS_PLAYER=ACTIONS_PLAYER, ACTION_NAME=ACTION_NAME, ACTION_MODE=ACTION_MODE, ACTION_UNCATCHABLE=ACTION_UNCATCHABLE, allowed=allowed, can=can, TRACE=TRACE, trace=trace, pingu_in=pingu_in, pingu_out=pingu_out, Danger=Danger, Go=Go, Pingu=Pingu]
+[ACTIONS=ACTIONS, ACTIONS_PLAYER=ACTIONS_PLAYER, ACTION_MODE=ACTION_MODE, ACTION_UNCATCHABLE=ACTION_UNCATCHABLE, allowed=allowed, can=can, TRACE=TRACE, trace=trace, pingu_in=pingu_in, pingu_out=pingu_out, Danger=Danger, Go=Go, Pingu=Pingu]

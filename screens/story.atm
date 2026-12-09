@@ -64,7 +64,7 @@ task Story (path) {
         }
         true
     } with {
-        await common.LabelButton(eng.tr("skip"), pg.W - 60, pg.H - 30)
+        await common.LabelButton(eng.tr(:skip), pg.W - 60, pg.H - 30)
         true
     } with {
         await common.Key(:Escape)
