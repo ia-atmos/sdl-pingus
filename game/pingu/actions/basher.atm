@@ -21,8 +21,8 @@ func basher_bash (p) {
 ;; inclusive, as the original.
 func basher_something (p) {
     val w, h = sdl.size(eng.res_surface("pingus/common/bash_radius"))
-    (iter.range(0, w + 1) -> any \(x) {
-        (iter.range(BASHER_MIN_HEIGHT, BASHER_MAX_HEIGHT + 1) -> any \(y) { body.rel(p, x, y) == pg.GP.ground } -> run)
+    ((0, w + 1) -> iter.range -> any \(x) {
+        ((BASHER_MIN_HEIGHT, BASHER_MAX_HEIGHT + 1) -> iter.range -> any \(y) { body.rel(p, x, y) == pg.GP.ground } -> run)
     } -> run)
 }
 

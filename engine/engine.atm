@@ -337,9 +337,8 @@ func lang_set (code) {
 
 ;; The languages with enough texts, with English first.
 func langs () {
-    ["en"] <++ (iter.v(data_load("data/po/index.atm"))
-        -> filter \{ it.texts >= 100 }
-        -> map \{ it.lang })
+    ["en"] <++ ("data/po/index.atm" -> data_load -> iter.v
+        -> filter \{ it.texts >= 100 } -> map \{ it.lang })
 }
 
 ;;; SOUNDS ;;;

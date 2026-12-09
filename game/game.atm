@@ -240,7 +240,7 @@ task Game (path, orders) {
         eng.sound "goodidea"
         loop {
             await body.Ticks(4)
-            val t = iter.v(pingus) -> filter \(q) { pingu.can(q.pub, :bomber) } -> take(1) -> run
+            val t = pingus -> iter.v -> filter \(q) { pingu.can(q.pub, :bomber) } -> take(1) -> run
             while t
             emit @t :pingu.go [act=:bomber]
         }

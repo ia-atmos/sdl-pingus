@@ -34,7 +34,7 @@ func pingu_at (g, mx, my) {
 ;; A click on the panel, the small map or a button of the HUD is theirs,
 ;; not of the playfield, as the components of the original.
 func on_hud (g, x, y) {
-    (iter.v(g.hud) -> any \(r) { eng.inside(r, x, y) } -> run)
+    (g.hud -> iter.v -> any \(r) { eng.inside(r, x, y) } -> run)
 }
 
 task Playfield (g) {

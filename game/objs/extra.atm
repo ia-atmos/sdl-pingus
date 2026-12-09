@@ -163,7 +163,7 @@ task FakeExit (g, o) {
         par :any {
             await eng.Sprite("traps/fake_exit", pos, [world=true, still=true])
         } with {
-            await :tock -> filter \{ (iter.v(g.pingus) -> any \(t) { zone(t.pub) } -> run) }
+            await :tock -> filter \{ (g.pingus -> iter.v -> any \(t) { zone(t.pub) } -> run) }
         }
         pin s = spawn eng.Sprite("traps/fake_exit", pos, [world=true, loop=false])
         par :any {
@@ -220,7 +220,7 @@ task Teleporter (g, o, target) {
         await(false)
     }
     loop on :tock {
-        val hit = (iter.v(g.pingus) -> any \(t) { zones.in_zone(pos, t.pub, -3, -52, 3, 0) } -> run)
+        val hit = (g.pingus -> iter.v -> any \(t) { zones.in_zone(pos, t.pub, -3, -52, 3, 0) } -> run)
         if hit {
             loop t in g.pingus {
                 if zones.in_zone(pos, t.pub, -3, -52, 3, 0) {

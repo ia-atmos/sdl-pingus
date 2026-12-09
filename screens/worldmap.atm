@@ -69,7 +69,7 @@ func wm_open (wm, n) {
     if (n.name == first) || wm_solved(n) {
         return true
     }
-    (iter.k(n.next) -> any \(k) { wm_solved(wm.nodes@k) || (n.story && (k == first)) } -> run)
+    (n.next -> iter.k -> any \(k) { wm_solved(wm.nodes@k) || (n.story && (k == first)) } -> run)
 }
 
 ;; The shortest path between two nodes, through open nodes, as a vector

@@ -10,7 +10,7 @@ val BRIDGER_BRICKS = 15
 
 ;; The way ahead is free to walk up the bridge.
 func bridger_free (p) {
-    !(iter.range(1, 5) -> any \(x) { (body.rel(p, x, 2) != pg.GP.nothing) || body.head(p, x, 2) } -> run)
+    !((1, 5) -> iter.range -> any \(x) { (body.rel(p, x, 2) != pg.GP.nothing) || body.head(p, x, 2) } -> run)
 }
 
 func bridger_brick (p, left) {

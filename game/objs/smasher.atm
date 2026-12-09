@@ -12,7 +12,7 @@ func smasher_trigger (pos, q) {
 }
 
 func smasher_any (g, pos) {
-    (iter.v(g.pingus) -> any \(t) { smasher_trigger(pos, t.pub) && (t.pub.act != :splashed) } -> run)
+    (g.pingus -> iter.v -> any \(t) { smasher_trigger(pos, t.pub) && (t.pub.act != :splashed) } -> run)
 }
 
 task Smasher (g, o) {

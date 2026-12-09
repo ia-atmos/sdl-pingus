@@ -10,7 +10,7 @@ func in_zone (pos, q, x1, y1, x2, y2) {
 
 ;; Whether any pingu is in a zone.
 func zone_any (g, pos, x1, y1, x2, y2) {
-    (iter.v(g.pingus) -> any \(t) { in_zone(pos, t.pub, x1, y1, x2, y2) } -> run)
+    (g.pingus -> iter.v -> any \(t) { in_zone(pos, t.pub, x1, y1, x2, y2) } -> run)
 }
 
 [in_zone=in_zone, zone_any=zone_any]
