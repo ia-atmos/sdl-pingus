@@ -351,11 +351,26 @@ func sound (name, vol) {
     pg.sound("data/sounds/" ++ name ++ ".wav", vol)
 }
 
+;; The music that plays, until another replaces it, from screen to screen:
+;; this table owns it (a music stops when its value goes), and its name,
+;; so that the same music goes on.
+pin MUSIC = [now=nil, name=nil]
+
 func music (name) {
-    if (name == nil) || (name ?? ("")) || (name ?? ("none")) {
-        sdl.music_stop()
-    } else {
-        sdl.music("data/music/" ++ name)
+    ifs {
+        (name == nil) || (name ?? ("")) || (name ?? ("none")) => do {
+            sdl.music_stop()
+            set MUSIC.now = nil
+            set MUSIC.name = nil
+        }
+        MUSIC.name && (MUSIC.name ?? name) => nil
+        else => do {
+            set MUSIC.now = sdl.music("data/music/" ++ name)
+            set MUSIC.name = data.copy(name)
+            if MUSIC.now {
+                sdl.music_play(MUSIC.now)
+            }
+        }
     }
 }
 
