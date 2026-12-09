@@ -21,15 +21,11 @@ val playfield = import "playfield.atm"
 val hud = import "hud.atm"
 val objs = import "objs.atm"
 
-;; Orders(g, orders): the orders, `tick:n:action,...`, in sequence: those
+;; Orders(g, s): the orders, `tick:n:action,...`, in sequence: those
 ;; given to the game (a `test` block), or else `PINGUS_ORDERS`; each gives
 ;; an action to the pingu `n` (in the order of release), as a click would.
 
-task Orders (g, orders) {
-    val s = orders || os.getenv("PINGUS_ORDERS")
-    if !s || (s ?? ("")) {
-        await(false)
-    }
+task Orders (g, s) {
     loop _, o in vector.slices(s, ",") {
         pin f = vector.slices(o, ":")
         val t, n, act = to.number(f@0), to.number(f@1), to.tag(f@2, true)
@@ -49,7 +45,6 @@ task Orders (g, orders) {
             }
         }
     }
-    await(false)
 }
 
 ;; Clock(): the time of the world, in ticks of 20ms, from the time of
@@ -273,7 +268,7 @@ task Game (path, orders) {
 
     ;; the panel and the playfield
     spawn hud.SmallMap(g)
-    spawn hud.Time(g)
+    val time = if g.limit >= 0 => spawn hud.Time(g)
     spawn hud.Counters(g)
     spawn hud.Armageddon(g)
     spawn hud.FastForward(g)
@@ -284,7 +279,8 @@ task Game (path, orders) {
     }
     spawn hud.ActionKeys(g, acts)
     spawn playfield.Playfield(g)
-    spawn Orders(g, orders)
+    val ords = orders || os.getenv("PINGUS_ORDERS")
+    val order = if ords && (ords !? ("")) => spawn Orders(g, ords)
 
     ;; the goal: all pingus out, all gone after the armageddon, or the
     ;; time is over; or the player quits

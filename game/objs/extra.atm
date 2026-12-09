@@ -199,26 +199,11 @@ task Hammer (g, o) {
 
 ;;; TELEPORTER ;;;
 
-;; Teleporter: moves the pingus that enter it to its target. It tells
-;; the target with `:teleport [id]`, through the game. As the original,
-;; it checks its zone at each tick; the animation only restarts.
-task Teleporter (g, o, target) {
-    pin pos = [x=o.position@0, y=o.position@1]
-    val img = "worldobjs/teleporter"
-    spawn {
-        watching :tele.go {
-            await eng.Sprite(img, pos, [world=true, still=true])
-        }
-        loop {
-            watching :tele.go {
-                await eng.Sprite(img, pos, [world=true, loop=false])
-                await eng.Sprite(img, pos, [world=true, still=true])
-            }
-        }
-    }
-    if !target {
-        await(false)
-    }
+;; TeleporterZone(g, pos, target): moves the pingus that enter the zone
+;; to the target, and tells the teleporter (`:tele.go`) and the target,
+;; through the game (`:teleport [id]`). As the original, it checks the
+;; zone at each tick.
+task TeleporterZone (g, pos, target) {
     loop on :tock {
         val hit = (g.pingus -> iter.v -> any \(t) { zones.in_zone(pos, t.pub, -3, -52, 3, 0) } -> run)
         if hit {
@@ -228,8 +213,25 @@ task Teleporter (g, o, target) {
                     set t.pub.y = target.position@1
                 }
             }
-            emit :tele.go
-            emit @:parent :teleport [id=target.id]
+            emit @:parent :tele.go
+            emit @2 :teleport [id=target.id]      ;; the pool of the teleporter
+        }
+    }
+}
+
+;; Teleporter: the animation, which restarts at each teleport, and its
+;; zone, only with a target.
+task Teleporter (g, o, target) {
+    pin pos = [x=o.position@0, y=o.position@1]
+    val img = "worldobjs/teleporter"
+    val zone = if target => spawn TeleporterZone(g, pos, target)
+    watching :tele.go {
+        await eng.Sprite(img, pos, [world=true, still=true])
+    }
+    loop {
+        watching :tele.go {
+            await eng.Sprite(img, pos, [world=true, loop=false])
+            await eng.Sprite(img, pos, [world=true, still=true])
         }
     }
 }

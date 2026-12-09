@@ -98,9 +98,6 @@ task Counters (g) {
 }
 
 task Time (g) {
-    if g.limit < 0 {
-        await(false)
-    }
     loop on :draw {
         eng.text(eng.FONT.pingus_small, level.time_str(math.max(0, g.limit - g.time)), pg.W - 30, 3, :right)
     }
