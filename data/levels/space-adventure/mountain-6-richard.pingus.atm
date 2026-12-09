@@ -500,7 +500,7 @@
             surface = [image = "groundpieces/ground/snow/piece7", modifier = :ROT0],
             position = [536, 748, 0],
         ],
-        :teleporter_target [position = [650, 726, 0], id = "id81200"],
+        :teleporter_target [position = [650, 726, 0], id = :id81200],
         :groundpiece [
             type = :solid,
             surface = [image = "groundpieces/ground/snow/way", modifier = :ROT90],
@@ -571,7 +571,7 @@
             surface = [image = "groundpieces/ground/snow/block3", modifier = :ROT0],
             position = [899, 956, 0],
         ],
-        :teleporter [position = [674, 1085, 0], target_id = "id66398"],
+        :teleporter [position = [674, 1085, 0], target_id = :id66398],
         :groundpiece [
             type = :solid,
             surface = [image = "groundpieces/ground/snow/groundice", modifier = :ROT0],
@@ -638,8 +638,8 @@
         :spike [position = [292, 141, 0]],
         :spike [position = [232, 141, 0]],
         :spike [position = [202, 141, 0]],
-        :teleporter [position = [545, 1084, 0], target_id = "id15701"],
-        :teleporter [position = [866, 1084, 0], target_id = "id10550"],
+        :teleporter [position = [545, 1084, 0], target_id = :id15701],
+        :teleporter [position = [866, 1084, 0], target_id = :id10550],
         :groundpiece [
             type = :solid,
             surface = [
@@ -648,17 +648,17 @@
             ],
             position = [527, 301, 0],
         ],
-        :teleporter_target [position = [623, 322, 0], id = "id66398"],
-        :teleporter_target [position = [495, 310, 0], id = "id206843"],
-        :teleporter_target [position = [148, 506, 0], id = "id10550"],
-        :teleporter_target [position = [463, 515, 0], id = "id13515"],
+        :teleporter_target [position = [623, 322, 0], id = :id66398],
+        :teleporter_target [position = [495, 310, 0], id = :id206843],
+        :teleporter_target [position = [148, 506, 0], id = :id10550],
+        :teleporter_target [position = [463, 515, 0], id = :id13515],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/snow/block3", modifier = :ROT0],
             position = [579, 956, 0],
         ],
-        :teleporter [position = [611, 1084, 0], target_id = "id13515"],
-        :teleporter [position = [677, 613, 0], target_id = "id206843"],
+        :teleporter [position = [611, 1084, 0], target_id = :id13515],
+        :teleporter [position = [677, 613, 0], target_id = :id206843],
         :groundpiece [
             type = :bridge,
             surface = [image = "groundpieces/bridge/space/grid2", modifier = :ROT0FLIP],
@@ -687,7 +687,7 @@
             surface = [image = "groundpieces/ground/snow/piece7", modifier = :ROT270],
             position = [1020, 635, 0],
         ],
-        :teleporter [position = [931, 1084, 0], target_id = "id13319"],
+        :teleporter [position = [931, 1084, 0], target_id = :id13319],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/snow/block4", modifier = :ROT0],
@@ -738,8 +738,8 @@
             surface = [image = "groundpieces/ground/snow/piece7", modifier = :ROT0],
             position = [1095, 613, 0],
         ],
-        :teleporter [position = [1016, 548, 0], target_id = "id157017"],
-        :teleporter [position = [1123, 548, 0], target_id = "id11311"],
+        :teleporter [position = [1016, 548, 0], target_id = :id157017],
+        :teleporter [position = [1123, 548, 0], target_id = :id11311],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/snow/block2", modifier = :ROT0],
@@ -809,9 +809,9 @@
             speed = 0,
             parallax = 0,
         ],
-        :teleporter [position = [739, 1084, 0], target_id = "id21363"],
-        :teleporter_target [position = [1017, 219, 0], id = "id21363"],
-        :teleporter [position = [803, 1084, 0], target_id = "id10403"],
+        :teleporter [position = [739, 1084, 0], target_id = :id21363],
+        :teleporter_target [position = [1017, 219, 0], id = :id21363],
+        :teleporter [position = [803, 1084, 0], target_id = :id10403],
         :groundpiece [
             type = :solid,
             surface = [
@@ -820,7 +820,7 @@
             ],
             position = [451, 892, 0],
         ],
-        :teleporter [position = [57, 1007, 0], target_id = "id206843"],
+        :teleporter [position = [57, 1007, 0], target_id = :id206843],
         :groundpiece [
             type = :solid,
             surface = [
@@ -837,7 +837,7 @@
             ],
             position = [1027, 829, 0],
         ],
-        :teleporter [position = [994, 1084, 0], target_id = "id56574"],
+        :teleporter [position = [994, 1084, 0], target_id = :id56574],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/snow/block3", modifier = :ROT0],
@@ -849,7 +849,7 @@
             speed = 0,
             parallax = 0,
         ],
-        :teleporter_target [position = [416, 889, 0], id = "id56574"],
+        :teleporter_target [position = [416, 889, 0], id = :id56574],
         :hotspot [
             surface = [image = "hotspots/signposts/arrow_west", modifier = :ROT0],
             position = [729, 568, 0],
@@ -901,9 +901,9 @@
             ],
             position = [859, 452, 0],
         ],
-        :teleporter [position = [942, 548, 0], target_id = "id81200"],
-        :teleporter_target [position = [943, 283, 0], id = "id15701"],
-        :teleporter_target [position = [1122, 841, 0], id = "id10403"],
+        :teleporter [position = [942, 548, 0], target_id = :id81200],
+        :teleporter_target [position = [943, 283, 0], id = :id15701],
+        :teleporter_target [position = [1122, 841, 0], id = :id10403],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/snow/block2", modifier = :ROT0],
@@ -980,7 +980,7 @@
             surface = [image = "groundpieces/ground/snow/way", modifier = :ROT270],
             position = [1144, 48, 0],
         ],
-        :teleporter_target [position = [753, 46, 0], id = "id13319"],
+        :teleporter_target [position = [753, 46, 0], id = :id13319],
         :groundpiece [
             type = :remove,
             surface = [image = "groundpieces/solid/industrial/rivet", modifier = :ROT0],
@@ -1041,7 +1041,7 @@
             ],
             position = [-1, 0, 0],
         ],
-        :teleporter_target [position = [56, 32, 0], id = "id11311"],
+        :teleporter_target [position = [56, 32, 0], id = :id11311],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/snow/block4", modifier = :ROT0],

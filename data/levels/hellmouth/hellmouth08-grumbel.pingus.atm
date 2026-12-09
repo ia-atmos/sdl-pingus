@@ -300,11 +300,11 @@
         ],
         :switchdoor_switch [
             position = [702, 301, 0],
-            target_id = "id2082973718",
+            target_id = :id2082973718,
         ],
         :switchdoor_door [
             position = [326, 251, 0],
-            id = "id2082973718",
+            id = :id2082973718,
             height = 20,
         ],
         :entrance [

@@ -25,8 +25,8 @@
             para_x = 0.5,
             para_y = 0.5,
         ],
-        :switchdoor_switch [position = [2281, 720, -10], target_id = "porta2"],
-        :switchdoor_switch [position = [2201, 680, -10], target_id = "porta3"],
+        :switchdoor_switch [position = [2281, 720, -10], target_id = :porta2],
+        :switchdoor_switch [position = [2201, 680, -10], target_id = :porta3],
         :liquid [
             surface = [image = "liquids/lava", modifier = :ROT0],
             position = [2460, 1209, -10],
@@ -49,10 +49,10 @@
             ],
             position = [1143, 963, -2],
         ],
-        :switchdoor_switch [position = [2951, 1213, -1], target_id = "porta5"],
-        :switchdoor_switch [position = [1109, 787, -1], target_id = "porta6"],
-        :teleporter [position = [2133, 975, -1], target_id = "teleporte3"],
-        :teleporter [position = [1013, 734, -1], target_id = "teleporte12"],
+        :switchdoor_switch [position = [2951, 1213, -1], target_id = :porta5],
+        :switchdoor_switch [position = [1109, 787, -1], target_id = :porta6],
+        :teleporter [position = [2133, 975, -1], target_id = :teleporte3],
+        :teleporter [position = [1013, 734, -1], target_id = :teleporte12],
         :liquid [
             surface = [image = "liquids/lava", modifier = :ROT0],
             position = [1053, 997, 0],
@@ -131,7 +131,7 @@
             ],
             position = [2918, 1011, 0],
         ],
-        :switchdoor_switch [position = [1045, 934, 0], target_id = "porta4"],
+        :switchdoor_switch [position = [1045, 934, 0], target_id = :porta4],
         :groundpiece [
             type = :transparent,
             surface = [
@@ -802,7 +802,7 @@
             ],
             position = [353, 900, 0],
         ],
-        :teleporter_target [position = [1521, 388, 0], id = "teleporte1"],
+        :teleporter_target [position = [1521, 388, 0], id = :teleporte1],
         :groundpiece [
             type = :solid,
             surface = [
@@ -1956,7 +1956,7 @@
                 ],
             ],
         ],
-        :teleporter [position = [537, 897, 0], target_id = "teleporte1"],
+        :teleporter [position = [537, 897, 0], target_id = :teleporte1],
         :group [
             objects = [
                 :groundpiece [
@@ -2245,8 +2245,8 @@
             surface = [image = "groundpieces/transparent/misc/black", modifier = :ROT0],
             position = [955, 962, 0],
         ],
-        :teleporter [position = [1098, 948, 0], target_id = "teleporte2"],
-        :teleporter_target [position = [1225, 646, 0], id = "teleporte2"],
+        :teleporter [position = [1098, 948, 0], target_id = :teleporte2],
+        :teleporter_target [position = [1225, 646, 0], id = :teleporte2],
         :spike [position = [2096, 842, 0]],
         :spike [position = [2121, 842, 0]],
         :groundpiece [
@@ -2663,10 +2663,10 @@
         ],
         :switchdoor_door [
             position = [1990, 1212, 0],
-            id = "porta1",
+            id = :porta1,
             height = 12,
         ],
-        :switchdoor_switch [position = [1304, 1130, 0], target_id = "porta1"],
+        :switchdoor_switch [position = [1304, 1130, 0], target_id = :porta1],
         :hotspot [
             surface = [image = "hotspots/signposts/arrow_southwest", modifier = :ROT0],
             position = [1633, 981, 0],
@@ -2720,17 +2720,17 @@
         ],
         :switchdoor_door [
             position = [2184, 592, 0],
-            id = "porta3",
+            id = :porta3,
             height = 20,
         ],
         :switchdoor_door [
             position = [2260, 630, 0],
-            id = "porta2",
+            id = :porta2,
             height = 20,
         ],
         :switchdoor_door [
             position = [1338, 813, 0],
-            id = "porta4",
+            id = :porta4,
             height = 15,
         ],
         :groundpiece [
@@ -3221,7 +3221,7 @@
         ],
         :switchdoor_door [
             position = [2556, 779, 0],
-            id = "porta5",
+            id = :porta5,
             height = 20,
         ],
         :groundpiece [
@@ -5427,7 +5427,7 @@
         ],
         :switchdoor_door [
             position = [1125, 733, 0],
-            id = "porta6",
+            id = :porta6,
             height = 15,
         ],
         :groundpiece [
@@ -5451,7 +5451,7 @@
             ],
             position = [1594, 825, 0],
         ],
-        :teleporter_target [position = [2091, 967, 0], id = "teleporte3"],
+        :teleporter_target [position = [2091, 967, 0], id = :teleporte3],
         :groundpiece [
             type = :solid,
             surface = [
@@ -5484,7 +5484,7 @@
             ],
             position = [2953, 1211, 0],
         ],
-        :teleporter_target [position = [1123, 707, 0], id = "teleporte12"],
+        :teleporter_target [position = [1123, 707, 0], id = :teleporte12],
         :group [
             objects = [
                 :groundpiece [
@@ -5517,67 +5517,67 @@
             objects = [
                 :teleporter [
                     position = [1426, 489, -1],
-                    target_id = "teleporte4",
+                    target_id = :teleporte4,
                 ],
                 :teleporter [
                     position = [1377, 513, -1],
-                    target_id = "teleporte5",
+                    target_id = :teleporte5,
                 ],
                 :teleporter [
                     position = [1336, 533, -1],
-                    target_id = "teleporte6",
+                    target_id = :teleporte6,
                 ],
                 :teleporter [
                     position = [1293, 555, -1],
-                    target_id = "teleporte7",
+                    target_id = :teleporte7,
                 ],
                 :teleporter [
                     position = [1251, 574, -1],
-                    target_id = "teleporte8",
+                    target_id = :teleporte8,
                 ],
                 :teleporter [
                     position = [1212, 594, -1],
-                    target_id = "teleporte9",
+                    target_id = :teleporte9,
                 ],
                 :teleporter [
                     position = [1168, 617, -1],
-                    target_id = "teleporte10",
+                    target_id = :teleporte10,
                 ],
                 :teleporter [
                     position = [1128, 634, -1],
-                    target_id = "teleporte11",
+                    target_id = :teleporte11,
                 ],
                 :teleporter_target [
                     position = [1383, 496, 0],
-                    id = "teleporte4",
+                    id = :teleporte4,
                 ],
                 :teleporter_target [
                     position = [1341, 517, 0],
-                    id = "teleporte5",
+                    id = :teleporte5,
                 ],
                 :teleporter_target [
                     position = [1295, 536, 0],
-                    id = "teleporte6",
+                    id = :teleporte6,
                 ],
                 :teleporter_target [
                     position = [1258, 557, 0],
-                    id = "teleporte7",
+                    id = :teleporte7,
                 ],
                 :teleporter_target [
                     position = [1216, 579, 0],
-                    id = "teleporte8",
+                    id = :teleporte8,
                 ],
                 :teleporter_target [
                     position = [1173, 600, 0],
-                    id = "teleporte9",
+                    id = :teleporte9,
                 ],
                 :teleporter_target [
                     position = [1129, 619, 0],
-                    id = "teleporte10",
+                    id = :teleporte10,
                 ],
                 :teleporter_target [
                     position = [1092, 633, 0],
-                    id = "teleporte11",
+                    id = :teleporte11,
                 ],
             ],
         ],

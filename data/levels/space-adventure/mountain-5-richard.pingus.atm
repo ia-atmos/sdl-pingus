@@ -692,7 +692,7 @@
             speed = 0,
             parallax = 0,
         ],
-        :teleporter_target [position = [54, 391, 0], id = "id20494"],
+        :teleporter_target [position = [54, 391, 0], id = :id20494],
         :groundpiece [
             type = :bridge,
             surface = [
@@ -745,7 +745,7 @@
             surface = [image = "groundpieces/ground/snow/piece7", modifier = :ROT0FLIP],
             position = [1856, 936, 0],
         ],
-        :teleporter [position = [1248, 1157, 0], target_id = "id20494"],
+        :teleporter [position = [1248, 1157, 0], target_id = :id20494],
         :hotspot [
             surface = [image = "hotspots/signposts/arrow_southwest", modifier = :ROT0],
             position = [319, 383, 0],

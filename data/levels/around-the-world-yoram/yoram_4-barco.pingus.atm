@@ -185,7 +185,7 @@
             surface = [image = "groundpieces/ground/misc/wood2", modifier = :ROT0],
             position = [759, 63, -1],
         ],
-        :switchdoor_switch [position = [757, 241, -1], target_id = "porta1"],
+        :switchdoor_switch [position = [757, 241, -1], target_id = :porta1],
         :groundpiece [
             type = :transparent,
             surface = [
@@ -1137,7 +1137,7 @@
             ],
             position = [885, 1227, 0],
         ],
-        :switchdoor_switch [position = [893, 1221, 0], target_id = "porta2"],
+        :switchdoor_switch [position = [893, 1221, 0], target_id = :porta2],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/misc/wood1", modifier = :ROT0],
@@ -2594,7 +2594,7 @@
         ],
         :switchdoor_door [
             position = [713, 127, 0],
-            id = "porta1",
+            id = :porta1,
             height = 15,
         ],
         :groundpiece [
@@ -2708,7 +2708,7 @@
         ],
         :switchdoor_door [
             position = [425, 1202, 0],
-            id = "porta2",
+            id = :porta2,
             height = 15,
         ],
         :groundpiece [

@@ -269,7 +269,7 @@
         ],
         :switchdoor_door [
             position = [431, 298, 0],
-            id = "id1804289383",
+            id = :id1804289383,
             height = 45,
         ],
         :groundpiece [
@@ -280,7 +280,7 @@
             ],
             position = [1646, 151, 0],
         ],
-        :switchdoor_door [position = [1650, 297, 0], id = "2", height = 47],
+        :switchdoor_door [position = [1650, 297, 0], id = :2, height = 47],
         :groundpiece [
             type = :ground,
             surface = [
@@ -466,7 +466,7 @@
             ],
             position = [1459, 662, 0],
         ],
-        :switchdoor_switch [position = [1063, 934, 0], target_id = "2"],
+        :switchdoor_switch [position = [1063, 934, 0], target_id = :2],
         :groundpiece [
             type = :transparent,
             surface = [

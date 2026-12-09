@@ -614,8 +614,8 @@
             release_rate = 25,
             owner_id = 0,
         ],
-        :teleporter [target_id = "id2287508", position = [937, 209, 100]],
-        :teleporter_target [id = "id2287508", position = [701, 317, 100]],
+        :teleporter [target_id = :id2287508, position = [937, 209, 100]],
+        :teleporter_target [id = :id2287508, position = [701, 317, 100]],
         :hotspot [
             surface = [image = "entrances/wood_top", modifier = :ROT0],
             position = [200, 85, 100],

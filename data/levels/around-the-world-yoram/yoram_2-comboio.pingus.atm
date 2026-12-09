@@ -886,8 +886,8 @@
             surface = [image = "groundpieces/transparent/misc/black", modifier = :ROT0],
             position = [31, 314, 0],
         ],
-        :switchdoor_switch [position = [2892, 232, 0], target_id = "porta10"],
-        :teleporter [position = [2959, 386, 0], target_id = "teleporte1"],
+        :switchdoor_switch [position = [2892, 232, 0], target_id = :porta10],
+        :teleporter [position = [2959, 386, 0], target_id = :teleporte1],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/space/diagonal", modifier = :ROT90],
@@ -2928,7 +2928,7 @@
             surface = [image = "groundpieces/ground/space/diagonalr", modifier = :ROT0],
             position = [3386, 318, 0],
         ],
-        :teleporter_target [position = [3246, 299, 0], id = "teleporte1"],
+        :teleporter_target [position = [3246, 299, 0], id = :teleporte1],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/space/tower1", modifier = :ROT0],
@@ -2958,7 +2958,7 @@
             objects = [
                 :switchdoor_door [
                     position = [2903, 283, 0],
-                    id = "porta10",
+                    id = :porta10,
                     height = 24,
                 ],
                 :groundpiece [
@@ -3049,83 +3049,83 @@
             objects = [
                 :switchdoor_switch [
                     position = [1652, 371, -1],
-                    target_id = "porta1",
+                    target_id = :porta1,
                 ],
                 :switchdoor_switch [
                     position = [1817, 370, -1],
-                    target_id = "porta5",
+                    target_id = :porta5,
                 ],
                 :switchdoor_switch [
                     position = [1799, 370, -1],
-                    target_id = "porta4",
+                    target_id = :porta4,
                 ],
                 :switchdoor_switch [
                     position = [1763, 370, -1],
-                    target_id = "porta2",
+                    target_id = :porta2,
                 ],
                 :switchdoor_switch [
                     position = [1781, 370, -1],
-                    target_id = "porta3",
+                    target_id = :porta3,
                 ],
                 :switchdoor_switch [
                     position = [1835, 370, -1],
-                    target_id = "porta6",
+                    target_id = :porta6,
                 ],
                 :switchdoor_switch [
                     position = [1853, 370, -1],
-                    target_id = "porta7",
+                    target_id = :porta7,
                 ],
                 :switchdoor_switch [
                     position = [1871, 370, -1],
-                    target_id = "porta8",
+                    target_id = :porta8,
                 ],
                 :switchdoor_switch [
                     position = [1889, 370, -1],
-                    target_id = "porta9",
+                    target_id = :porta9,
                 ],
                 :switchdoor_door [
                     position = [1798, 303, 0],
-                    id = "porta3",
+                    id = :porta3,
                     height = 22,
                 ],
                 :switchdoor_door [
                     position = [1780, 303, 0],
-                    id = "porta2",
+                    id = :porta2,
                     height = 22,
                 ],
                 :switchdoor_door [
                     position = [1762, 303, 0],
-                    id = "porta1",
+                    id = :porta1,
                     height = 22,
                 ],
                 :switchdoor_door [
                     position = [1834, 303, 0],
-                    id = "porta5",
+                    id = :porta5,
                     height = 22,
                 ],
                 :switchdoor_door [
                     position = [1888, 303, 0],
-                    id = "porta8",
+                    id = :porta8,
                     height = 22,
                 ],
                 :switchdoor_door [
                     position = [1870, 303, 0],
-                    id = "porta7",
+                    id = :porta7,
                     height = 22,
                 ],
                 :switchdoor_door [
                     position = [1906, 303, 0],
-                    id = "porta9",
+                    id = :porta9,
                     height = 22,
                 ],
                 :switchdoor_door [
                     position = [1816, 303, 0],
-                    id = "porta4",
+                    id = :porta4,
                     height = 22,
                 ],
                 :switchdoor_door [
                     position = [1852, 303, 0],
-                    id = "porta6",
+                    id = :porta6,
                     height = 22,
                 ],
             ],

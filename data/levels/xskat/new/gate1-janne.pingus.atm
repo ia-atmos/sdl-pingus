@@ -51,11 +51,11 @@
             position = [158, 284, 0],
         ],
         :switchdoor_switch [
-            target_id = "id321527167",
+            target_id = :id321527167,
             position = [801, 296, 0],
         ],
         :switchdoor_door [
-            id = "id321527167",
+            id = :id321527167,
             height = 15,
             position = [201, 230, 0],
         ],

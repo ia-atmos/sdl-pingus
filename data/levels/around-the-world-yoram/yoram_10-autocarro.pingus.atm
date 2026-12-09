@@ -121,9 +121,9 @@
             speed = 0,
             repeat = 60,
         ],
-        :switchdoor_switch [position = [878, 774, -1], target_id = "porta1"],
-        :switchdoor_switch [position = [1143, 298, -1], target_id = "porta1"],
-        :switchdoor_switch [position = [585, 233, -1], target_id = ""],
+        :switchdoor_switch [position = [878, 774, -1], target_id = :porta1],
+        :switchdoor_switch [position = [1143, 298, -1], target_id = :porta1],
+        :switchdoor_switch [position = [585, 233, -1], target_id = :""],
         :group [
             objects = [
                 :groundpiece [
@@ -255,7 +255,7 @@
         ],
         :switchdoor_door [
             position = [1503, 335, 0],
-            id = "porta2",
+            id = :porta2,
             height = 125,
         ],
         :group [
@@ -1798,7 +1798,7 @@
         ],
         :switchdoor_door [
             position = [1503, 337, 0],
-            id = "porta1",
+            id = :porta1,
             height = 143,
         ],
         :group [

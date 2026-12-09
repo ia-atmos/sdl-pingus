@@ -1291,8 +1291,8 @@
             ],
             position = [323, 1123, 0],
         ],
-        :switchdoor_switch [position = [2371, 353, 0], target_id = "id1"],
-        :switchdoor_door [position = [1472, 832, 0], id = "id1", height = 20],
+        :switchdoor_switch [position = [2371, 353, 0], target_id = :id1],
+        :switchdoor_door [position = [1472, 832, 0], id = :id1, height = 20],
         :groundpiece [
             type = :transparent,
             surface = [image = "groundpieces/transparent/misc/moos6", modifier = :ROT0],

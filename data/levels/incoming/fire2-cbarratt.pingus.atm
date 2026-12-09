@@ -73,8 +73,8 @@
             surface = [image = "groundpieces/solid/industrial/screw", modifier = :ROT0],
             position = [298, 215, 0],
         ],
-        :switchdoor_switch [position = [401, 119, 0], target_id = "2"],
-        :switchdoor_door [position = [413, 144, 0], id = "2", height = 15],
+        :switchdoor_switch [position = [401, 119, 0], target_id = :2],
+        :switchdoor_door [position = [413, 144, 0], id = :2, height = 15],
         :groundpiece [
             type = :solid,
             surface = [image = "groundpieces/solid/industrial/steel1", modifier = :ROT0],
@@ -310,8 +310,8 @@
             ],
             position = [817, 23, 0],
         ],
-        :switchdoor_door [position = [788, 116, 0], id = "3", height = 25],
-        :switchdoor_switch [position = [650, 167, 0], target_id = "3"],
+        :switchdoor_door [position = [788, 116, 0], id = :3, height = 25],
+        :switchdoor_switch [position = [650, 167, 0], target_id = :3],
         :groundpiece [
             type = :solid,
             surface = [
@@ -1803,10 +1803,10 @@
             ],
             position = [884, 1097, 0],
         ],
-        :switchdoor_door [position = [1048, 894, 0], id = "4", height = 22],
-        :switchdoor_door [position = [1064, 894, 0], id = "5", height = 22],
-        :switchdoor_switch [position = [1235, 696, 0], target_id = "5"],
-        :switchdoor_switch [position = [1585, 764, 0], target_id = "4"],
+        :switchdoor_door [position = [1048, 894, 0], id = :4, height = 22],
+        :switchdoor_door [position = [1064, 894, 0], id = :5, height = 22],
+        :switchdoor_switch [position = [1235, 696, 0], target_id = :5],
+        :switchdoor_switch [position = [1585, 764, 0], target_id = :4],
         :groundpiece [
             type = :solid,
             surface = [image = "groundpieces/solid/industrial/steel3", modifier = :ROT0],
@@ -2570,8 +2570,8 @@
             ],
             position = [1069, 1037, 0],
         ],
-        :switchdoor_switch [position = [921, 1092, 0], target_id = "232"],
-        :switchdoor_door [position = [1058, 1013, 0], id = "232", height = 21],
+        :switchdoor_switch [position = [921, 1092, 0], target_id = :232],
+        :switchdoor_door [position = [1058, 1013, 0], id = :232, height = 21],
         :groundpiece [
             type = :solid,
             surface = [

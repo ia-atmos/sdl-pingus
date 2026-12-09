@@ -37,9 +37,9 @@
             para_x = 0.5,
             para_y = 0.5,
         ],
-        :switchdoor_switch [position = [1089, 509, -1], target_id = "id2025"],
-        :switchdoor_switch [position = [999, 87, -1], target_id = "id1813"],
-        :switchdoor_switch [position = [341, 514, -1], target_id = "id1579"],
+        :switchdoor_switch [position = [1089, 509, -1], target_id = :id2025],
+        :switchdoor_switch [position = [999, 87, -1], target_id = :id1813],
+        :switchdoor_switch [position = [341, 514, -1], target_id = :id1579],
         :liquid [
             surface = [image = "liquids/water2", modifier = :ROT0],
             position = [44, 820, -1],
@@ -662,7 +662,7 @@
         :iceblock [position = [173, 697, 0], repeat = 1],
         :switchdoor_door [
             position = [274, 778, 0],
-            id = "id1579",
+            id = :id1579,
             height = 34,
         ],
         :groundpiece [
@@ -760,7 +760,7 @@
         ],
         :switchdoor_door [
             position = [615, 552, 0],
-            id = "id2025",
+            id = :id2025,
             height = 24,
         ],
         :hotspot [
@@ -783,7 +783,7 @@
         ],
         :switchdoor_door [
             position = [595, 230, 0],
-            id = "id1813",
+            id = :id1813,
             height = 47,
         ],
         :groundpiece [

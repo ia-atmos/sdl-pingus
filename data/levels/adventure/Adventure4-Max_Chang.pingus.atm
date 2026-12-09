@@ -121,7 +121,7 @@
         ],
         :switchdoor_door [
             position = [338, 752, 0],
-            id = "gate02",
+            id = :gate02,
             height = 15,
         ],
         :groundpiece [
@@ -137,7 +137,7 @@
             surface = [image = "groundpieces/ground/industrial/pipe2", modifier = :ROT0],
             position = [19, 371, 0],
         ],
-        :switchdoor_switch [position = [922, 693, 0], target_id = "gate02"],
+        :switchdoor_switch [position = [922, 693, 0], target_id = :gate02],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/industrial/pipe5", modifier = :ROT0],
@@ -436,10 +436,10 @@
         ],
         :switchdoor_door [
             position = [1048, 285, 0],
-            id = "gate01",
+            id = :gate01,
             height = 15,
         ],
-        :switchdoor_switch [position = [229, 440, 0], target_id = "gate01"],
+        :switchdoor_switch [position = [229, 440, 0], target_id = :gate01],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/industrial/pipe2", modifier = :ROT0],

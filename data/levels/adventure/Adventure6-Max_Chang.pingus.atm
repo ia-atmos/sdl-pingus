@@ -92,7 +92,7 @@
         ],
         :switchdoor_door [
             position = [619, 418, 0],
-            id = "gate01",
+            id = :gate01,
             height = 15,
         ],
         :groundpiece [
@@ -263,7 +263,7 @@
             ],
             position = [605, 669, 0],
         ],
-        :switchdoor_switch [position = [88, 439, 0], target_id = "gate01"],
+        :switchdoor_switch [position = [88, 439, 0], target_id = :gate01],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/misc/wood1", modifier = :ROT0],

@@ -34,8 +34,8 @@
             release_rate = 50,
             owner_id = 0,
         ],
-        :teleporter [target_id = "id2248829", position = [328, 400, 0]],
-        :teleporter_target [id = "id2248829", position = [669, 196, 0]],
+        :teleporter [target_id = :id2248829, position = [328, 400, 0]],
+        :teleporter_target [id = :id2248829, position = [669, 196, 0]],
         :groundpiece [
             type = :ground,
             surface = [

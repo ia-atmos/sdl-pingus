@@ -25,10 +25,10 @@
             para_x = 0.5,
             para_y = 0.5,
         ],
-        :switchdoor_switch [position = [753, 486, -1], target_id = "id81138"],
-        :switchdoor_switch [position = [242, 459, -1], target_id = "id16475"],
-        :switchdoor_switch [position = [650, 625, -1], target_id = "id71932"],
-        :switchdoor_switch [position = [682, 593, -1], target_id = "id60204"],
+        :switchdoor_switch [position = [753, 486, -1], target_id = :id81138],
+        :switchdoor_switch [position = [242, 459, -1], target_id = :id16475],
+        :switchdoor_switch [position = [650, 625, -1], target_id = :id71932],
+        :switchdoor_switch [position = [682, 593, -1], target_id = :id60204],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/misc/brick4", modifier = :ROT0],
@@ -206,12 +206,12 @@
         ],
         :switchdoor_door [
             position = [401, 540, 0],
-            id = "id16475",
+            id = :id16475,
             height = 39,
         ],
         :switchdoor_door [
             position = [282, 402, 0],
-            id = "id30293",
+            id = :id30293,
             height = 31,
         ],
         :groundpiece [
@@ -226,10 +226,10 @@
         ],
         :switchdoor_door [
             position = [356, 329, 0],
-            id = "id81138",
+            id = :id81138,
             height = 45,
         ],
-        :switchdoor_switch [position = [371, 289, 0], target_id = "id30293"],
+        :switchdoor_switch [position = [371, 289, 0], target_id = :id30293],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/solid/industrial/weld4", modifier = :ROT0],
@@ -281,12 +281,12 @@
         ],
         :switchdoor_door [
             position = [420, 624, 0],
-            id = "id71932",
+            id = :id71932,
             height = 11,
         ],
         :switchdoor_door [
             position = [602, 621, 0],
-            id = "id60204",
+            id = :id60204,
             height = 12,
         ],
         :groundpiece [

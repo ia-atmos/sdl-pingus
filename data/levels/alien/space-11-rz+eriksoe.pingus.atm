@@ -362,20 +362,20 @@
         ],
         :switchdoor_switch [
             position = [1018, 1161, 0],
-            target_id = "id4018304927",
+            target_id = :id4018304927,
         ],
         :switchdoor_door [
             position = [688, 1140, 0],
-            id = "id4018304927",
+            id = :id4018304927,
             height = 15,
         ],
         :switchdoor_switch [
             position = [900, 1161, 0],
-            target_id = "id1754998798",
+            target_id = :id1754998798,
         ],
         :switchdoor_door [
             position = [1202, 1140, 0],
-            id = "id1754998798",
+            id = :id1754998798,
             height = 15,
         ],
         :groundpiece [
@@ -404,11 +404,11 @@
         ],
         :switchdoor_switch [
             position = [923, 667, 0],
-            target_id = "id1179682853",
+            target_id = :id1179682853,
         ],
         :switchdoor_door [
             position = [1074, 646, 0],
-            id = "id1179682853",
+            id = :id1179682853,
             height = 15,
         ],
         :groundpiece [
@@ -423,11 +423,11 @@
         ],
         :switchdoor_switch [
             position = [986, 667, 0],
-            target_id = "id3308038705",
+            target_id = :id3308038705,
         ],
         :switchdoor_door [
             position = [832, 646, 0],
-            id = "id3308038705",
+            id = :id3308038705,
             height = 15,
         ],
         :groundpiece [

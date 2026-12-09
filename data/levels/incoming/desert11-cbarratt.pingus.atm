@@ -496,7 +496,7 @@
             ],
             position = [1273, 777, 0],
         ],
-        :switchdoor_door [position = [1248, 629, 0], id = "25", height = 32],
+        :switchdoor_door [position = [1248, 629, 0], id = :25, height = 32],
         :groundpiece [
             type = :solid,
             surface = [
@@ -893,10 +893,10 @@
         ],
         :switchdoor_door [
             position = [1507, 685, 0],
-            id = "22222",
+            id = :22222,
             height = 21,
         ],
-        :switchdoor_switch [position = [1642, 725, 0], target_id = "25"],
+        :switchdoor_switch [position = [1642, 725, 0], target_id = :25],
         :groundpiece [
             type = :solid,
             surface = [
@@ -905,7 +905,7 @@
             ],
             position = [1567, 727, 0],
         ],
-        :switchdoor_switch [position = [1489, 848, 0], target_id = "22222"],
+        :switchdoor_switch [position = [1489, 848, 0], target_id = :22222],
         :groundpiece [
             type = :solid,
             surface = [
@@ -1008,7 +1008,7 @@
         ],
         :switchdoor_door [
             position = [1709, 893, 0],
-            id = "23232",
+            id = :23232,
             height = 15,
         ],
         :groundpiece [
@@ -1344,7 +1344,7 @@
             ],
             position = [1268, 814, 0],
         ],
-        :switchdoor_switch [position = [1165, 804, 0], target_id = "23232"],
+        :switchdoor_switch [position = [1165, 804, 0], target_id = :23232],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/desert/blobdune", modifier = :ROT0],

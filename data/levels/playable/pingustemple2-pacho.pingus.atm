@@ -345,15 +345,15 @@
             owner_id = 0,
         ],
         :teleporter [
-            target_id = "id2642790",
+            target_id = :id2642790,
             position = [670.624, 345.968, 0],
         ],
-        :teleporter_target [id = "id2642790", position = [758, 456, 0]],
+        :teleporter_target [id = :id2642790, position = [758, 456, 0]],
         :teleporter [
-            target_id = "id2642825",
+            target_id = :id2642825,
             position = [589.968, 760.416, 0],
         ],
-        :teleporter_target [id = "id2642825", position = [760, 453, 0]],
+        :teleporter_target [id = :id2642825, position = [760, 453, 0]],
         :groundpiece [
             type = :solid,
             surface = [image = "groundpieces/solid/rock/granit4", modifier = :ROT0],

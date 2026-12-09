@@ -39,8 +39,8 @@
             speed = 0,
             repeat = 3,
         ],
-        :switchdoor_switch [position = [1390, 459, -1], target_id = "id19037"],
-        :switchdoor_switch [position = [442, 846, -1], target_id = "id12394"],
+        :switchdoor_switch [position = [1390, 459, -1], target_id = :id19037],
+        :switchdoor_switch [position = [442, 846, -1], target_id = :id12394],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/misc/wood1", modifier = :ROT270],
@@ -1412,7 +1412,7 @@
         ],
         :switchdoor_door [
             position = [496, 500, 0],
-            id = "id12394",
+            id = :id12394,
             height = 16,
         ],
         :groundpiece [
@@ -1504,7 +1504,7 @@
         ],
         :switchdoor_door [
             position = [943, 372, 0],
-            id = "id19037",
+            id = :id19037,
             height = 54,
         ],
         :group [
@@ -1535,8 +1535,8 @@
                 ],
             ],
         ],
-        :teleporter [position = [1434, 499, 0], target_id = "id18512"],
-        :teleporter_target [position = [1161, 549, 0], id = "id18512"],
+        :teleporter [position = [1434, 499, 0], target_id = :id18512],
+        :teleporter_target [position = [1161, 549, 0], id = :id18512],
         :groundpiece [
             type = :ground,
             surface = [

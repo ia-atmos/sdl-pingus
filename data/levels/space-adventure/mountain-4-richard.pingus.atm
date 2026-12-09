@@ -25,7 +25,7 @@
             para_x = 0.5,
             para_y = 0.5,
         ],
-        :switchdoor_switch [position = [1709, 23, -1], target_id = "id99009"],
+        :switchdoor_switch [position = [1709, 23, -1], target_id = :id99009],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/xmas/iceblock", modifier = :ROT0],
@@ -590,12 +590,12 @@
         ],
         :switchdoor_door [
             position = [666, 105, 0],
-            id = "id99009",
+            id = :id99009,
             height = 56,
         ],
-        :teleporter [position = [1639, 63, 0], target_id = "id96510"],
-        :teleporter_target [position = [1784, 31, 0], id = "id128988"],
-        :teleporter_target [position = [1585, 673, 0], id = "id96510"],
+        :teleporter [position = [1639, 63, 0], target_id = :id96510],
+        :teleporter_target [position = [1784, 31, 0], id = :id128988],
+        :teleporter_target [position = [1585, 673, 0], id = :id96510],
         :groundpiece [
             type = :bridge,
             surface = [
@@ -972,7 +972,7 @@
             speed = 0,
             parallax = 0,
         ],
-        :teleporter [position = [191, 689, 0], target_id = "id128988"],
+        :teleporter [position = [191, 689, 0], target_id = :id128988],
         :groundpiece [
             type = :remove,
             surface = [image = "groundpieces/ground/misc/stone7", modifier = :ROT0],

@@ -261,11 +261,11 @@
             owner_id = 0,
         ],
         :switchdoor_switch [
-            target_id = "id3506441718",
+            target_id = :id3506441718,
             position = [721, 348, 0],
         ],
         :switchdoor_door [
-            id = "id3506441718",
+            id = :id3506441718,
             height = 15,
             position = [426, 328, 0],
         ],

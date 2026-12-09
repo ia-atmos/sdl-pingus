@@ -32,7 +32,7 @@
             para_x = 0.5,
             para_y = 0.5,
         ],
-        :teleporter [position = [628, 456, -1], target_id = "teleporte1"],
+        :teleporter [position = [628, 456, -1], target_id = :teleporte1],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/space/way", modifier = :ROT0],
@@ -585,7 +585,7 @@
             ],
             position = [815, 910, 0],
         ],
-        :teleporter_target [position = [838, 401, 0], id = "teleporte1"],
+        :teleporter_target [position = [838, 401, 0], id = :teleporte1],
         :groundpiece [
             type = :solid,
             surface = [image = "groundpieces/ground/space/smalltower", modifier = :ROT0],

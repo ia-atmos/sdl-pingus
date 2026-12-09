@@ -68,11 +68,11 @@
         :conveyorbelt [position = [345, 340, 0], repeat = 10],
         :conveyorbelt [position = [340, 200, 0], repeat = 10],
         :switchdoor_switch [
-            target_id = "id1139996653",
+            target_id = :id1139996653,
             position = [340, 200, 0],
         ],
         :switchdoor_door [
-            id = "id1139996653",
+            id = :id1139996653,
             height = 20,
             position = [340, 200, 0],
         ],

@@ -1213,20 +1213,20 @@
             position = [1470, 522, 0],
         ],
         :switchdoor_switch [
-            target_id = "id1657433057",
+            target_id = :id1657433057,
             position = [639, 146, 0],
         ],
         :switchdoor_door [
-            id = "id1657433057",
+            id = :id1657433057,
             height = 15,
             position = [1285, 919, 0],
         ],
         :switchdoor_switch [
-            target_id = "id1930848665",
+            target_id = :id1930848665,
             position = [172, 889, 0],
         ],
         :switchdoor_door [
-            id = "id1930848665",
+            id = :id1930848665,
             height = 15,
             position = [806, 510, 0],
         ],
@@ -1241,11 +1241,11 @@
             position = [-51.2401, 168.72, 0],
         ],
         :switchdoor_switch [
-            target_id = "id2534049628",
+            target_id = :id2534049628,
             position = [743, 530, 0],
         ],
         :switchdoor_door [
-            id = "id2534049628",
+            id = :id2534049628,
             height = 15,
             position = [359, 160, 0],
         ],

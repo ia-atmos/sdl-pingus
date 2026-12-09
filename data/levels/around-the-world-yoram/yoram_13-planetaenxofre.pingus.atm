@@ -85,7 +85,7 @@
             speed = 0,
             repeat = 15,
         ],
-        :switchdoor_switch [position = [1746, 255, -1], target_id = "porta2"],
+        :switchdoor_switch [position = [1746, 255, -1], target_id = :porta2],
         :liquid [
             surface = [image = "liquids/slime", modifier = :ROT0],
             position = [-31, 864, -1],
@@ -171,10 +171,10 @@
             surface = [image = "groundpieces/ground/real/real35", modifier = :ROT0],
             position = [254, 349, 0],
         ],
-        :switchdoor_switch [position = [912, 371, 0], target_id = "porta1"],
+        :switchdoor_switch [position = [912, 371, 0], target_id = :porta1],
         :switchdoor_door [
             position = [312, 297, 0],
-            id = "porta1",
+            id = :porta1,
             height = 13,
         ],
         :groundpiece [
@@ -397,7 +397,7 @@
         :laser_exit [position = [294, 462, 0]],
         :switchdoor_door [
             position = [1024, 314, 0],
-            id = "porta2",
+            id = :porta2,
             height = 25,
         ],
         :hotspot [

@@ -80,7 +80,7 @@
             ],
             position = [865, 436, 0],
         ],
-        :switchdoor_switch [position = [909, 396, 0], target_id = "gate02"],
+        :switchdoor_switch [position = [909, 396, 0], target_id = :gate02],
         :groundpiece [
             type = :solid,
             surface = [
@@ -97,7 +97,7 @@
             ],
             position = [37, 44, 0],
         ],
-        :teleporter [position = [128, 288, 0], target_id = "id41"],
+        :teleporter [position = [128, 288, 0], target_id = :id41],
         :groundpiece [
             type = :ground,
             surface = [
@@ -106,34 +106,34 @@
             ],
             position = [656, 644, 0],
         ],
-        :teleporter_target [position = [601, 37, 0], id = "id41"],
+        :teleporter_target [position = [601, 37, 0], id = :id41],
         :exit [
             surface = [image = "exits/ordina", modifier = :ROT0],
             position = [422, 139, 0],
             owner_id = 0,
         ],
-        :switchdoor_switch [position = [980, 239, 0], target_id = "gate03"],
+        :switchdoor_switch [position = [980, 239, 0], target_id = :gate03],
         :switchdoor_door [
             position = [927, 228, 0],
-            id = "gate02",
+            id = :gate02,
             height = 15,
         ],
         :switchdoor_door [
             position = [801, 230, 0],
-            id = "gate01",
+            id = :gate01,
             height = 15,
         ],
         :switchdoor_door [
             position = [340, 316, 0],
-            id = "gate04",
+            id = :gate04,
             height = 15,
         ],
         :switchdoor_door [
             position = [466, 315, 0],
-            id = "gate03",
+            id = :gate03,
             height = 15,
         ],
-        :switchdoor_switch [position = [330, 100, 0], target_id = "gate01"],
+        :switchdoor_switch [position = [330, 100, 0], target_id = :gate01],
         :groundpiece [
             type = :solid,
             surface = [
@@ -254,7 +254,7 @@
             ],
             position = [857, 198, 0],
         ],
-        :switchdoor_switch [position = [723, 375, 0], target_id = "gate04"],
+        :switchdoor_switch [position = [723, 375, 0], target_id = :gate04],
         :groundpiece [
             type = :transparent,
             surface = [

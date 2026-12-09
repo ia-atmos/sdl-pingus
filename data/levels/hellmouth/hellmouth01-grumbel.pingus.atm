@@ -479,11 +479,11 @@
         ],
         :switchdoor_switch [
             position = [737, 1005, 0],
-            target_id = "id2872105197",
+            target_id = :id2872105197,
         ],
         :switchdoor_door [
             position = [1583, 538, 0],
-            id = "id2872105197",
+            id = :id2872105197,
             height = 15,
         ],
         :groundpiece [

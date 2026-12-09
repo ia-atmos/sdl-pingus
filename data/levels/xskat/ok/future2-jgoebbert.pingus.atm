@@ -2717,9 +2717,9 @@
             position = [1126, 583, 0],
             surface = [image = "exits/sortie_anim", modifier = :ROT0],
         ],
-        :teleporter [target_id = "id2769013", position = [92, 466, 100]],
-        :teleporter_target [id = "id2769013", position = [260, 70, 100]],
-        :teleporter [target_id = "id2769045", position = [1053, 465, 100]],
-        :teleporter_target [id = "id2769045", position = [260, 70, 100]],
+        :teleporter [target_id = :id2769013, position = [92, 466, 100]],
+        :teleporter_target [id = :id2769013, position = [260, 70, 100]],
+        :teleporter [target_id = :id2769045, position = [1053, 465, 100]],
+        :teleporter_target [id = :id2769045, position = [260, 70, 100]],
     ],
 ]

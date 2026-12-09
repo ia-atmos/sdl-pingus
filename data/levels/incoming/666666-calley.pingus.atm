@@ -552,10 +552,10 @@
             speed = 0,
             parallax = 0,
         ],
-        :teleporter_target [position = [1006, 487, 0], id = "id1676683595"],
-        :teleporter_target [position = [839, 659, 0], id = "id1966601360"],
-        :teleporter_target [position = [1070, 166, 0], id = "id48830857"],
-        :teleporter_target [position = [894, 655, 0], id = "id959611498"],
+        :teleporter_target [position = [1006, 487, 0], id = :id1676683595],
+        :teleporter_target [position = [839, 659, 0], id = :id1966601360],
+        :teleporter_target [position = [1070, 166, 0], id = :id48830857],
+        :teleporter_target [position = [894, 655, 0], id = :id959611498],
         :rain_generator [position = [868, 440, 0]],
         :rain_generator [position = [1005, 467, 0]],
         :groundpiece [
@@ -925,7 +925,7 @@
             surface = [image = "groundpieces/bridge/misc/bridge_left", modifier = :ROT0],
             position = [1541, 502, 0],
         ],
-        :teleporter_target [position = [1528, 525, 0], id = "id210879723"],
+        :teleporter_target [position = [1528, 525, 0], id = :id210879723],
         :groundpiece [
             type = :bridge,
             surface = [image = "groundpieces/bridge/misc/bridge_left", modifier = :ROT0],

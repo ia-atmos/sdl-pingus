@@ -2927,8 +2927,8 @@
             ],
             position = [-6, 669, 0],
         ],
-        :teleporter [position = [67, 641, 0], target_id = "id39096450"],
-        :teleporter_target [position = [1147, 293, 0], id = "id39096450"],
+        :teleporter [position = [67, 641, 0], target_id = :id39096450],
+        :teleporter_target [position = [1147, 293, 0], id = :id39096450],
         :groundpiece [
             type = :transparent,
             surface = [image = "groundpieces/ground/snow/ice3", modifier = :ROT0],

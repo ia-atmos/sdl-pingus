@@ -1357,7 +1357,7 @@
             speed = 1,
             parallax = 1,
         ],
-        :teleporter [target_id = "id2256581", position = [31, 231, 100]],
-        :teleporter_target [id = "id2256581", position = [700, 85, 100]],
+        :teleporter [target_id = :id2256581, position = [31, 231, 100]],
+        :teleporter_target [id = :id2256581, position = [700, 85, 100]],
     ],
 ]

@@ -7996,8 +7996,8 @@
             ],
             position = [107, 1758, 0],
         ],
-        :teleporter [position = [990, 1103, 0], target_id = "id838154564"],
-        :teleporter_target [position = [1805, 1819, 0], id = "id838154564"],
+        :teleporter [position = [990, 1103, 0], target_id = :id838154564],
+        :teleporter_target [position = [1805, 1819, 0], id = :id838154564],
         :groundpiece [
             type = :transparent,
             surface = [

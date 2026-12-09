@@ -3565,8 +3565,8 @@
             surface = [image = "groundpieces/transparent/misc/sun", modifier = :ROT0],
             position = [396, 1328, 0],
         ],
-        :teleporter [position = [1221, 1503, 0], target_id = "id642003750"],
-        :teleporter_target [position = [191, 521, 0], id = "id642003750"],
+        :teleporter [position = [1221, 1503, 0], target_id = :id642003750],
+        :teleporter_target [position = [191, 521, 0], id = :id642003750],
         :groundpiece [
             type = :ground,
             surface = [

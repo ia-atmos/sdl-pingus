@@ -1357,7 +1357,7 @@
             ],
             position = [1199, 417, 0],
         ],
-        :teleporter [position = [1046, 459, 0], target_id = ""],
+        :teleporter [position = [1046, 459, 0], target_id = :""],
         :groundpiece [
             type = :solid,
             surface = [image = "groundpieces/solid/rock/granit3", modifier = :ROT90],

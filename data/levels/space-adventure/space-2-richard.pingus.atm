@@ -25,8 +25,8 @@
             para_x = 0.5,
             para_y = 0.5,
         ],
-        :switchdoor_switch [position = [851, 146, -1], target_id = "id14411"],
-        :switchdoor_switch [position = [167, 153, -1], target_id = "id19735"],
+        :switchdoor_switch [position = [851, 146, -1], target_id = :id14411],
+        :switchdoor_switch [position = [167, 153, -1], target_id = :id19735],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/space/diagonalr", modifier = :ROT0],
@@ -194,12 +194,12 @@
         ],
         :switchdoor_door [
             position = [283, 401, 0],
-            id = "id19735",
+            id = :id19735,
             height = 41,
         ],
         :switchdoor_door [
             position = [701, 401, 0],
-            id = "id14411",
+            id = :id14411,
             height = 41,
         ],
         :groundpiece [
@@ -242,10 +242,10 @@
             surface = [image = "groundpieces/remove/misc/rect2", modifier = :ROT0],
             position = [284, 495, 0],
         ],
-        :teleporter [position = [152, 344, 0], target_id = "id1080"],
-        :teleporter_target [position = [269, 553, 0], id = "id1080"],
-        :teleporter_target [position = [727, 555, 0], id = "id6604"],
-        :teleporter [position = [903, 344, 0], target_id = "id6604"],
+        :teleporter [position = [152, 344, 0], target_id = :id1080],
+        :teleporter_target [position = [269, 553, 0], id = :id1080],
+        :teleporter_target [position = [727, 555, 0], id = :id6604],
+        :teleporter [position = [903, 344, 0], target_id = :id6604],
         :group [
             objects = [
                 :groundpiece [

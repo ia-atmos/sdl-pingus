@@ -82,11 +82,11 @@
         :conveyorbelt [position = [180, 353, 0], repeat = 5, speed = 1],
         :conveyorbelt [position = [324, 354, 0], repeat = 10, speed = 0],
         :switchdoor_switch [
-            target_id = "id1265166065",
+            target_id = :id1265166065,
             position = [193, 313, 0],
         ],
         :switchdoor_door [
-            id = "id1265166065",
+            id = :id1265166065,
             height = 15,
             position = [472, 293, 0],
         ],

@@ -560,8 +560,8 @@
             position = [695, 999, 0],
             owner_id = 0,
         ],
-        :teleporter [position = [723, 1228, 0], target_id = "id2252541"],
-        :teleporter_target [position = [786, 940, 0], id = "id2252541"],
+        :teleporter [position = [723, 1228, 0], target_id = :id2252541],
+        :teleporter_target [position = [786, 940, 0], id = :id2252541],
         :guillotine [position = [844, 717, 0]],
         :groundpiece [
             type = :ground,

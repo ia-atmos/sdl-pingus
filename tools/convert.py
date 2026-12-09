@@ -237,6 +237,21 @@ def field_to_atm (name, rest, path):
     body_to_atm(t, name, rest, path)
     return t
 
+# The names that the data uses as ids, of objects and of the nodes of a
+# worldmap, are tags, not texts (#188): the game compares them and keys
+# tables by them. A field `name` is a name only in the `dot` of a node.
+NAME_IDS = ('id', 'target_id', 'default_node', 'final_node', 'short_name',
+            'source', 'destination')
+
+def name_ids (v, key=None):
+    if isinstance(v, Tab):
+        v.map = [ (k, Tag(x) if (isinstance(x, str) and not isinstance(x, Tag) and
+                                 (k in NAME_IDS or (key == 'dot' and k == 'name')))
+                       else name_ids(x, k))
+                  for k, x in v.map ]
+        v.vec = [ name_ids(x) for x in v.vec ]
+    return v
+
 def file_to_atm (exprs, path):
     if len(exprs)==1 and exprs[0][0].startswith('pingus-'):
         return obj_to_atm(exprs[0], True, path)
@@ -281,7 +296,9 @@ def atm_write (v, ind=0):
         return pre + '[' + ''.join(sp + i + ',' for i in items) + \
                '\n' + ' '*ind + ']'
     elif isinstance(v, Tag):
-        return ':' + v
+        if re.fullmatch(r'[A-Za-z0-9_.]+', v):
+            return ':' + v
+        return ':' + atm_str(v)         # a tag with other characters, or empty
     elif isinstance(v, bool):
         return 'true' if v else 'false'
     elif isinstance(v, str):
@@ -294,7 +311,7 @@ def atm_read (src):
     pos = [0]
     TK = re.compile(r'''\s*(?:
         (?P<str>"(?:[^"\\]|\\.)*") |
-        (?P<tag>:[A-Za-z0-9_.]+)   |
+        (?P<tag>:(?:[A-Za-z0-9_.]+|"(?:[^"\\]|\\.)*")) |
         (?P<num>-?\d[0-9.]*)       |
         (?P<id>[A-Za-z_][A-Za-z0-9_]*) |
         (?P<sym>[\[\],=])
@@ -324,7 +341,7 @@ def atm_read (src):
             if nxt(True) == ('sym','['):
                 nxt()
                 return table(s[1:])
-            return Tag(s[1:])
+            return Tag(unstr(s[1:]) if s[1:2] == '"' else s[1:])
         else:
             assert s == '[', ('invalid data', s)
             return table(None)
@@ -477,7 +494,7 @@ def main (src, dst):
             except UnicodeDecodeError:
                 txt = raw.decode('latin-1')     # a few old levels
             exprs = sexp_read(txt)
-            out = atm_write(file_to_atm(exprs, rel)) + '\n'
+            out = atm_write(name_ids(file_to_atm(exprs, rel))) + '\n'
 
             # round trip, from the text that is written
             back = atm_read(out)

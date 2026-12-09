@@ -25,7 +25,7 @@
             para_x = 0.5,
             para_y = 0.5,
         ],
-        :switchdoor_switch [position = [442, 449, -1], target_id = "id10252"],
+        :switchdoor_switch [position = [442, 449, -1], target_id = :id10252],
         :groundpiece [
             type = :ground,
             surface = [image = "groundpieces/ground/snow/gpiece1", modifier = :ROT0],
@@ -355,7 +355,7 @@
         ],
         :switchdoor_door [
             position = [541, 119, 0],
-            id = "id10252",
+            id = :id10252,
             height = 25,
         ],
         :groundpiece [

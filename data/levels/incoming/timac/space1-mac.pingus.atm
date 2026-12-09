@@ -2107,8 +2107,8 @@
             speed = 0,
             repeat = 1,
         ],
-        :teleporter [position = [1024, 1251, 0], target_id = "id2036949864"],
-        :teleporter_target [position = [1827, 343, 0], id = "id2036949864"],
+        :teleporter [position = [1024, 1251, 0], target_id = :id2036949864],
+        :teleporter_target [position = [1827, 343, 0], id = :id2036949864],
         :groundpiece [
             type = :ground,
             surface = [
