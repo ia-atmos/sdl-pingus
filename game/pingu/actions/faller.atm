@@ -17,7 +17,7 @@ func tumbling (p) {
 
 task Faller (p, g, prev) {
     spawn {
-        watching :tick until tumbling(p) {
+        watching :tick -> filter \{ tumbling(p) } {
             await eng.Sprite(body.pspr(p, "faller"), p, body.PSPR)
         }
         await eng.Sprite(body.pspr(p, "tumbler"), p, body.PSPR)

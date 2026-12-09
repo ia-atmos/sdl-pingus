@@ -130,7 +130,7 @@ task RainGenerator (g, o) {
         loop {
             ;; at least 2 ticks between thunders, then one chance in 150
             await body.Ticks(2)
-            await :tick until math.random(150) == 0
+            await :tick -> filter \{ math.random(150) == 0 }
             eng.sound "thunder"
             ;; the flash fades in 4 ticks
             pin a = [v=255]
@@ -163,13 +163,13 @@ task FakeExit (g, o) {
         par :any {
             await eng.Sprite("traps/fake_exit", pos, [world=true, still=true])
         } with {
-            await :tock until iter.any(g.pingus, \(t) { zone(t.pub) })
+            await :tock -> filter \{ (iter.v(g.pingus) -> any \(t) { zone(t.pub) } -> run) }
         }
         pin s = spawn eng.Sprite("traps/fake_exit", pos, [world=true, loop=false])
         par :any {
             await(s)
         } with {
-            await :sprite.frame until it.n == 4
+            await :sprite.frame -> filter \{ it.n == 4 }
             loop t in g.pingus {
                 if zone(t.pub) {
                     emit @t :pingu.set [act=:splashed]
@@ -220,7 +220,7 @@ task Teleporter (g, o, target) {
         await(false)
     }
     loop on :tock {
-        val hit = iter.any(g.pingus, \(t) { zones.in_zone(pos, t.pub, -3, -52, 3, 0) })
+        val hit = (iter.v(g.pingus) -> any \(t) { zones.in_zone(pos, t.pub, -3, -52, 3, 0) } -> run)
         if hit {
             loop t in g.pingus {
                 if zones.in_zone(pos, t.pub, -3, -52, 3, 0) {
@@ -237,11 +237,11 @@ task Teleporter (g, o, target) {
 task TeleporterTarget (g, o) {
     pin pos = [x=o.position@0, y=o.position@1]
     val img = "worldobjs/teleportertarget"
-    watching :teleport until it.id == o.id {
+    watching :teleport -> filter \{ it.id == o.id } {
         await eng.Sprite(img, pos, [world=true, still=true])
     }
     loop {
-        watching :teleport until it.id == o.id {
+        watching :teleport -> filter \{ it.id == o.id } {
             await eng.Sprite(img, pos, [world=true, loop=false])
             await eng.Sprite(img, pos, [world=true, still=true])
         }
@@ -272,7 +272,7 @@ task IceBlock (g, o) {
         }
     }
     loop {
-        await :tock until contact()
+        await :tock -> filter \{ contact() }
         ;; melts, until no contact for 1000 ticks
         par :any {
             loop {
@@ -280,7 +280,7 @@ task IceBlock (g, o) {
                     await body.Ticks(1000)
                     false
                 } with {
-                    await :tock until contact()
+                    await :tock -> filter \{ contact() }
                     true
                 }
                 until !again
@@ -332,7 +332,7 @@ task ConveyorBelt (g, o) {
 task SwitchDoorSwitch (g, o) {
     pin pos = [x=o.position@0, y=o.position@1]
     spawn eng.Sprite("worldobjs/switchdoor_switch", pos, [world=true])
-    await :tock until zones.zone_any(g, pos, 0, 0, 15, 40)
+    await :tock -> filter \{ zones.zone_any(g, pos, 0, 0, 15, 40) }
     emit @:parent :door.open [id=o.target_id]
     await(false)
 }
@@ -365,7 +365,7 @@ task SwitchDoor (g, o) {
             }
         }
     }
-    await :door.open until it.id == o.id
+    await :door.open -> filter \{ it.id == o.id }
     loop on :tock {
         until door.h == 0
         set door.h -= 1

@@ -26,7 +26,7 @@ task Guillotine (g, o) {
         par :any {
             await(s)
         } with {
-            await :sprite.frame until it.n == 7
+            await :sprite.frame -> filter \{ it.n == 7 }
             eng.sound("splash", 0.5)
             await(false)
         }

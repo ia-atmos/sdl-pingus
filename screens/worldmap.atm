@@ -69,7 +69,7 @@ func wm_open (wm, n) {
     if (n.name == first) || wm_solved(n) {
         return true
     }
-    iter.any(n.next, \(_, k) { wm_solved(wm.nodes@k) || (n.story && (k == first)) })
+    (iter.k(n.next) -> any \(k) { wm_solved(wm.nodes@k) || (n.story && (k == first)) } -> run)
 }
 
 ;; The shortest path between two nodes, through open nodes, as a vector
@@ -120,9 +120,9 @@ task WmPingu (wm, me) {
     pin speed = [k=1]
     spawn {
         loop {
-            await :key.dn until is.in(it.key, [:F, :Space])
+            await :key.dn -> filter \{ is.in(it.key, [:F, :Space]) }
             set speed.k = 4
-            await :key.up until is.in(it.key, [:F, :Space])
+            await :key.up -> filter \{ is.in(it.key, [:F, :Space]) }
             set speed.k = 1
         }
     }
@@ -188,8 +188,8 @@ task WmDot (wm, n, v) {
         do {
             spawn eng.Sprite(img, pos, [cam=true, anchor=:center])
             loop {
-                await :mouse.motion until over(it.x, it.y)
-                watching :mouse.motion until !over(it.x, it.y) {
+                await :mouse.motion -> filter \{ over(it.x, it.y) }
+                watching :mouse.motion -> filter \{ !over(it.x, it.y) } {
                     par {
                         if !n.story && open {
                             await eng.Sprite(img ++ "_hl", pos, [cam=true, anchor=:center])
@@ -204,7 +204,7 @@ task WmDot (wm, n, v) {
                         }
                     } with {
                         loop {
-                            val e = await :mouse.button.dn until it.button == :left
+                            val e = await :mouse.button.dn -> filter \{ it.button == :left }
                             if open && ok {
                                 emit @v :wm.click [node=n.name]
                             } else {

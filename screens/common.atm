@@ -53,9 +53,9 @@ task LabelButton (s, x, y) {
         await eng.Click(r)
     } with {
         loop {
-            await :mouse.motion until eng.inside(r, it.x, it.y)
+            await :mouse.motion -> filter \{ eng.inside(r, it.x, it.y) }
             eng.sound "tick"
-            await :mouse.motion until !eng.inside(r, it.x, it.y)
+            await :mouse.motion -> filter \{ !eng.inside(r, it.x, it.y) }
         }
     } with {
         loop on :draw {
@@ -66,7 +66,7 @@ task LabelButton (s, x, y) {
 
 ;; A key, by its name in SDL.
 task Key (name) {
-    await :key.dn until it.key == name
+    await :key.dn -> filter \{ it.key == name }
 }
 
 ;;; PROGRESS ;;;

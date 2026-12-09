@@ -11,7 +11,7 @@ import string, io, os, data
 val list = ...
 var n = 0
 pin slow = [path="", s=0]
-loop _, path in io.lines(list) {
+loop path in io.lines(list) {
     pin f = io.open(path) --> assert
     val src = io.read(f, :all)
     io.close(f)

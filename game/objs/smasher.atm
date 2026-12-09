@@ -12,7 +12,7 @@ func smasher_trigger (pos, q) {
 }
 
 func smasher_any (g, pos) {
-    iter.any(g.pingus, \(t) { smasher_trigger(pos, t.pub) && (t.pub.act != :splashed) })
+    (iter.v(g.pingus) -> any \(t) { smasher_trigger(pos, t.pub) && (t.pub.act != :splashed) } -> run)
 }
 
 task Smasher (g, o) {
@@ -24,7 +24,7 @@ task Smasher (g, o) {
         par :any {
             await eng.Sprite("traps/smasher", pos, [world=true, still=true])
         } with {
-            await :tick until smasher_any(g, pos)
+            await :tick -> filter \{ smasher_any(g, pos) }
         }
 
         ;; down, one frame per tick, and it smashes

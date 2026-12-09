@@ -30,11 +30,11 @@ task Bomber (p, g) {
             }
         }
     } with {
-        await :sprite.frame until it.n == 10
+        await :sprite.frame -> filter \{ it.n == 10 }
         eng.sound("plop", 0.5)
         await(false)
     } with {
-        await :sprite.frame until it.n == 13
+        await :sprite.frame -> filter \{ it.n == 13 }
         loop in 50 {
             spawn @(g.particles) particles.PinguParticle(g, body.trunc(p.x), body.trunc(p.y) - 5)
         }

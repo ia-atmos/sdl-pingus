@@ -34,14 +34,14 @@ func pingu_at (g, mx, my) {
 ;; A click on the panel, the small map or a button of the HUD is theirs,
 ;; not of the playfield, as the components of the original.
 func on_hud (g, x, y) {
-    iter.any(g.hud, \(r) { eng.inside(r, x, y) })
+    (iter.v(g.hud) -> any \(r) { eng.inside(r, x, y) } -> run)
 }
 
 task Playfield (g) {
     par {
         ;; a click on a pingu gives it the selected action, if there is
         ;; one left
-        loop e on :mouse.button.dn until (e.button == :left) && !on_hud(g, e.x, e.y) {
+        loop e on :mouse.button.dn -> filter \{ (it.button == :left) && !on_hud(g, it.x, it.y) } {
             val t = pingu_at(g, e.x, e.y)
             val act = g.next
             if t && act && pingu.can(t.pub, act) && ((g.actions@act || 0) > 0) {
@@ -54,8 +54,8 @@ task Playfield (g) {
         ;; level follows the mouse (drag and drop), or scrolls at a speed
         ;; from the point of the click (a band)
         loop {
-            val e = await :mouse.button.dn until (it.button == :right) && !on_hud(g, it.x, it.y)
-            watching :mouse.button.up until it.button == :right {
+            val e = await :mouse.button.dn -> filter \{ (it.button == :right) && !on_hud(g, it.x, it.y) }
+            watching :mouse.button.up -> filter \{ it.button == :right } {
                 if eng.OPTIONS.dragdrop {
                     val cx, cy = eng.CAM.x, eng.CAM.y
                     loop on :mouse.motion {
@@ -102,7 +102,7 @@ task Playfield (g) {
     } with {
         ;; scrolling: the arrow keys, while pressed
         loop {
-            val e = await :key.dn until is.in(it.key, [:Left, :Right, :Up, :Down])
+            val e = await :key.dn -> filter \{ is.in(it.key, [:Left, :Right, :Up, :Down]) }
             val dx, dy = match e.key {
                 :Left   => (-1, 0)
                 :Right  => (1, 0)

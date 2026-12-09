@@ -30,13 +30,13 @@ task Orders (g, orders) {
     if !s || (s ?? ("")) {
         await(false)
     }
-    loop _, o in vector.split(s, ",") {
-        pin f = vector.split(o, ":")
+    loop _, o in vector.slices(s, ",") {
+        pin f = vector.slices(o, ":")
         val t, n, act = to.number(f@0), to.number(f@1), to.tag(f@2, true)
         ;; after the whole tick, as the original applies the events of
         ;; a demo after the update of the world
         if g.time < t {
-            await :tock until g.time >= t
+            await :tock -> filter \{ g.time >= t }
         }
         loop k in g.pingus {
             if k.pub.id == n {
@@ -240,7 +240,7 @@ task Game (path, orders) {
         eng.sound "goodidea"
         loop {
             await body.Ticks(4)
-            val t = iter.first(pingus, \(q) { pingu.can(q.pub, :bomber) })
+            val t = iter.v(pingus) -> filter \(q) { pingu.can(q.pub, :bomber) } -> take(1) -> run
             while t
             emit @t :pingu.go [act=:bomber]
         }
@@ -260,7 +260,7 @@ task Game (path, orders) {
         }
     }
     spawn {
-        loop on :key.up until (it.key == :F) || (it.key == :Space) {
+        loop on :key.up -> filter \{ (it.key == :F) || (it.key == :Space) } {
             emit :game.ff.off
         }
     }
@@ -284,17 +284,17 @@ task Game (path, orders) {
     ;; time is over; or the player quits
     val c = g.counter
     val quit = par :any {
-        await :tick until (c.released == c.allowed) && (c.alive == 0)
+        await :tick -> filter \{ (c.released == c.allowed) && (c.alive == 0) }
     } with {
         await :game.armageddon
-        await :tick until c.alive == 0
+        await :tick -> filter \{ c.alive == 0 }
     } with {
         if g.limit < 0 {
             await(false)
         }
-        await :tick until g.time >= g.limit
+        await :tick -> filter \{ g.time >= g.limit }
     } with {
-        await :key.dn until it.key == :Escape
+        await :key.dn -> filter \{ it.key == :Escape }
         true
     }
     if quit != true {

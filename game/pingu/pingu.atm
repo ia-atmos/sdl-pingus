@@ -113,7 +113,7 @@ func pingu_out (g, st) {
 ;; the actions where they happen: walker, faller, basher, digger,
 ;; bomber.)
 task Danger (p) {
-    await :tick until body.rel(p, 0, -1) == pg.GP.outofscreen
+    await :tick -> filter \{ body.rel(p, 0, -1) == pg.GP.outofscreen }
     :dead
 }
 
@@ -122,7 +122,7 @@ task Danger (p) {
 ;; action that it can take now is returned.
 task Go (p, g) {
     loop {
-        val e = await :pingu.go until can(p, it.act)
+        val e = await :pingu.go -> filter \{ can(p, it.act) }
         match ACTION_MODE@(e.act) {
             :wall => do {
                 set p.wall = e.act

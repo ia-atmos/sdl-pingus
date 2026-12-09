@@ -18,7 +18,7 @@ func options_apply () {
     val o = eng.OPTIONS
     sdl.volume((o.master * o.sound) / 10000.0, (o.master * o.music) / 10000.0)
     eng.lang_set(o.lang)
-    pin r = vector.split(o.resolution, "x")
+    pin r = vector.slices(o.resolution, "x")
     ;; the cursor of the system is shown unless the game draws its own
     sdl.display(o.fullscreen, to.number(r@0) || pg.W, to.number(r@1) || pg.H, o.grab, !o.cursor)
 }
@@ -74,7 +74,7 @@ task ChoiceBox (key, s, choices, col, row, names) {
     pin box = [x=r.x + 140, y=r.y, w=r.w - 140, h=r.h]
     par {
         loop {
-            val e = await :mouse.button.dn until (it.button == :left) && eng.inside(box, it.x, it.y)
+            val e = await :mouse.button.dn -> filter \{ (it.button == :left) && eng.inside(box, it.x, it.y) }
             val i = loop j, c in choices {
                 until c ?? eng.OPTIONS@key, j
             } || 0
@@ -105,9 +105,9 @@ task SliderBox (key, s, col, row) {
     }
     par {
         loop {
-            val e = await :mouse.button.dn until (it.button == :left) && eng.inside(box, it.x, it.y)
+            val e = await :mouse.button.dn -> filter \{ (it.button == :left) && eng.inside(box, it.x, it.y) }
             option_set(key, value(e.x))
-            watching :mouse.button.up until it.button == :left {
+            watching :mouse.button.up -> filter \{ it.button == :left } {
                 loop m on :mouse.motion {
                     val v = value(m.x)
                     if v != eng.OPTIONS@key {

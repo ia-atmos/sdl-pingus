@@ -44,7 +44,7 @@ func dirname (path) {
 ;; A path with no `.` and `..`.
 func path_norm (path) {
     pin out = []
-    loop _, s in vector.split(path, "/") {
+    loop _, s in vector.slices(path, "/") {
         ifs {
             s ?? ("..") => vector.remove(out)
             s ?? (".")  => nil
@@ -297,7 +297,7 @@ func text_width (f, s) {
 func break_lines (f, s, w) {
     pin lines = []
     var cur = ""
-    loop _, word in string.words(s) {
+    loop word in iter.slices(s, " ") -> filter \{ #it > 0 } {
         val try = if cur ?? ("") => word => cur ++ " " ++ word
         if (text_width(f, try) > w) && (cur !? ("")) {
             vector.insert(lines, cur)
@@ -337,9 +337,9 @@ func lang_set (code) {
 
 ;; The languages with enough texts, with English first.
 func langs () {
-    ["en"] <++ data_load("data/po/index.atm")
-        -> iter.filter(\{ it.texts >= 100 })
-        -> iter.map(\{ it.lang })
+    ["en"] <++ (iter.v(data_load("data/po/index.atm"))
+        -> filter \{ it.texts >= 100 }
+        -> map \{ it.lang })
 }
 
 ;;; SOUNDS ;;;
@@ -400,8 +400,8 @@ func inside (r, x, y) {
 task Click (r, but) {
     val b = but || :left
     loop {
-        await :mouse.button.dn until (it.button == b) && inside(r, it.x, it.y)
-        val e = await :mouse.button.up until it.button == b
+        await :mouse.button.dn -> filter \{ (it.button == b) && inside(r, it.x, it.y) }
+        val e = await :mouse.button.up -> filter \{ it.button == b }
         until inside(r, e.x, e.y)
     }
 }
@@ -410,11 +410,11 @@ task Click (r, but) {
 ;; `r`, and plays `snd` when it enters. It never terminates.
 task Hover (r, name, snd) {
     loop {
-        await :mouse.motion until inside(r, it.x, it.y)
+        await :mouse.motion -> filter \{ inside(r, it.x, it.y) }
         if snd {
             sound(snd)
         }
-        watching :mouse.motion until !inside(r, it.x, it.y) {
+        watching :mouse.motion -> filter \{ !inside(r, it.x, it.y) } {
             await Sprite(name, r)
         }
     }
@@ -427,13 +427,13 @@ task Button (r, normal, hover, pressed) {
         await Click(r)
     } with {
         loop {
-            watching :mouse.motion until inside(r, it.x, it.y) {
+            watching :mouse.motion -> filter \{ inside(r, it.x, it.y) } {
                 await Sprite(normal, r)
             }
             sound "tick"
-            watching :mouse.motion until !inside(r, it.x, it.y) {
+            watching :mouse.motion -> filter \{ !inside(r, it.x, it.y) } {
                 loop {
-                    watching :mouse.button.dn until inside(r, it.x, it.y) {
+                    watching :mouse.button.dn -> filter \{ inside(r, it.x, it.y) } {
                         await Sprite(hover, r)
                     }
                     watching :mouse.button.up {

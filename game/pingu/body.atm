@@ -58,10 +58,10 @@ func collides (x, y, sx, sy) {
     val falling = sy > 0.0
     ifs {
         ;; from the feet up to the head
-        trunc(nx) != trunc(x) => iter.any((0, PINGU.height + 1), \(i) {
+        trunc(nx) != trunc(x) => (iter.range(0, PINGU.height + 1) -> any \(i) {
             val px = pg.map_get(trunc(nx), trunc(ny - i))
             (px != pg.GP.nothing) && !((px == pg.GP.bridge) && !falling)
-        })
+        } -> run)
         !falling => do {
             val px = pg.map_get(trunc(nx), trunc(ny - PINGU.height))
             (px != pg.GP.nothing) && (px != pg.GP.bridge)

@@ -38,7 +38,7 @@ task Start (lvl) {
         await common.Back()
         false
     } with {
-        await :key.dn until is.in(it.key, [:P, :F, :Space, :Return])
+        await :key.dn -> filter \{ is.in(it.key, [:P, :F, :Space, :Return]) }
         true
     } with {
         await common.Key(:Escape)

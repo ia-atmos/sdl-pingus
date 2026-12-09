@@ -12,7 +12,7 @@ task Walker (p, g) {
     set p.vy = 0.0
     spawn eng.Sprite(body.pspr(p, "walker"), p, body.PSPR)
     spawn {
-        await :tick until p.fall == :floater
+        await :tick -> filter \{ p.fall == :floater }
         await eng.Sprite("other/floaterlayer", p, body.PSPR)
     }
 

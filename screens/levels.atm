@@ -71,18 +71,18 @@ task Item (it_, i, r, draw, can, marker) {
         ;; the marker, under the item, while the mouse is over it
         pin over = \(x, y) { eng.inside(r, x, y) }
         if !over(eng.MOUSE.x, eng.MOUSE.y) {
-            await :mouse.motion until over(it.x, it.y)
+            await :mouse.motion -> filter \{ over(it.x, it.y) }
         }
         loop {
             eng.sound "tick"
-            watching :mouse.motion until !over(it.x, it.y) {
+            watching :mouse.motion -> filter \{ !over(it.x, it.y) } {
                 loop on :draw {
                     if ok {
                         sdl.draw(marker, r.x, r.y + (r.h//2) - (mh//2))
                     }
                 }
             }
-            await :mouse.motion until over(it.x, it.y)
+            await :mouse.motion -> filter \{ over(it.x, it.y) }
         }
     }
     spawn {
@@ -100,7 +100,7 @@ task Item (it_, i, r, draw, can, marker) {
 ;; The levelsets, with the levels that the game supports.
 func levelsets () {
     val out = []
-    loop _, f in io.lines("data/levelsets/index.txt") {
+    loop f in io.lines("data/levelsets/index.txt") {
         ;; the list owns the levelset, which is completed in place, and
         ;; removed if it has no level the port supports
         val ls = vector.insert(out, eng.data_load("data/levelsets/" ++ f))
