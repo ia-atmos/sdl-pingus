@@ -1,8 +1,8 @@
 :pingus.level [
     version = 2,
     head = [
-        levelname = "Alien's nest",
-        description = "Pingus invade the nest. Take care of jaws. What's the matrix above?",
+        levelname = :level.aliens4_phil.name,
+        description = :level.aliens4_phil.description,
         author = "Philippe Descamps <pwrdesc@free.fr>",
         number_of_pingus = 50,
         number_to_save = 45,

@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Block'a Rock",
-        description = "Once again it's time to combine the things you have learned in your previous levels. Blast your way free and make sure you also keep the rest of the Pingus under control. The Blocker action will be helpful.",
+        levelname = :level.snow14_grumbel.name,
+        description = :level.snow14_grumbel.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>",
         number_of_pingus = 35,
         number_to_save = 15,

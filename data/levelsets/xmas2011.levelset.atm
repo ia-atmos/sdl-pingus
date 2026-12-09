@@ -1,6 +1,6 @@
 :pingus.levelset [
-    title = "Xmas 2011",
-    description = "Merry Christmas and a Happy New Year",
+    title = :levelset.xmas2011.title,
+    description = :levelset.xmas2011.description,
     image = "levelsets/xmas2011",
     developer_only = false,
     priority = 5,

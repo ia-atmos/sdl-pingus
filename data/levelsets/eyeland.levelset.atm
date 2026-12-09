@@ -1,5 +1,5 @@
 :pingus.levelset [
-    title = "Eye Land",
+    title = :levelset.eyeland.title,
     description = "",
     image = "levelsets/underconstruction",
     priority = 6,

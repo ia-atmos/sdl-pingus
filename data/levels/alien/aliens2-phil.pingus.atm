@@ -1,8 +1,8 @@
 :pingus.level [
     version = 2,
     head = [
-        levelname = "Escape from Aliens 2",
-        description = "Aliens are now closest making your escape harder. You must dig it up.",
+        levelname = :level.aliens2_phil.name,
+        description = :level.aliens2_phil.description,
         author = "Philippe Descamps <pwrdesc@free.fr>",
         number_of_pingus = 100,
         number_to_save = 50,

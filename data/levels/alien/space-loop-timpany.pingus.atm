@@ -1,8 +1,8 @@
 :pingus.level [
     version = 2,
     head = [
-        levelname = "Endless Loop",
-        description = "To the right and to the left the Pingus will face certain death and you have to save 50. Can you help them get out of this mess?",
+        levelname = :level.space_loop_timpany.name,
+        description = :level.space_loop_timpany.description,
         author = "Timpany, Gabriel Rota <gabriel.rota@gmail.com>",
         number_of_pingus = 75,
         number_to_save = 50,

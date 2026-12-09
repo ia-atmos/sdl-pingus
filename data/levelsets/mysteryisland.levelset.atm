@@ -1,6 +1,6 @@
 :pingus.levelset [
-    title = "Island of Mystery",
-    description = "Marooned on an Uncharted Isle [by Lachlan McCubbin]",
+    title = :levelset.mysteryisland.title,
+    description = :levelset.mysteryisland.description,
     image = "levelsets/mysteryisland",
     developer_only = true,
     locked = false,

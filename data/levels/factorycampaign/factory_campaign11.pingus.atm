@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Factory",
-        description = "Finally you reached the factory. Watch out as there are many dangers. Use bombers to destroy the basement of the factory. Good luck!",
+        levelname = :level.factory_campaign11.name,
+        description = :level.factory_campaign11.description,
         author = "Filip",
         number_of_pingus = 100,
         number_to_save = 80,

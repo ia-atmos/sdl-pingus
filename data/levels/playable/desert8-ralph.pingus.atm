@@ -2,7 +2,7 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Tunnel Time",
+        levelname = :level.desert8_ralph.name,
         description = "Dig a tunnel and you might make it to the exit. Diggers, miners and bashers have to work together to find the exit.",
         author = "Ralph Ecthelion <ralph.et.al@gmail.com>",
         number_of_pingus = 50,

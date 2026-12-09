@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Two groups in parallel, coordinate wisely",
-        description = "You have two groups to coordinate this time. No need to panic, since this level gives you enough time to think your actions through. No more tips this time, but good luck! ",
+        levelname = :level.snow12_grumbel.name,
+        description = :level.snow12_grumbel.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>",
         number_of_pingus = 10,
         number_to_save = 6,

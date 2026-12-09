@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Going back home",
-        description = "Your mission is over. Pingus can go back home, but be careful!",
+        levelname = :level.factory_campaign12.name,
+        description = :level.factory_campaign12.description,
         author = "Filip\t",
         number_of_pingus = 30,
         number_to_save = 25,

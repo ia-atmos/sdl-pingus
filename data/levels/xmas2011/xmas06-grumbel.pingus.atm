@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "The Big Jump",
-        description = "Going in and out of the abyss with all Pingus isn't an option here, but a small group preparing the path for the others should get you across.",
+        levelname = :level.xmas06_grumbel.name,
+        description = :level.xmas06_grumbel.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>",
         number_of_pingus = 50,
         number_to_save = 40,

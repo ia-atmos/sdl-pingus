@@ -1,6 +1,6 @@
 :pingus.levelset [
-    title = "Hellmouth",
-    description = "A cave full of slime...",
+    title = :levelset.hellmouth.title,
+    description = :levelset.hellmouth.description,
     image = "levelsets/alien",
     developer_only = true,
     locked = false,

@@ -2,7 +2,7 @@
     version = 2,
     head = [
         levelname = "Cave Quest",
-        description = "???",
+        description = :level.sept_snow1_mw.description,
         author = "Michael Wand <mwand@gmx.de>",
         number_of_pingus = 50,
         number_to_save = 30,

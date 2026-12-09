@@ -1,6 +1,6 @@
 :pingus.levelset [
-    title = "Desert",
-    description = "Getting hot outside...",
+    title = :levelset.desert.title,
+    description = :levelset.desert.description,
     image = "levelsets/desert",
     levels = [
         :level [filename = "desert/desert1"],

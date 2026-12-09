@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Learn to use the bridge",
-        description = "If no Jumper is at hand and a large hole needs to be passed, a bridge can be pretty helpful. It takes some time to build, but unlike the jumper action it allows following Pingus to reach the other end too. ",
+        levelname = :level.snow19_grumbel.name,
+        description = :level.snow19_grumbel.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>",
         number_of_pingus = 15,
         number_to_save = 5,

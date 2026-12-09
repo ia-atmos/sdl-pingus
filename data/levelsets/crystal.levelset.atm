@@ -1,6 +1,6 @@
 :pingus.levelset [
-    title = "Crystal",
-    description = "Crystaline sparkling full of danger",
+    title = :levelset.crystal.title,
+    description = :levelset.crystal.description,
     image = "levelsets/xmas",
     developer_only = true,
     locked = false,

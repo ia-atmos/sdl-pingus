@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Up, Up and Away",
-        description = "The exit is in a weird spot here, straight above. A bridge won't get you there, but your toolset allows an alternative way. Can you figure it out?",
+        levelname = :level.xmas02_grumbel.name,
+        description = :level.xmas02_grumbel.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>",
         number_of_pingus = 15,
         number_to_save = 10,

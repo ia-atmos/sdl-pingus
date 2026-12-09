@@ -1,8 +1,8 @@
 :pingus.level [
     version = 2,
     head = [
-        levelname = "The Lava Pit",
-        description = "The penguins had defeated the mad scientist, and were walking away from his destroyed laboratory when a huge hole opened under their feet. The penguins fell into an underground cave and the only way out was across the lava pit. Luckily, it seemed someone had left some helpful signs.",
+        levelname = :level.lavapit3.name,
+        description = :level.lavapit3.description,
         author = "lac",
         number_of_pingus = 20,
         number_to_save = 15,

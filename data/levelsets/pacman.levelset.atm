@@ -1,6 +1,6 @@
 :pingus.levelset [
-    title = "Pac-Man",
-    description = "Trapped in a video game",
+    title = :levelset.pacman.title,
+    description = :levelset.pacman.description,
     image = "levelsets/pacman",
     developer_only = true,
     locked = false,

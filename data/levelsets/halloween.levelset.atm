@@ -1,6 +1,6 @@
 :pingus.levelset [
-    title = "Halloween 2007",
-    description = "Trapped at All Hallows Eve",
+    title = :levelset.halloween.title,
+    description = :levelset.halloween.description,
     image = "levelsets/halloween",
     levels = [
         :level [filename = "halloween/halloween1-grumbel"],

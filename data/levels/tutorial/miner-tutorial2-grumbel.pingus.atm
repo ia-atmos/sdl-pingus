@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Miner's heaven",
-        description = "Another action hits the street - another digging action, this time a diagonal one. It allows a Pingu to dig diagonally through ground, thus creating a path for following Pingus. The action is called Miner. ",
+        levelname = :level.miner_tutorial2_grumbel.name,
+        description = :level.miner_tutorial2_grumbel.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>",
         number_of_pingus = 20,
         number_to_save = 10,

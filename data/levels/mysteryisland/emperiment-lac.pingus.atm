@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Experimentation",
-        description = "A mad scientist has captured the penguins and is experimenting on them. How can the penguins escape the guillotine?",
+        levelname = :level.emperiment_lac.name,
+        description = :level.emperiment_lac.description,
         author = "lac",
         number_of_pingus = 5,
         number_to_save = 2,

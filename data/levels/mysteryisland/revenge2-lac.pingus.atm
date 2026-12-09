@@ -1,8 +1,8 @@
 :pingus.level [
     version = 2,
     head = [
-        levelname = "Revenge is sweet",
-        description = "The penguins had escaped the mad scientist but now they wanted revenge. They intended to destroy the support structures, sending the evil laboratory crashing down. They had to move fast though, because the mad scientist would detect and recapture them if they weren't fast enough.",
+        levelname = :level.revenge2_lac.name,
+        description = :level.revenge2_lac.description,
         author = "lac",
         number_of_pingus = 60,
         number_to_save = 50,

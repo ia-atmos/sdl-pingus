@@ -2,8 +2,8 @@
     version = 2,
     head = [
         license = "GPLv3+",
-        levelname = "Shipwrecked",
-        description = "The penguins were sailing along happily on their makeshift boat until suddenly an island appeared. The penguins were drawn towards it and crashed, destroying their boat. Now they must find their way across this strange island.",
+        levelname = :level.volcano1_grumbel.name,
+        description = :level.volcano1_grumbel.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>",
         number_of_pingus = 20,
         number_to_save = 20,

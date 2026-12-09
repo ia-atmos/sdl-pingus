@@ -1,8 +1,8 @@
 :pingus.worldmap [
     head = [
-        name = "Tutorial Island",
+        name = :worldmap.tutorial.name,
         short_name = "tutorial",
-        description = "Learn the basics",
+        description = :worldmap.tutorial.description,
         music = "pingus-1.it",
         author = "Ingo Ruhnke",
         email = "grumbel@gmail.com",
@@ -100,13 +100,13 @@
                 levelname = "tutorial/snow22-grumbel",
             ],
             :storydot [
-                name = "Watch Ending",
+                name = :worldmap.tutorial.name,
                 story = "stories/tutorial_outro.story",
                 credits = true,
                 dot = [name = "outrodot", position = [1496, 680, 0]],
             ],
             :storydot [
-                name = "Watch Intro",
+                name = :worldmap.tutorial.name,
                 story = "stories/tutorial_intro.story",
                 dot = [name = "introdot", position = [429, 760, 0]],
             ],

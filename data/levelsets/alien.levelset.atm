@@ -1,6 +1,6 @@
 :pingus.levelset [
-    title = "Alien by Josh Dye",
-    description = "Escape from alien",
+    title = :levelset.alien.title,
+    description = :levelset.alien.description,
     image = "levelsets/alien",
     developer_only = true,
     levels = [

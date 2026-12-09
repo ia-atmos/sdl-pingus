@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Egypt - Pyramids",
-        description = "The maze led you to the big pyramids. Now you have 4 minutes to escape. Hurry up!",
+        levelname = :level.factory_campaign9.name,
+        description = :level.factory_campaign9.description,
         author = "Filip",
         number_of_pingus = 20,
         number_to_save = 20,

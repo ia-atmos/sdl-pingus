@@ -1,6 +1,6 @@
 :pingus.levelset [
-    title = "Factory Campaign",
-    description = "Pingus expedition",
+    title = :levelset.factory.title,
+    description = :levelset.factory.description,
     image = "levelsets/factory",
     priority = 3,
     levels = [

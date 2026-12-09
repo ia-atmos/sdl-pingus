@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "The Roof",
-        description = "Sometimes the roofs are not good for refuge, sometimes it should be demolished! But be careful if you aren't precise enough, you might lead the Pingus straight to certain death.",
+        levelname = :level.desertwaste1_grumbel.name,
+        description = :level.desertwaste1_grumbel.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>, Giuseppe Porciello <big_moviola@hotmail.com>, <gabriel.rota@gmail.com>",
         number_of_pingus = 50,
         number_to_save = 40,

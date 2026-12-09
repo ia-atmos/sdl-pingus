@@ -1,8 +1,8 @@
 :pingus.level [
     version = 2,
     head = [
-        levelname = "The Journey Goes On",
-        description = "And so the penguins continued on their journey, drawing ever closer to the North Pole. They had escaped the guillotine, defeated the mad scientist and got a new boat. And so this chapter in their voyage was over, but there would be other obstacles. Nothing  would stop the determined penguins from reaching their goal.",
+        levelname = :level.theend_lac.name,
+        description = :level.theend_lac.description,
         author = "lac",
         number_of_pingus = 10,
         number_to_save = 1,

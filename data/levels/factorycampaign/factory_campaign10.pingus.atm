@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Jump",
-        description = "All Pingus need is to jump.... Hint: While pausing (press P key) you still can control Pingus. ",
+        levelname = :level.factory_campaign10.name,
+        description = :level.factory_campaign10.description,
         author = "Filip",
         number_of_pingus = 3,
         number_to_save = 3,

@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Egypt - So easy",
-        description = "Pingus reached Egypt. Looks easy, but is it really so easy? Try it out.",
+        levelname = :level.factory_campaign6.name,
+        description = :level.factory_campaign6.description,
         author = "Filip",
         number_of_pingus = 20,
         number_to_save = 18,

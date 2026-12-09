@@ -2,7 +2,7 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "The Ones",
+        levelname = :level.hellmouth11_rz.name,
         description = "During their way through the volcano, the pingus stumbles upon the number 11, cut out in stone.",
         author = "Rune Zedeler <rz@daimi.au.dk>",
         number_of_pingus = 20,

@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "25 Pingus free and 25 in the box",
-        description = "Okay for the Bridger but what can I do with Digger? You should save at least one Pingu trapped in the box above the exit.",
+        levelname = :level.desert7_grumbel.name,
+        description = :level.desert7_grumbel.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>,Gabriel Rota <gabriel.rota@gmail.com>",
         number_of_pingus = 50,
         number_to_save = 35,

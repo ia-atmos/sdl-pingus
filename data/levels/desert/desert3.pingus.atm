@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Pass the pedestal",
-        description = "A large pedestal is blocking the way to the exit and there aren't enough bashers available to dig it away. Can you find a way to make it past the pedestal?",
+        levelname = :level.desert3.name,
+        description = :level.desert3.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>",
         number_of_pingus = 30,
         number_to_save = 30,

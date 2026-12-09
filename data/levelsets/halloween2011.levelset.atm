@@ -1,6 +1,6 @@
 :pingus.levelset [
-    title = "Halloween 2011",
-    description = "Going Underground",
+    title = :levelset.halloween2011.title,
+    description = :levelset.halloween2011.description,
     image = "levelsets/halloween2011",
     priority = 4,
     levels = [

@@ -2,7 +2,7 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "The Impossible Bridge",
+        levelname = :level.xmas09_grumbel.name,
         description = "Two groups of Pingus separated by a deep abyss, joining them by a bridge seems impossible, but wise coordination of the two groups and a brave leap should let you make it to the exit.",
         author = "Ingo Ruhnke <grumbel@gmail.com>",
         number_of_pingus = 40,

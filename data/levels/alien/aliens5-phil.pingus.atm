@@ -1,8 +1,8 @@
 :pingus.level [
     version = 2,
     head = [
-        levelname = "Matrix of the death",
-        description = "Take a piece of paper. Now pingus have to enter the matrix of the death. This is a maze, bad ways are protect by jaws.",
+        levelname = :level.aliens5_phil.name,
+        description = :level.aliens5_phil.description,
         author = [],
         number_of_pingus = 100,
         number_to_save = 50,

@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Four ways out",
-        description = "It's getting warmer but Pingus are bravely moving North. This time it will be much easier. There are at least four ways out. Could you find them?",
+        levelname = :level.factory_campaign5.name,
+        description = :level.factory_campaign5.description,
         author = "Filip",
         number_of_pingus = 30,
         number_to_save = 20,

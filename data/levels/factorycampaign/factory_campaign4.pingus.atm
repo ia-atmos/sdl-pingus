@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Difficulties on the way",
-        description = "It looks you have encountered serious difficulties. But don't panic, Pingus are waiting for your orders, they count on you so don't fail! Hint: Miners, diggers and bashers are very important here!",
+        levelname = :level.factory_campaign4.name,
+        description = :level.factory_campaign4.description,
         author = "Filip",
         number_of_pingus = 30,
         number_to_save = 27,

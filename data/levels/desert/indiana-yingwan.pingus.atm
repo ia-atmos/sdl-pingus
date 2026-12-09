@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Pingus Jones and the Last Exit",
-        description = "Dr. Jones' notebook:\n\n  (1) the breath of God: only the penitent pingus will pass;\n  (2) the word of God... in reverse;\n  (3) the path of God: leap from the head of something like a cat.",
+        levelname = :level.indiana_yingwan.name,
+        description = :level.indiana_yingwan.description,
         author = "Ying-Wan Lam <yingwan.lam@yale.edu>, Ingo Ruhnke <grumbel@gmail.com>",
         number_of_pingus = 30,
         number_to_save = 15,

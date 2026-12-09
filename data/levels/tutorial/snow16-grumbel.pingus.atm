@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Bridging gets more complicated...",
-        description = "Once again you have to combine actions carefully and wisely. If you don't you could end up in the hole just before the exit, so think about how to avoid that. ",
+        levelname = :level.snow16_grumbel.name,
+        description = :level.snow16_grumbel.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>",
         number_of_pingus = 25,
         number_to_save = 15,

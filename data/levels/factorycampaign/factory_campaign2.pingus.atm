@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Destination North",
-        description = "For now, Pingus are leaving South Pole and moving North. You have to help them!",
+        levelname = :level.factory_campaign2.name,
+        description = :level.factory_campaign2.description,
         author = "Filip",
         number_of_pingus = 20,
         number_to_save = 20,

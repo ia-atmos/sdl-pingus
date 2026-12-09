@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Set your watches",
-        description = "Cooperation in space.",
+        levelname = :level.space_11_rz_eriksoe.name,
+        description = :level.space_11_rz_eriksoe.description,
         author = "Rune Zedeler <rz@daimi.au.dk> and Erik Soe Sorensen <eriksoe@daimi.au.dk>",
         number_of_pingus = 30,
         number_to_save = 20,

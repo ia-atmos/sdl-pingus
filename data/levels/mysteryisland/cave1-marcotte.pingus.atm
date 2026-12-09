@@ -1,8 +1,8 @@
 :pingus.level [
     version = 2,
     head = [
-        levelname = "Near can mean far",
-        description = "What do you do when you're going in the wrong direction ? Simple: walk into a wall. But it is easier said than done...",
+        levelname = :level.cave1_marcotte.name,
+        description = :level.cave1_marcotte.description,
         author = "Etienne Marcotte <marcotte_moi@yahoo.com>",
         number_of_pingus = 40,
         number_to_save = 32,

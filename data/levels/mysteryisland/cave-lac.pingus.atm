@@ -1,8 +1,8 @@
 :pingus.level [
     version = 2,
     head = [
-        levelname = "Trapped Underground",
-        description = "The penguins escaped the mad scientist, but now they were trapped deep underground. They had no food or water, so they had to move fast.",
+        levelname = :level.cave_lac.name,
+        description = :level.cave_lac.description,
         author = "lac",
         number_of_pingus = 40,
         number_to_save = 36,

@@ -1,8 +1,8 @@
 :pingus.level [
     version = 2,
     head = [
-        levelname = "Up up in the space",
-        description = "What good is a pick in space? Certainly not to go to the stars.",
+        levelname = :level.space_tom1.name,
+        description = :level.space_tom1.description,
         author = "Tom Flavel <tomflavel@yahoo.co.uk>,Gabriel Rota <gabriel.rota@gmail.com>",
         number_of_pingus = 30,
         number_to_save = 28,

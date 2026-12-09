@@ -1,8 +1,8 @@
 :pingus.level [
     version = 2,
     head = [
-        levelname = "Think fast (literally)",
-        description = "This would be simple but for one thing, there are no blockers. All the penguins must survive.",
+        levelname = :level.use_the_slide_lac.name,
+        description = :level.use_the_slide_lac.description,
         author = "lac",
         number_of_pingus = 20,
         number_to_save = 20,

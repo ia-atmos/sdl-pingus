@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Sacrifice a few and save the rest",
-        description = "Sometimes no other actions are available, so you have to bomb your way through the ground. The Pingus can do this by actually self- destructing. This will kill them, but it is sometimes necessary to sacrifice a few to save the rest. ",
+        levelname = :level.bomber_tutorial2_grumbel.name,
+        description = :level.bomber_tutorial2_grumbel.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>",
         number_of_pingus = 30,
         number_to_save = 10,

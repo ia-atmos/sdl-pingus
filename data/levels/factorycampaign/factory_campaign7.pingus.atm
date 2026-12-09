@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Egypt - Oasis",
-        description = "Last time it was easy. Now it will be a little bit harder. Pingus are entering oasis. Watch out for the water.",
+        levelname = :level.factory_campaign7.name,
+        description = :level.factory_campaign7.description,
         author = "Filip",
         number_of_pingus = 50,
         number_to_save = 40,

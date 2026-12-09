@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "A bit to the right a bit to left",
-        description = "Only the most audacious Pingus will be allowed to continue.",
+        levelname = :level.desert6_grumbel.name,
+        description = :level.desert6_grumbel.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>, Gabriel Rota <gabriel.rota@gmail.com>",
         number_of_pingus = 50,
         number_to_save = 35,

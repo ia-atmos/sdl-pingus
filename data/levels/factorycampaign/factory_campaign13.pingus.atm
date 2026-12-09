@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Bonus track",
-        description = "Pingus are at home, but after the climate change living on the South Pole became more dangerous. There is one more mission for you.",
+        levelname = :level.factory_campaign13.name,
+        description = :level.factory_campaign13.description,
         author = "Filip",
         number_of_pingus = 30,
         number_to_save = 27,

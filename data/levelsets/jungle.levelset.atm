@@ -1,5 +1,5 @@
 :pingus.levelset [
-    title = "Jungle",
+    title = :levelset.jungle.title,
     description = "",
     image = "levelsets/xmas",
     developer_only = true,

@@ -1,8 +1,8 @@
 :pingus.level [
     version = 2,
     head = [
-        levelname = "Spy's pingus in the matrix of the death",
-        description = "Spy's pingus have marked the location of jaws in the matrix of the death. Many died to gain that information :..( Perhaps this help. Perhaps...",
+        levelname = :level.aliens6_phil.name,
+        description = :level.aliens6_phil.description,
         author = "Philippe Descamps <pwrdesc@free.fr>,Gabriel Rota <gabriel.rota@gmail.com>",
         number_of_pingus = 50,
         number_to_save = 49,

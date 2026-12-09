@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Outside In",
-        description = "Can you help the pingus escape without getting their flippers wet?",
+        levelname = :level.space_9_tom.name,
+        description = :level.space_9_tom.description,
         author = "Tom Flavel <tomflavel@yahoo.co.uk>",
         number_of_pingus = 30,
         number_to_save = 30,

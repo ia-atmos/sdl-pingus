@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Tunnel Time",
-        description = "Dig a tunnel and you might make it to the exit. Digger and miners and stuff have to work together.",
+        levelname = :level.desert8_grumbel.name,
+        description = :level.desert8_grumbel.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>,<gabriel.rota@gmail.com>,Giuseppe Porciello <big_moviola@hotmail.com>",
         number_of_pingus = 50,
         number_to_save = 40,

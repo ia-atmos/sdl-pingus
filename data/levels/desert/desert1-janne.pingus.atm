@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "Down the valley and up again",
-        description = "There is a large valley between the entrance and the exit. No bridge will be long enough to cross the valley, but can you find a way back up once you lead the Pingus down into the valley?",
+        levelname = :level.desert1_janne.name,
+        description = :level.desert1_janne.description,
         author = "Janne Leppanen",
         number_of_pingus = 20,
         number_to_save = 15,

@@ -2,8 +2,8 @@
     version = 3,
     head = [
         license = "GPLv3+",
-        levelname = "The excavation of the pyramid",
-        description = "The excavations are open to reach the pyramid for his redeeming content. Some excavations, however, is best done with two competitors. Who comes first?",
+        levelname = :level.desert4.name,
+        description = :level.desert4.description,
         author = "Ingo Ruhnke <grumbel@gmail.com>,<gabriel.rota@gmail.com>,Giuseppe Porciello <big_moviola@hotmail.com>",
         number_of_pingus = 30,
         number_to_save = 20,

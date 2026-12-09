@@ -1,7 +1,7 @@
 :pingus.level [
     version = 2,
     head = [
-        levelname = "At least the experiments are over...",
+        levelname = :level.madscientist1_lac.name,
         description = "The good news was that the mad scientist had tired of his experiments, the bad news was that now he was dumping them down a pit. A single flotation device was all the penguins had. Save as many as possible.",
         author = "lac",
         number_of_pingus = 50,
