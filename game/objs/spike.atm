@@ -8,7 +8,7 @@ val zones = import "zone.atm"
 func spike_kill (g, pos) {
     loop t in g.pingus {
         if zones.in_zone(pos, t.pub, 16-12, 0, 16+12, 32) {
-            emit @t :pingu.set [act=:dead]
+            emit @t :pingu.set [act=:deceased]
         }
     }
 }

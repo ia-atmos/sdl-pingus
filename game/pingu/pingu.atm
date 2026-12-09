@@ -39,7 +39,7 @@ pin ACTIONS_PLAYER = &[
 pin ACTION_MODE = &[ climber = :wall, floater = :fall ]
 
 ;; Actions that are not shown nor clicked.
-pin ACTION_UNCATCHABLE = &[ drown=true, laserkill=true, smashed=true, splashed=true, dead=true ]
+pin ACTION_UNCATCHABLE = &[ drown=true, laserkill=true, smashed=true, splashed=true, deceased=true ]
 
 ;; Whether a pingu may change from action `a` to `b`, as the
 ;; `change_allowed` of the actions of the official game (the table
@@ -71,7 +71,10 @@ val TRACE = os.getenv("PINGUS_TRACE")
 
 func trace (g, p, act) {
     if TRACE {
-        print(string.format("%5d pingu %2d %-9s %4d %4d", g.time, p.id, act, body.trunc(p.x), body.trunc(p.y)))
+        ;; the names of the original: its pingu dies as `dead`, which is a
+        ;; type here (dead values), not a name of the program
+        val name = if act == :deceased => "dead" => act
+        print(string.format("%5d pingu %2d %-9s %4d %4d", g.time, p.id, name, body.trunc(p.x), body.trunc(p.y)))
     }
 }
 
@@ -104,7 +107,7 @@ func pingu_out (g, st) {
 ;; bomber.)
 task Danger (p) {
     await :tick -> filter \{ body.rel(p, 0, -1) == pg.GP.outofscreen }
-    :dead
+    :deceased
 }
 
 ;; Go(p): the orders to the pingu, from the player and the world:
@@ -163,7 +166,7 @@ task Pingu (g, x, y, dir, owner) {
                 val e = await :pingu.set
                 e.act
             }
-            until (nxt == :dead) || (nxt == :exited), nxt
+            until (nxt == :deceased) || (nxt == :exited), nxt
             set act, prev = nxt, act
         }
     }

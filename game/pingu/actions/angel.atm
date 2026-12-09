@@ -12,7 +12,7 @@ task Angel (p, g) {
         set t = (t + 20)          ;; the game speed, as the original
         set p.x = (x0 + (20 * math.sin(t * 3)))
         set p.y = (p.y - (50 * 0.025))
-        until p.y < -32, :dead
+        until p.y < -32, :deceased
     }
 }
 

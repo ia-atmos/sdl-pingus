@@ -1,7 +1,7 @@
 ;; Dead: nothing more to do.
 
 task Dead (p, g) {
-    :dead
+    :deceased
 }
 
 [Dead=Dead]

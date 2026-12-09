@@ -4,7 +4,7 @@ val eng = import "../../../engine/engine.atm"
 
 task Laserkill (p, g) {
     await eng.Sprite("other/laser_kill", p, [world=true, turn=true])
-    :dead
+    :deceased
 }
 
 [Laserkill=Laserkill]

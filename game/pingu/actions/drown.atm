@@ -5,7 +5,7 @@ val body = import "../body.atm"
 
 task Drown (p, g) {
     await eng.Sprite(body.pspr(p, "drownfall"), p, body.PSPR)
-    :dead
+    :deceased
 }
 
 [Drown=Drown]

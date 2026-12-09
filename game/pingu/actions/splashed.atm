@@ -8,7 +8,7 @@ task Splashed (p, g) {
     spawn eng.Sprite(body.pspr(p, "splat"), p, body.PSPR1)
     ;; 16 frames of 33ms, as the clock of the original
     await body.Ticks(16)
-    :dead
+    :deceased
 }
 
 [Splashed=Splashed]

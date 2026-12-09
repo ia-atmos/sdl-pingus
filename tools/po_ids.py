@@ -83,7 +83,7 @@ UI = {
 
 # the actions: the tag of the action is the id of its name
 ACTIONS = ['angel', 'basher', 'blocker', 'boarder', 'bomber', 'bridger',
-           'climber', 'dead', 'digger', 'drown', 'exiter', 'faller', 'floater',
+           'climber', 'deceased', 'digger', 'drown', 'exiter', 'faller', 'floater',
            'jumper', 'laserkill', 'miner', 'slider', 'smashed', 'splashed',
            'superman', 'waiter', 'walker']
 
@@ -118,7 +118,7 @@ def main ():
     for en, id in UI.items():
         add(id, en)
     for a in ACTIONS:
-        ids[a] = a.capitalize()
+        ids[a] = 'Dead' if a == 'deceased' else a.capitalize()
         of.setdefault(a.capitalize(), []).append(a)
 
     # the data: (directory, suffix, kind, fields of a field)

@@ -16,7 +16,7 @@ task Bomber (p, g) {
     pin s = spawn eng.Sprite(body.pspr(p, "bomber/left"), p, body.PSPR1)
     par :any {
         await(s)
-        :dead
+        :deceased
     } with {
         ;; it moves, and may drown or splash
         loop on :tick {

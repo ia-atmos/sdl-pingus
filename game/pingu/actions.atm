@@ -27,7 +27,7 @@ val walker = import "actions/walker.atm"
 
 [
     angel = angel.Angel, basher = basher.Basher, blocker = blocker.Blocker, boarder = boarder.Boarder, bomber = bomber.Bomber,
-    bridger = bridger.Bridger, climber = climber.Climber, dead = dead.Dead, digger = digger.Digger,
+    bridger = bridger.Bridger, climber = climber.Climber, deceased = dead.Dead, digger = digger.Digger,
     drown = drown.Drown, exiter = exiter.Exiter, faller = faller.Faller, floater = floater.Floater,
     jumper = jumper.Jumper, laserkill = laserkill.Laserkill, miner = miner.Miner,
     slider = slider.Slider, smashed = smashed.Smashed, splashed = splashed.Splashed, superman = superman.Superman,
