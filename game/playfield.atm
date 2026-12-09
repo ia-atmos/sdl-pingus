@@ -109,13 +109,12 @@ task Playfield (g) {
                 :Up     => (0, -1)
                 else    => (0, 1)
             }
-            ;; while the key is down: its state, not its release, which a
-            ;; muted screen (the options over it) would not see
-            loop us on :clock {
-                while sdl.key(e.key)
-                set eng.CAM.x += dx * (us // 2000)
-                set eng.CAM.y += dy * (us // 2000)
-                cam_clamp(g)
+            watching :key.up -> filter \{ it.key == e.key } {
+                loop us on :clock {
+                    set eng.CAM.x += dx * (us // 2000)
+                    set eng.CAM.y += dy * (us // 2000)
+                    cam_clamp(g)
+                }
             }
         }
     } with {

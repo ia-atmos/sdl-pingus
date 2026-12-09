@@ -62,17 +62,31 @@ task Orders (g, orders) {
 ;; to where the pingus are now.
 task Clock (g) {
     var late = 0                ;; microseconds not yet given to the world
-    loop us on :clock {
-        set late += us
-        loop {
-            while late >= 20000
-            set late -= 20000
-            ;; fast forward is a field, not a position of the code: the
-            ;; clock is muted while paused, and would lose the events
-            loop in (if g.ff => 4 => 1) {
-                set g.time += 1
-                emit @:parent :tick
-                emit @:parent :tock
+    loop {
+        watching :game.ff.on {
+            loop us on :clock {
+                set late += us
+                loop {
+                    while late >= 20000
+                    set late -= 20000
+                    set g.time += 1
+                    emit @:parent :tick
+                    emit @:parent :tock
+                }
+            }
+        }
+        watching :game.ff.off {
+            loop us on :clock {
+                set late += us
+                loop {
+                    while late >= 20000
+                    set late -= 20000
+                    loop in 4 {
+                        set g.time += 1
+                        emit @:parent :tick
+                        emit @:parent :tock
+                    }
+                }
             }
         }
     }
@@ -125,7 +139,6 @@ task Game (path, orders) {
         actions = if head.actions => data.copy(head.actions) => [],
         next = acts@0,
         time = 0,
-        ff = false,
         hud = [],               ;; the rectangles of the panel, the small map, the buttons
         limit = if head.time == nil => -1 => head.time,
         marks = [],
@@ -200,22 +213,15 @@ task Game (path, orders) {
     ;; the time of the world: the clock counts it before each tick, as the
     ;; original counts it at the start of each update
     pin clock = spawn Clock(g)
-    spawn {
-        loop on :game.ff.on {
-            set g.ff = true
-        }
-    }
-    spawn {
-        loop on :game.ff.off {
-            set g.ff = false
-        }
-    }
 
     ;; pause: the clock stops; a single step gives one tick
     spawn {
         loop {
             val e = await <:game.pause || :game.step>
-            mute clock(true)
+            ;; the clock still sees the ends of fast forward: a key
+            ;; pressed before the pause and released during it (IDIOMS:
+            ;; a pause lets through the events that close a pair)
+            mute <!<:game.ff.on || :game.ff.off>> clock(true)
             if e ?? :game.step {
                 set g.time += 1
                 emit :tick
