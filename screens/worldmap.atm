@@ -16,18 +16,15 @@ val story = import "story.atm"
 val credits = import "credits.atm"
 
 ;; The graph of a worldmap: nodes by name, and their neighbors with the
-;; points of the paths between them. The names are tags (a text is a
-;; key by identity, and is compared by `??`): the nodes, the first and
-;; the last one.
+;; points of the paths between them. The names are tags, as the
+;; converter writes them: the nodes, the first and the last one, the
+;; short name of the worldmap (a key of the progress).
 
 func wm_load (path) {
     val wm = eng.data_load(path)
-    set wm.head.default_node = to.tag(wm.head.default_node, true)
-    set wm.head.final_node = to.tag(wm.head.final_node, true)
-    set wm.head.short_name = to.tag(wm.head.short_name, true)     ;; a key of the progress
     val nodes = []
     loop _, n in wm.graph.nodes {
-        val name = to.tag(n.dot.name, true)
+        val name = n.dot.name
         set nodes@name = [
             name = name, tag = tag(n),
             x = n.dot.position@0, y = n.dot.position@1,
@@ -38,8 +35,8 @@ func wm_load (path) {
         ]
     }
     loop _, e in wm.graph.edges {
-        val a = nodes@(to.tag(e.source, true))
-        val b = nodes@(to.tag(e.destination, true))
+        val a = nodes@(e.source)
+        val b = nodes@(e.destination)
         ;; the nodes own their paths, which are filled in place
         set a.next@(b.name) = []
         set b.next@(a.name) = []
