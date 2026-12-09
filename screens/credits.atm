@@ -21,7 +21,7 @@ task Credits () {
             var yy = body.trunc(y.v)
             loop _, l in lines {
                 val c = l@(0, 1)
-                val s = l@(1, +)
+                val s = l@(1, #)
                 ifs {
                     c ?? ("-") => {
                         if (yy > common.BOARD.y) && (yy < common.BOARD.y + common.BOARD.h - 40) {

@@ -40,7 +40,7 @@ func level_flatten (objs, dx, dy, ov, out) {
         match obj {
             :group => level_flatten(obj.objects, dx, dy, nil, out)
             :prefab => do {
-                val name = obj.name@(#"prefabs/", +)
+                val name = obj.name@(#"prefabs/", #)
                 pin pf = eng.data_load("data/prefabs/" ++ name ++ ".prefab.atm")
                 val px = (obj.position && obj.position@0) || 0
                 val py = (obj.position && obj.position@1) || 0
