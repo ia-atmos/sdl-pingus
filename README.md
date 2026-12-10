@@ -43,8 +43,8 @@ with no screen (see below what could not be checked).
    git clone https://github.com/ia-atmos/lang
    git clone https://github.com/ia-atmos/env-sdl
    git clone https://github.com/ia-atmos/sdl-pingus
-   git -C lang checkout f9248176
-   git -C env-sdl checkout 47d4028
+   git -C lang checkout 9bdc8203
+   git -C env-sdl checkout dc435b3
    ```
 
    The compiler (`lang`) and the environment (`env-sdl`: the window, the
