@@ -88,7 +88,7 @@ task ChoiceBox (key, s, choices, col, row, names) {
             eng.text(f, "<", box.x, box.y)
             eng.text(f, ">", box.x + box.w, box.y, :right)
             val v = eng.OPTIONS@key
-            eng.text(f, (names && names@(to.tag(v, true))) || v, box.x + (box.w // 2), box.y, :center)
+            eng.text(f, (names && names@(to.tag(v, :name))) || v, box.x + (box.w // 2), box.y, :center)
         }
     }
 }
@@ -162,7 +162,7 @@ task Options () {
     spawn ChoiceBox(:resolution, :resolution, RESOLUTIONS, 1, 0)
     ;; the languages in the order of their names, as the original
     pin ls = eng.langs()
-    vector.sort(ls, \(a, b) { (LANG_NAMES@(to.tag(a, true)) || a) < (LANG_NAMES@(to.tag(b, true)) || b) })
+    vector.sort(ls, \(a, b) { (LANG_NAMES@(to.tag(a, :name)) || a) < (LANG_NAMES@(to.tag(b, :name)) || b) })
     spawn ChoiceBox(:lang,       :language,   ls,          1, 3, LANG_NAMES)
     spawn SliderBox(:master, :master_volume, 1, 5)
     spawn SliderBox(:sound,  :sound_volume,  1, 6)

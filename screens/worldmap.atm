@@ -175,7 +175,7 @@ task WmDot (wm, n, v) {
     val name = if n.level => level.level_load(n.level).head.levelname => n.name
     do {
         val open = wm_open(wm, n)
-        val ok = !n.level || common.LEVELS_OK@(to.tag(n.level, true))
+        val ok = !n.level || common.LEVELS_OK@(to.tag(n.level, :hash))
         val img = ifs {
             n.story => "core/worldmap/story_dot"
             !ok || !open => "core/worldmap/dot_invalid"
@@ -279,7 +279,7 @@ task Worldmap (path) {
     pin wm = wm_load(path)
     set common.SAVE.worldmaps = common.SAVE.worldmaps || []
     set common.SAVE.stories = common.SAVE.stories || []
-    val intro = wm.intro_story && to.tag(wm.intro_story, true)
+    val intro = wm.intro_story && to.tag(wm.intro_story, :hash)
     if intro && !common.SAVE.stories@intro {
         await story.Story("data/" ++ wm.intro_story ++ ".atm")
         set common.SAVE.stories@intro = true

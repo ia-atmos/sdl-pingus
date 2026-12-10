@@ -296,9 +296,9 @@ def atm_write (v, ind=0):
         return pre + '[' + ''.join(sp + i + ',' for i in items) + \
                '\n' + ' '*ind + ']'
     elif isinstance(v, Tag):
-        if re.fullmatch(r'[A-Za-z0-9_.]+', v):
-            return ':' + v
-        return ':' + atm_str(v)         # a tag with other characters, or empty
+        # a tag is a name (letters, digits, _ and .), or empty (`:`)
+        assert re.fullmatch(r'[A-Za-z0-9_.]*', v), ('not a tag name', v)
+        return ':' + v
     elif isinstance(v, bool):
         return 'true' if v else 'false'
     elif isinstance(v, str):
@@ -311,7 +311,7 @@ def atm_read (src):
     pos = [0]
     TK = re.compile(r'''\s*(?:
         (?P<str>"(?:[^"\\]|\\.)*") |
-        (?P<tag>:(?:[A-Za-z0-9_.]+|"(?:[^"\\]|\\.)*")) |
+        (?P<tag>:[A-Za-z0-9_.]*) |
         (?P<num>-?\d[0-9.]*)       |
         (?P<id>[A-Za-z_][A-Za-z0-9_]*) |
         (?P<sym>[\[\],=])
@@ -341,7 +341,7 @@ def atm_read (src):
             if nxt(True) == ('sym','['):
                 nxt()
                 return table(s[1:])
-            return Tag(unstr(s[1:]) if s[1:2] == '"' else s[1:])
+            return Tag(s[1:])
         else:
             assert s == '[', ('invalid data', s)
             return table(None)

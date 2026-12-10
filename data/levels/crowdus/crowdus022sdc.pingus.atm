@@ -837,7 +837,7 @@
             position = [49, 534, 0],
         ],
         :switchdoor_door [position = [997, 349, 0], id = :id5, height = 15],
-        :switchdoor_door [position = [733, 344, 0], id = :"", height = 13],
+        :switchdoor_door [position = [733, 344, 0], id = :, height = 13],
         :groundpiece [
             type = :solid,
             surface = [image = "groundpieces/solid/industrial/weld3", modifier = :ROT0],

@@ -53,7 +53,7 @@ pin pg = [
     img = func (path, mod, c) {
         val cx, cy, cw, ch = if c => (c@0, c@1, c@2, c@3) => (0, 0, 0, 0)
         ;; a text is a key by identity: the cache is by the tag of the text
-        val k = to.tag(string.format("%s#%s#%s,%s,%s,%s", path, mod, cx, cy, cw, ch), true)
+        val k = to.tag(string.format("%s#%s#%s,%s,%s,%s", path, mod, cx, cy, cw, ch), :hash)
         if IMGS@k == nil {
             set IMGS@k = `:atmos pg_img_load($path:text, pg_int($mod), pg_int($cx), pg_int($cy), pg_int($cw), pg_int($ch))`
         }
@@ -62,7 +62,7 @@ pin pg = [
 
     ;; pg.sound(path [, vol]): plays a sound, loaded once
     sound = func (path, vol) {
-        val k = to.tag(path, true)
+        val k = to.tag(path, :hash)
         if SOUNDS@k == nil {
             set SOUNDS@k = sdl.sound(path)
         }

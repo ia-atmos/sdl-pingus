@@ -30,7 +30,7 @@ task StarfieldBackground (g, o) {
     pin stars = []
     loop _, k in ["small", "middle", "large"] {
         val img = eng.res_surface("game/stars/" ++ k ++ "_star")
-        loop in o@(to.tag(k ++ "_stars", true)) || 0 {
+        loop in o@(to.tag(k ++ "_stars", :name)) || 0 {
             vector.insert(stars, [img=img, x=math.random(g.w),
                                   y=math.random(g.h), dx=math.random(1, 6)])
         }

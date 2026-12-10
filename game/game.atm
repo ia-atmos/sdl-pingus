@@ -28,7 +28,7 @@ val objs = import "objs.atm"
 task Orders (g, s) {
     loop _, o in vector.slices(s, ",") {
         pin f = vector.slices(o, ":")
-        val t, n, act = to.number(f@0), to.number(f@1), to.tag(f@2, true)
+        val t, n, act = to.number(f@0), to.number(f@1), to.tag(f@2, :name)
         ;; after the whole tick, as the original applies the events of
         ;; a demo after the update of the world
         if g.time < t {

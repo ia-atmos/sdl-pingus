@@ -632,7 +632,7 @@
             id = :rightgate,
             height = 15,
         ],
-        :switchdoor_switch [position = [2261, 719, 0], target_id = :""],
+        :switchdoor_switch [position = [2261, 719, 0], target_id = :],
         :teleporter [position = [1004, 1522, 0], target_id = :heaven],
         :teleporter_target [position = [814, 182, 0], id = :heaven],
         :switchdoor_door [

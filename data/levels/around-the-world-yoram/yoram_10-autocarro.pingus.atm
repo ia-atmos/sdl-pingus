@@ -123,7 +123,7 @@
         ],
         :switchdoor_switch [position = [878, 774, -1], target_id = :porta1],
         :switchdoor_switch [position = [1143, 298, -1], target_id = :porta1],
-        :switchdoor_switch [position = [585, 233, -1], target_id = :""],
+        :switchdoor_switch [position = [585, 233, -1], target_id = :],
         :group [
             objects = [
                 :groundpiece [

@@ -62,7 +62,7 @@ func path_norm (path) {
 pin DESCS = []
 
 func res_desc (name) {
-    val k = to.tag(name, true)
+    val k = to.tag(name, :hash)
     val c = DESCS@k
     if c {
         return c
@@ -256,7 +256,7 @@ task Image (img, pos) {
 pin FONTS_CACHE = []
 
 func font (name) {
-    val k = to.tag(name, true)
+    val k = to.tag(name, :hash)
     val c = FONTS_CACHE@k
     if c ?? :number {
         return c
