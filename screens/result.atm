@@ -55,7 +55,7 @@ task Result (r) {
             await common.Ok()
             eng.sound "yipee"
         } with {
-            await :key.dn -> filter \{ is.in(it.key, [:P, :F, :Space, :Return, :Escape]) }
+            await :key.dn -> filter \{ is.in(eng.key(it), ['p', 'f', :Space, :Enter, :Escape]) }
         }
         false
     } else {
@@ -68,7 +68,7 @@ task Result (r) {
             await common.Back()
             false
         } with {
-            await :key.dn -> filter \{ is.in(it.key, [:P, :F, :Space, :Return]) }
+            await :key.dn -> filter \{ is.in(eng.key(it), ['p', 'f', :Space, :Enter]) }
             true
         } with {
             await common.Key(:Escape)

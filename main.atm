@@ -76,7 +76,7 @@ par :any {
     }
 } with {
     loop {
-        await <:go.options || :key.dn [key=:F5]>
+        await <:go.options || :key.dn [key=:Function.5]>
         emit :screens.mute [true]
         await options.Options()
         emit :screens.mute [false]

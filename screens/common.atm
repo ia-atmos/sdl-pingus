@@ -64,9 +64,9 @@ task LabelButton (s, x, y) {
     }
 }
 
-;; A key, by its name in SDL.
+;; A key, by its tag or char (see eng.key).
 task Key (name) {
-    await :key.dn -> filter \{ it.key == name }
+    await :key.dn -> filter \{ eng.key(it) == name }
 }
 
 ;;; PROGRESS ;;;

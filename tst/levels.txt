@@ -5,7 +5,7 @@
 # tst/golden/NAME.out.
 
 walk        800   tutorial/snow7-grumbel             -                 -
-armageddon  1500  tutorial/snow7-grumbel             -                 300:dn:A
+armageddon  1500  tutorial/snow7-grumbel             -                 300:dn:a
 basher      1200  tutorial/basher-tutorial-grumbel   500:0:basher      -
 blocker     800   tutorial/solid-tutorial-grumbel    300:0:blocker     -
 bomber      800   tutorial/bomber-tutorial2-grumbel  250:0:bomber      -

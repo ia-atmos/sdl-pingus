@@ -11,7 +11,7 @@
 ;; The environment runs the program inside the loop of SDL, which emits,
 ;; once per frame (see `doc/api.md` of the environment):
 ;;
-;;      :key.dn [key], :key.up [key]            a key was pressed or released
+;;      :key.dn [char,key,keypad,raw], :key.up  a key was pressed or released
 ;;      :mouse.motion [x,y]                     the mouse moved
 ;;      :mouse.button.dn [x,y,button]           a button was pressed (:left, :right, ...)
 ;;      :mouse.button.up [x,y,button]           a button was released

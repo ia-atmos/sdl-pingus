@@ -10,7 +10,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 run () {     # mouse
     HD=$(mktemp -d)
     SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy SDL_ATM_MUTE=1 PINGUS_HOME="$HD" \
-    PINGUS_TRACE=1 SDL_ATM_FRAMES="250:25" SDL_ATM_KEYS="2:dn:Return" SDL_ATM_MOUSE="$1" \
+    PINGUS_TRACE=1 SDL_ATM_FRAMES="250:25" SDL_ATM_KEYS="2:dn:Enter" SDL_ATM_MOUSE="$1" \
         ${PINGUS_BIN:-"${ATMOS:-atmos}" "$ROOT/main"} data/levels/tutorial/snow7-grumbel.pingus.atm
     rm -rf "$HD"
 }

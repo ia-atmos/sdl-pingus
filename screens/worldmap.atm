@@ -117,9 +117,9 @@ task WmPingu (wm, me) {
     pin speed = [k=1]
     spawn {
         loop {
-            await :key.dn -> filter \{ is.in(it.key, [:F, :Space]) }
+            await :key.dn -> filter \{ is.in(eng.key(it), ['f', :Space]) }
             set speed.k = 4
-            await :key.up -> filter \{ is.in(it.key, [:F, :Space]) }
+            await :key.up -> filter \{ is.in(eng.key(it), ['f', :Space]) }
             set speed.k = 1
         }
     }

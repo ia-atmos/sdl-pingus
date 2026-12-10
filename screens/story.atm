@@ -53,13 +53,13 @@ task Story (path) {
             } with {
                 await eng.Button(nr, "core/misc/next", "core/misc/next_hover", "core/misc/next")
             } with {
-                await :key.dn -> filter \{ is.in(it.key, [:F, :Space, :Return]) }
+                await :key.dn -> filter \{ is.in(eng.key(it), ['f', :Space, :Enter]) }
             }
             set shown.n = #starts
             par :any {
                 await eng.Button(nr, "core/misc/next", "core/misc/next_hover", "core/misc/next")
             } with {
-                await :key.dn -> filter \{ is.in(it.key, [:F, :Space, :Return]) }
+                await :key.dn -> filter \{ is.in(eng.key(it), ['f', :Space, :Enter]) }
             }
         }
         true

@@ -374,6 +374,15 @@ func music (name) {
     }
 }
 
+;;; KEYS ;;;
+
+;; A key as one value: its tag (`:Enter`, `:Escape`, `:Arrow.Left`) or
+;; else its char (`'f'`, `'1'`). The keys of the keypad give nil: the
+;; original takes only the main keys (its `1`, `Return`, arrows).
+func key (e) {
+    if !e.keypad => e.key || e.char
+}
+
 ;;; MOUSE ;;;
 
 ;; The last position of the mouse, for the tasks that need it between
@@ -476,4 +485,4 @@ task Wood () {
     }
 }
 
-[file_exists=file_exists, data_load=data_load, dirname=dirname, path_norm=path_norm, DESCS=DESCS, res_desc=res_desc, origin=origin, res_surface=res_surface, CAM=CAM, look=look, Sprite=Sprite, res_frame_size=res_frame_size, Image=Image, FONTS_CACHE=FONTS_CACHE, font=font, FONT=FONT, text=text, text_width=text_width, break_lines=break_lines, LANG=LANG, tr=tr, lang_set=lang_set, langs=langs, sound=sound, music=music, MOUSE=MOUSE, OPTIONS=OPTIONS, inside=inside, Click=Click, Hover=Hover, Button=Button, Wood=Wood]
+[key=key, file_exists=file_exists, data_load=data_load, dirname=dirname, path_norm=path_norm, DESCS=DESCS, res_desc=res_desc, origin=origin, res_surface=res_surface, CAM=CAM, look=look, Sprite=Sprite, res_frame_size=res_frame_size, Image=Image, FONTS_CACHE=FONTS_CACHE, font=font, FONT=FONT, text=text, text_width=text_width, break_lines=break_lines, LANG=LANG, tr=tr, lang_set=lang_set, langs=langs, sound=sound, music=music, MOUSE=MOUSE, OPTIONS=OPTIONS, inside=inside, Click=Click, Hover=Hover, Button=Button, Wood=Wood]

@@ -10,7 +10,7 @@
 ;;  - the game ends when its goal is reached; then the block ends, and
 ;;    with it every pingu, particle, and object.
 
-import string, vector, iter, os, to, data
+import string, vector, iter, os, to, data, is
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val pingu = import "pingu/pingu.atm"
@@ -250,18 +250,18 @@ task Game (path, orders) {
     ;; the keys of the game
     spawn {
         loop e on :key.dn {
-            match e.key {
-                :P      => emit :game.pause
-                :S      => emit :game.step
-                :A      => emit :game.armageddon
-                :F      => emit :game.ff.on
+            match eng.key(e) {
+                'p'     => emit :game.pause
+                's'     => emit :game.step
+                'a'     => emit :game.armageddon
+                'f'     => emit :game.ff.on
                 :Space  => emit :game.ff.on
                 else    => nil
             }
         }
     }
     spawn {
-        loop on :key.up -> filter \{ (it.key == :F) || (it.key == :Space) } {
+        loop on :key.up -> filter \{ is.in(eng.key(it), ['f', :Space]) } {
             emit :game.ff.off
         }
     }
@@ -296,7 +296,7 @@ task Game (path, orders) {
         }
         await :tick -> filter \{ g.time >= g.limit }
     } with {
-        await :key.dn -> filter \{ it.key == :Escape }
+        await :key.dn -> filter \{ eng.key(it) == :Escape }
         true
     }
     if quit != true {
