@@ -1,7 +1,7 @@
 ;; What the screens share: the blackboard, its buttons, and the saved
 ;; progress.
 
-import math, io, os, to, data
+import math, io, os, to, data, vector
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 
@@ -73,14 +73,16 @@ task Key (name) {
 
 ;; The progress of the player, saved with `data.dump`: the levels solved,
 ;; the stories seen, and the dots of the worldmaps. The keys are tags (a
-;; text is a key by identity): a save of texts, as the first versions
-;; wrote, is read as tags.
+;; text is a key by identity): the paths of levels and stories by their
+;; hash, the names of worldmaps and dots by name. A save of texts, as the
+;; first versions wrote, is read as tags; a save with quoted tags
+;; (`:"data/..."`, before tags became names or hashes) is read as texts.
 val SAVE_PATH = (os.getenv("PINGUS_HOME") || os.getenv("HOME") || "/tmp") ++ "/.pingus-atmos.atm"
 
-func tags (t) {
+func tags (t, how) {
     val r = []
     loop k, v in t {
-        set r@(if k ?? :bytes => to.tag(k, true) => k) = if v ?? :bytes => to.tag(v, true) => v
+        set r@(if k ?? :bytes => to.tag(k, how) => k) = if v ?? :bytes => to.tag(v, how) => v
     }
     r
 }
@@ -92,15 +94,20 @@ func save_load () {
     }
     val s = io.read(f, :all)
     io.close(f)
-    val ok, v = catch true {
+    var ok, v = catch true {
         data.load(s)
+    }
+    if !ok {
+        set ok, v = catch true {
+            data.load(vector.join(vector.slices(s, (":\"")), "\""))
+        }
     }
     if !(ok && (v ?? :table)) {
         return [levels=[]]
     }
-    set v.levels = tags(v.levels || [])
-    set v.stories = v.stories && tags(v.stories)
-    set v.worldmaps = v.worldmaps && tags(v.worldmaps)
+    set v.levels = tags(v.levels || [], :hash)
+    set v.stories = v.stories && tags(v.stories, :hash)
+    set v.worldmaps = v.worldmaps && tags(v.worldmaps, :name)
     v
 }
 
@@ -116,7 +123,7 @@ func save () {
 
 ;; A level is solved, or only played.
 func level_store (path, r) {
-    val k = to.tag(path, true)
+    val k = to.tag(path, :hash)
     val old = SAVE.levels@k
     val ok = r.saved >= r.needed
     set SAVE.levels@k = [
@@ -127,7 +134,7 @@ func level_store (path, r) {
 }
 
 func level_solved (path) {
-    val l = SAVE.levels@(to.tag(path, true))
+    val l = SAVE.levels@(to.tag(path, :hash))
     l && l.solved
 }
 
@@ -138,7 +145,7 @@ pin LEVELS_OK = do {
     loop i in #idx {
         val l = idx@i
         if l.ok {
-            set t@(to.tag("data/" ++ l.file, true)) = true
+            set t@(to.tag("data/" ++ l.file, :hash)) = true
         }
     }
     t
