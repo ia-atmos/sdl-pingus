@@ -275,12 +275,12 @@ func font (name) {
 }
 
 ;; The fonts of the original, by their names there.
-pin FONT = &[
+pin FONT = &([
     chalk_large  = font("chalk-40px"),
     chalk_normal = font("chalk-20px"),
     chalk_small  = font("chalk-16px"),
     pingus_small = font("pingus-small-20px"),
-]
+])
 
 ;; text(font, s, x, y [, origin [, alpha]]): a text, with the origin at
 ;; the top (`:left`, `:center`, or `:right`).
