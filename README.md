@@ -43,7 +43,7 @@ with no screen (see below what could not be checked).
    git clone https://github.com/ia-atmos/lang
    git clone https://github.com/ia-atmos/env-sdl
    git clone https://github.com/ia-atmos/sdl-pingus
-   git -C lang checkout 9bdc8203
+   git -C lang checkout 77995ebf
    git -C env-sdl checkout dc435b3
    ```
 
