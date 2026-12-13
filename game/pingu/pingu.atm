@@ -18,7 +18,7 @@
 ;;
 ;; The physics and the helpers of the actions are in body.atm.
 
-import string, os, to, is
+import os, to, is
 val pg = import "../../engine/gfx.atm"
 val body = import "body.atm"
 
@@ -74,7 +74,7 @@ func trace (g, p, act) {
         ;; the names of the original: its pingu dies as `dead`, which is a
         ;; type here (dead values), not a name of the program
         val name = if act == :deceased => "dead" => act
-        print(string.format("%5d pingu %2d %-9s %4d %4d", g.time, p.id, name, body.trunc(p.x), body.trunc(p.y)))
+        print(to.stringf("%5d pingu %2d %-9s %4d %4d", g.time, p.id, name, body.trunc(p.x), body.trunc(p.y)))
     }
 }
 
@@ -119,11 +119,11 @@ task Go (p, g) {
         match ACTION_MODE@(e.act) {
             :wall => do {
                 set p.wall = e.act
-                trace(g, p, string.format("+%s", e.act))
+                trace(g, p, to.stringf("+%s", e.act))
             }
             :fall => do {
                 set p.fall = e.act
-                trace(g, p, string.format("+%s", e.act))
+                trace(g, p, to.stringf("+%s", e.act))
             }
             else  => return e.act
         }
@@ -143,7 +143,7 @@ task Pingu (g, x, y, dir, owner) {
     spawn {
         if (os.getenv("PINGUS_TRACE") ?? ("2")) && (p.id == (to.number(os.getenv("PINGUS_TRACE_ID") || "0") || 0)) {
             loop on :tock {
-                print(string.format("tick %d %.3f %.3f %.3f %.3f %d %s", g.time, p.x, p.y, p.vx, p.vy, p.dir, p.act))
+                print(to.stringf("tick %d %.3f %.3f %.3f %.3f %d %s", g.time, p.x, p.y, p.vx, p.vy, p.dir, p.act))
             }
         }
     }

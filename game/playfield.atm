@@ -1,7 +1,7 @@
 ;; The playfield: the view over the level, the scrolling, the pingu
 ;; under the mouse, and the clicks that give actions.
 
-import math, string, is, iter
+import math, is, iter, to
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val pingu = import "pingu/pingu.atm"
@@ -138,7 +138,7 @@ task Playfield (g) {
                 center(if q.dir == -1 => left => right, x, y)
                 var s = eng.tr(q.act)
                 if q.act == :bridger {
-                    set s = s ++ string.format(" (%d)", q.bricks || 0)
+                    set s = s ++ to.stringf(" (%d)", q.bricks || 0)
                 }
                 if q.wall || q.fall {
                     set s = s ++ "[" ++ (if q.wall => "c" => "") ++ (if q.fall => "f" => "") ++ "]"

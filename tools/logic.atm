@@ -6,7 +6,7 @@
 ;;      LEVEL=data/levels/....pingus.atm ORDERS="t:n:act,..." \
 ;;          atmos --test tools/logic
 
-import math, string, os
+import math, os, to
 val game = import "../game/game.atm"
 
 test {
@@ -19,5 +19,5 @@ test {
         emit @:global (20000)
         emit :frame [n=n, us=20000]
     }
-    print(string.format("ticks %d, saved %d, killed %d", g.ret.time, g.ret.saved, g.ret.killed))
+    print(to.stringf("ticks %d, saved %d, killed %d", g.ret.time, g.ret.saved, g.ret.killed))
 }

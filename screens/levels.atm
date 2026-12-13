@@ -1,7 +1,7 @@
 ;; Levelsets and levels: two lists on the blackboard, with pages that
 ;; scroll with the arrows.
 
-import math, string, vector, io, to
+import math, vector, io, to
 val eng = import "../engine/engine.atm"
 val level = import "../game/level.atm"
 val common = import "common.atm"
@@ -143,8 +143,8 @@ task Levelsets () {
         sdl.draw(eng.res_surface(ls.image), r.x + 25, r.y)
         eng.text(eng.FONT.chalk_normal, eng.tr(ls.title), r.x + 105, r.y + 15)
         eng.text(eng.FONT.chalk_small, eng.tr(ls.description), r.x + 105, r.y + 40)
-        eng.text(eng.FONT.chalk_normal, string.format("%s %d%%", eng.tr(:solved), levelset_solved(ls)), r.x + r.w - 25, r.y + 15, :right)
-        eng.text(eng.FONT.chalk_normal, string.format("%d %s", #ls.paths, eng.tr(:levels)), r.x + r.w - 25, r.y + 40, :right)
+        eng.text(eng.FONT.chalk_normal, to.stringf("%s %d%%", eng.tr(:solved), levelset_solved(ls)), r.x + r.w - 25, r.y + 15, :right)
+        eng.text(eng.FONT.chalk_normal, to.stringf("%d %s", #ls.paths, eng.tr(:levels)), r.x + r.w - 25, r.y + 40, :right)
     }, nil, eng.res_surface("core/menu/marker"))
 }
 

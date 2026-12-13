@@ -7,7 +7,7 @@
 ;; `:game.ff.on` and `:game.ff.off`. None of them keeps a flag of its
 ;; state: the state is where its code is.
 
-import math, string, to, data, vector
+import math, to, data, vector
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val pingu = import "pingu/pingu.atm"
@@ -24,7 +24,7 @@ task ActionButton (g, i, act, n) {
     vector.insert(g.hud, data.copy(r))     ;; the clicks here are not of the playfield
     pin sp = [x=r.x+3+16, y=r.y+16]
     val name = do {
-        val s = string.format("pingus/player0/%s", act)
+        val s = to.stringf("pingus/player0/%s", act)
         if eng.file_exists("data/images/" ++ s ++ "/right.sprite.atm") => s ++ "/right" => s
     }
     par {
@@ -90,7 +90,7 @@ task Counters (g) {
     spawn eng.Sprite("core/buttons/info", [x=pg.W//2, y=0], [anchor=:top_center])
     loop on :draw {
         eng.text(eng.FONT.pingus_small,
-            string.format(eng.tr(:counters),
+            to.stringf(eng.tr(:counters),
                 c.released, c.allowed, c.alive, c.exited, c.to_save),
             pg.W//2, -2, :center)
     }

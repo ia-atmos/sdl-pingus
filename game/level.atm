@@ -6,7 +6,7 @@
 ;; original). A group is a list of objects. Both are expanded here, so
 ;; that the game only sees the objects it creates.
 
-import string, vector, to, data
+import vector, to, data
 val eng = import "../engine/engine.atm"
 
 func level_load (path) {
@@ -92,7 +92,7 @@ func time_str (ticks) {
         eng.tr(:unlimited)
     } else {
         val secs = (ticks * 20) // 1000
-        string.format("%2d:%02d", secs // 60, secs % 60)
+        to.stringf("%2d:%02d", secs // 60, secs % 60)
     }
 }
 

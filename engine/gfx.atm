@@ -24,7 +24,7 @@
 ;; `SDL_ATM_MUTE`. The game adds `PINGUS_FPS=n` (frames per second) and
 ;; `PINGUS_COUNT=1` (the number of frames, printed at the end).
 
-import string, os, to
+import os, to
 
 ```:prelude.c
 #include "engine/pingus.h"
@@ -53,7 +53,7 @@ pin pg = [
     img = func (path, mod, c) {
         val cx, cy, cw, ch = if c => (c@0, c@1, c@2, c@3) => (0, 0, 0, 0)
         ;; a text is a key by identity: the cache is by the tag of the text
-        val k = to.tag(string.format("%s#%s#%s,%s,%s,%s", path, mod, cx, cy, cw, ch), :hash)
+        val k = to.tag(to.stringf("%s#%s#%s,%s,%s,%s", path, mod, cx, cy, cw, ch), :hash)
         if IMGS@k == nil {
             set IMGS@k = `:atmos pg_img_load($path:text, pg_int($mod), pg_int($cx), pg_int($cy), pg_int($cw), pg_int($ch))`
         }
