@@ -74,7 +74,7 @@ func collides (x, y, sx, sy) {
 ;; collision, as `LinearMover` of the original; returns whether it
 ;; collided. The reals are `float` (main.cfg has `float=32`): the
 ;; rounding of 32 bits decides when a falling pingu crosses a pixel.
-func move (p) {
+func move_ (p) {
     if (p.vx == 0) && (p.vy == 0) {
         return false
     }
@@ -106,7 +106,7 @@ func vel (v) {
 ;; to its parent task with `:collided`.
 task Mover (p) {
     loop on :tick {
-        if move(p) {
+        if move_(p) {
             emit @:parent :collided
         }
     }
@@ -119,4 +119,4 @@ task Ticks (n) {
     }
 }
 
-[PINGU=PINGU, rel=rel, head=head, turn=turn, clamp=clamp, trunc=trunc, pspr=pspr, PSPR=PSPR, PSPR1=PSPR1, collides=collides, move=move, vel=vel, Mover=Mover, Ticks=Ticks]
+[PINGU=PINGU, rel=rel, head=head, turn=turn, clamp=clamp, trunc=trunc, pspr=pspr, PSPR=PSPR, PSPR1=PSPR1, collides=collides, move=move_, vel=vel, Mover=Mover, Ticks=Ticks]
