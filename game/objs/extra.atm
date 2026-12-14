@@ -6,7 +6,7 @@
 ;; The objects drawn behind the pingus react to them at `:tock`, after
 ;; the pingus moved in the tick (see Clock in game/game.atm).
 
-import math, vector, iter, to
+import math, vector, iter, to, bit
 val pg = import "../../engine/gfx.atm"
 val eng = import "../../engine/engine.atm"
 val pingu = import "../pingu/pingu.atm"
@@ -18,7 +18,7 @@ val zones = import "zone.atm"
 
 task SolidColorBackground (g, o) {
     val c = o.colori
-    val rgba = if c => (c@0 << 24) | (c@1 << 16) | (c@2 << 8) | c@3 => 0x000000FF
+    val rgba = if c => bit.or(bit.or(bit.or(bit.shl(c@0, 24), bit.shl(c@1, 16)), bit.shl(c@2, 8)), c@3) => 0x000000FF
     loop on :draw {
         sdl.fill(rgba, 0, 0, pg.W, pg.H)
     }
@@ -141,7 +141,7 @@ task RainGenerator (g, o) {
                 }
             } with {
                 loop on :draw {
-                    sdl.fill(0xFFFFFF00 | math.max(0, a.v), 0, 0, pg.W, pg.H)
+                    sdl.fill(bit.or(0xFFFFFF00, math.max(0, a.v)), 0, 0, pg.W, pg.H)
                 }
             }
         }

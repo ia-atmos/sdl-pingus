@@ -1,6 +1,7 @@
 ;; SurfaceBackground: a tiled image behind the level, which moves with
 ;; a parallax and may scroll by itself. A color may cover it.
 
+import bit
 val pg = import "../../engine/gfx.atm"
 val eng = import "../../engine/engine.atm"
 val body = import "../pingu/body.atm"
@@ -13,9 +14,9 @@ task SurfaceBackground (g, o) {
     val sx = o.scroll_x || 0
     val sy = o.scroll_y || 0
     val color = ifs {
-        o.colori => (o.colori@0 << 24) | (o.colori@1 << 16) | (o.colori@2 << 8) | o.colori@3
-        o.color  => (body.trunc(o.color@0*255) << 24) | (body.trunc(o.color@1*255) << 16) |
-                    (body.trunc(o.color@2*255) << 8)  |  body.trunc(o.color@3*255)
+        o.colori => bit.or(bit.or(bit.or(bit.shl(o.colori@0, 24), bit.shl(o.colori@1, 16)), bit.shl(o.colori@2, 8)), o.colori@3)
+        o.color  => bit.or(bit.or(bit.or(bit.shl(body.trunc(o.color@0*255), 24), bit.shl(body.trunc(o.color@1*255), 16)),
+                    bit.shl(body.trunc(o.color@2*255), 8)), body.trunc(o.color@3*255))
         else     => 0
     }
 
@@ -59,7 +60,7 @@ task SurfaceBackground (g, o) {
             }
             set y += h
         }
-        if (color & 0xFF) > 0 {
+        if bit.and(color, 0xFF) > 0 {
             sdl.fill(color, 0, 0, pg.W, pg.H)
         }
     }

@@ -3,7 +3,7 @@
 ;; page. A case of the study: continuation passing, the next page is
 ;; the next iteration.
 
-import math, vector, is
+import math, vector, is, bit
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val body = import "../game/pingu/body.atm"
@@ -31,7 +31,7 @@ task Story (path) {
             ;; by characters, as the original (UTF-8): where each one starts
             pin starts = []
             loop k, b in txt {
-                if (b & 0xC0) != 0x80 {
+                if bit.and(b, 0xC0) != 0x80 {
                     vector.insert(starts, k)
                 }
             }

@@ -2,7 +2,7 @@
 ;; uses (the pixels around it, the mover, the sprites), apart from the
 ;; Pingu task, which runs the actions (pingu.atm).
 
-import math, iter, to
+import math, iter, to, bit
 val pg = import "../../engine/gfx.atm"
 
 pin PINGU = &[               ;; reals of 32 bits, as the `float` of the original
@@ -22,7 +22,7 @@ func rel (p, x, y) {
 ;; the types with the bit of bridges (bridge, water, lava).
 func head (p, x, y) {
     val px = rel(p, x, y + PINGU.height)
-    (px != pg.GP.nothing) && ((px & pg.GP.bridge) == 0)
+    (px != pg.GP.nothing) && (bit.and(px, pg.GP.bridge) == 0)
 }
 
 func turn (p) {
