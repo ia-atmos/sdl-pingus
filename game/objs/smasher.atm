@@ -22,7 +22,7 @@ task Smasher (g, o) {
     loop {
         ;; still, until a pingu walks under it
         par :any {
-            await eng.Sprite("traps/smasher", pos, [world=true, still=true])
+            await eng.Sprite("traps/smasher", pos, &[world=true, still=true])
         } with {
             await :tick -> filter \{ smasher_any(g, pos) }
         }

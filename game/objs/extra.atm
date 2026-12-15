@@ -69,7 +69,7 @@ task SnowFlake (g, x, colliding) {
     pin pos = [x=x, y=-32]
     var vx = 0.0
     val vy = 1 + (math.random() * 3.5)
-    spawn eng.Sprite(name, pos, [world=true])
+    spawn eng.Sprite(name, pos) <- &[world=true]
     loop on :tick {
         set pos.x += vx
         set pos.y += vy
@@ -106,7 +106,7 @@ task RainDrop (g, x) {
         ((px != pg.GP.nothing) && (px != pg.GP.outofscreen) && (math.random(2) == 0)) || (pos.y > g.h)
     }
     par :any {
-        await eng.Sprite(name, pos, [world=true])
+        await eng.Sprite(name, pos, &[world=true])
     } with {
         loop on :tick {
             until hit()
@@ -117,7 +117,7 @@ task RainDrop (g, x) {
     ;; the splash lasts 4 ticks, as the original
     if pos.y <= g.h {
         par :any {
-            await eng.Sprite("particles/rain_splash", pos, [world=true, still=true])
+            await eng.Sprite("particles/rain_splash", pos, &[world=true, still=true])
         } with {
             await body.Ticks(4)
         }
@@ -161,11 +161,12 @@ task FakeExit (g, o) {
     pin zone = \(q) { zones.in_zone(pos, q, -7, -56, 8, 0) && (q.act != :splashed) }
     loop {
         par :any {
-            await eng.Sprite("traps/fake_exit", pos, [world=true, still=true])
+            await eng.Sprite("traps/fake_exit", pos, &[world=true, still=true])
         } with {
             await :tock -> filter \{ (g.pingus -> iter.v -> any \(t) { zone(t.pub) } -> run) }
         }
-        pin s = spawn eng.Sprite("traps/fake_exit", pos, [world=true, loop=false])
+        pin s = spawn eng.Sprite("traps/fake_exit", pos) <-
+            &[world=true, loop=false]
         par :any {
             await(s)
         } with {
@@ -226,12 +227,12 @@ task Teleporter (g, o, target) {
     val img = "worldobjs/teleporter"
     val zone = if target => spawn TeleporterZone(g, pos, target)
     watching :tele.go {
-        await eng.Sprite(img, pos, [world=true, still=true])
+        await eng.Sprite(img, pos, &[world=true, still=true])
     }
     loop {
         watching :tele.go {
-            await eng.Sprite(img, pos, [world=true, loop=false])
-            await eng.Sprite(img, pos, [world=true, still=true])
+            await eng.Sprite(img, pos, &[world=true, loop=false])
+            await eng.Sprite(img, pos, &[world=true, still=true])
         }
     }
 }
@@ -240,12 +241,12 @@ task TeleporterTarget (g, o) {
     pin pos = [x=o.position@0, y=o.position@1]
     val img = "worldobjs/teleportertarget"
     watching :teleport -> filter \{ it.id == o.id } {
-        await eng.Sprite(img, pos, [world=true, still=true])
+        await eng.Sprite(img, pos, &[world=true, still=true])
     }
     loop {
         watching :teleport -> filter \{ it.id == o.id } {
-            await eng.Sprite(img, pos, [world=true, loop=false])
-            await eng.Sprite(img, pos, [world=true, still=true])
+            await eng.Sprite(img, pos, &[world=true, loop=false])
+            await eng.Sprite(img, pos, &[world=true, still=true])
         }
     }
 }
@@ -313,11 +314,13 @@ task ConveyorBelt (g, o) {
     val lw, _ = eng.res_frame_size("worldobjs/conveyorbelt_left")
     val mw, _ = eng.res_frame_size("worldobjs/conveyorbelt_middle")
     pin ss = tasks()
-    spawn @ss eng.Sprite("worldobjs/conveyorbelt_left", pos, [world=true])
+    spawn @ss eng.Sprite("worldobjs/conveyorbelt_left", pos) <- &[world=true]
     loop i in n {
-        spawn @ss eng.Sprite("worldobjs/conveyorbelt_middle", [x=pos.x + lw + (i*mw), y=pos.y], [world=true])
+        spawn @ss eng.Sprite("worldobjs/conveyorbelt_middle", [x=pos.x + lw + (i*mw), y=pos.y]) <-
+            &[world=true]
     }
-    spawn @ss eng.Sprite("worldobjs/conveyorbelt_right", [x=pos.x + lw + (n*mw), y=pos.y], [world=true])
+    spawn @ss eng.Sprite("worldobjs/conveyorbelt_right", [x=pos.x + lw + (n*mw), y=pos.y]) <-
+        &[world=true]
     loop on :tock {
         loop t in g.pingus {
             if zones.in_zone(pos, t.pub, 0, -2, 15 * (n + 2), 10) {
@@ -333,7 +336,7 @@ task ConveyorBelt (g, o) {
 ;; `:door.open [id]` through the game.
 task SwitchDoorSwitch (g, o) {
     pin pos = [x=o.position@0, y=o.position@1]
-    spawn eng.Sprite("worldobjs/switchdoor_switch", pos, [world=true])
+    spawn eng.Sprite("worldobjs/switchdoor_switch", pos) <- &[world=true]
     await :tock -> filter \{ zones.zone_any(g, pos, 0, 0, 15, 40) }
     emit @:parent :door.open [id=o.target_id]
     await(false)

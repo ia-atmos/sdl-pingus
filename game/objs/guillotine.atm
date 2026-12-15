@@ -7,7 +7,7 @@ task Guillotine (g, o) {
     loop {
         ;; idle, until a pingu is under it
         val _, dir = watching :guillotine.kill {
-            spawn eng.Sprite("traps/guillotineidle", pos, [world=true])
+            spawn eng.Sprite("traps/guillotineidle", pos) <- &[world=true]
             loop on :tick {
                 loop t in g.pingus {
                     val q = t.pub
@@ -22,7 +22,7 @@ task Guillotine (g, o) {
         ;; the kill
         val name = if dir.dir == -1 => "traps/guillotinekill/left" =>
                                        "traps/guillotinekill/right"
-        pin s = spawn eng.Sprite(name, pos, [world=true])
+        pin s = spawn eng.Sprite(name, pos) <- &[world=true]
         par :any {
             await(s)
         } with {

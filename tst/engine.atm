@@ -9,8 +9,8 @@ val eng = import "../engine/engine.atm"
 
 spawn eng.Wood()
 
-spawn eng.Sprite("pingus/player0/walker/right", [x=100, y=100])
-spawn eng.Sprite("core/misc/logo", [x=pg.W//2, y=20], [anchor=:top_center])
+spawn eng.Sprite("pingus/player0/walker/right") <- &[x=100, y=100]
+spawn eng.Sprite("core/misc/logo", [x=pg.W//2, y=20]) <- &[anchor=:top_center]
 
 spawn {
     loop on :draw {

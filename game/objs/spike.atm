@@ -18,7 +18,7 @@ task Spike (g, o) {
     loop {
         await :tick -> filter \{ zones.zone_any(g, pos, 16-5, 0, 16+5, 32) }
         par :any {
-            await eng.Sprite("traps/spike", pos, [world=true, loop=true])
+            await eng.Sprite("traps/spike", pos, &[world=true, loop=true])
         } with {
             await :sprite.frame -> filter \{ it.n == 3 }
             watching :sprite.frame -> filter \{ it.n == 4 } {

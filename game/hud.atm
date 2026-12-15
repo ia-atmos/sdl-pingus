@@ -38,7 +38,7 @@ task ActionButton (g, i, act, n) {
                 ;; announce itself would abort
                 val clicked = watching :game.select -> filter \{ it.i == i } {
                     spawn eng.Sprite("core/buttons/buttonbackground", r)
-                    spawn eng.Sprite(name, sp, [anchor=:center, still=true])
+                    spawn eng.Sprite(name, sp) <- &[anchor=:center, still=true]
                     await eng.Click(r)
                 }
                 if clicked {
@@ -48,7 +48,7 @@ task ActionButton (g, i, act, n) {
             set g.next = act
             watching :game.select -> filter \{ it.i != i } {
                 spawn eng.Sprite("core/buttons/buttonbackgroundhl", r)
-                await eng.Sprite(name, sp, [anchor=:center, loop=true])
+                await eng.Sprite(name, sp, &[anchor=:center, loop=true])
             }
         }
     } with {
@@ -87,7 +87,8 @@ task ActionKeys (g, acts) {
 
 task Counters (g) {
     val c = g.counter
-    spawn eng.Sprite("core/buttons/info", [x=pg.W//2, y=0], [anchor=:top_center])
+    spawn eng.Sprite("core/buttons/info", [x=pg.W//2, y=0]) <-
+        &[anchor=:top_center]
     loop on :draw {
         eng.text(eng.FONT.pingus_small,
             to.stringf(eng.tr(:counters),
@@ -164,7 +165,8 @@ task Armageddon (g) {
     pin pos = [x=r.x+19, y=r.y+30]
     spawn eng.Sprite("core/buttons/hbuttonbgb", r)
     do {
-        spawn eng.Sprite("core/buttons/armageddon_anim", pos, [anchor=:center, still=true, frame=7])
+        spawn eng.Sprite("core/buttons/armageddon_anim", pos) <-
+            &[anchor=:center, still=true, frame=7]
         loop {
             await eng.Click(r)
             watching 1s {
@@ -173,7 +175,7 @@ task Armageddon (g) {
             }
         }
     }
-    spawn eng.Sprite("core/buttons/armageddon_anim", pos, [anchor=:center])
+    spawn eng.Sprite("core/buttons/armageddon_anim", pos) <- &[anchor=:center]
     emit @:parent :game.armageddon
     await(false)
 }
@@ -197,7 +199,7 @@ task FastForward (g) {
             }
         }
     }
-    spawn eng.Sprite("core/buttons/fast_forward", pos, [anchor=:center])
+    spawn eng.Sprite("core/buttons/fast_forward", pos) <- &[anchor=:center]
     await(false)
 }
 
@@ -220,7 +222,7 @@ task Pause (g) {
             }
         }
     }
-    spawn eng.Sprite("core/buttons/pause", pos, [anchor=:center])
+    spawn eng.Sprite("core/buttons/pause", pos) <- &[anchor=:center]
     await(false)
 }
 

@@ -132,7 +132,7 @@ task WmPingu (wm, me) {
     loop {
         ;; standing
         watching :wm.go {
-            await eng.Sprite("core/worldmap/pingus_standing", pos, [cam=true, anchor=:bottom_center])
+            await eng.Sprite("core/worldmap/pingus_standing", pos, &[cam=true, anchor=:bottom_center])
         }
         ;; walking to the target, which may change on the way
         loop {
@@ -147,7 +147,7 @@ task WmPingu (wm, me) {
                 val len = math.max(1, math.sqrt(((b.x-a.x)*(b.x-a.x)) + ((b.y-a.y)*(b.y-a.y))))
                 set pos.dir = if b.x < a.x => -1 => 1
                 par :any {
-                    await eng.Sprite("core/worldmap/pingus", pos, [cam=true, turn=true, anchor=:bottom_center])
+                    await eng.Sprite("core/worldmap/pingus", pos, &[cam=true, turn=true, anchor=:bottom_center])
                 } with {
                     var t = 0.0
                     loop us on :clock {
@@ -183,16 +183,16 @@ task WmDot (wm, n, v) {
             else => "core/worldmap/dot_red"
         }
         do {
-            spawn eng.Sprite(img, pos, [cam=true, anchor=:center])
+            spawn eng.Sprite(img, pos) <- &[cam=true, anchor=:center]
             loop {
                 await :mouse.motion -> filter \{ over(it.x, it.y) }
                 watching :mouse.motion -> filter \{ !over(it.x, it.y) } {
                     par {
                         if !n.story && open {
-                            await eng.Sprite(img ++ "_hl", pos, [cam=true, anchor=:center])
+                            await eng.Sprite(img ++ "_hl", pos, &[cam=true, anchor=:center])
                         } else {
                             if n.story {
-                                await eng.Sprite("core/worldmap/story_dot_highlight", pos, [cam=true, anchor=:center])
+                                await eng.Sprite("core/worldmap/story_dot_highlight", pos, &[cam=true, anchor=:center])
                             }
                         }
                     } with {
@@ -222,7 +222,8 @@ task WmView (wm) {
     pin ims = tasks()
     loop _, o in wm.objects {
         if o.surface {
-            spawn @ims eng.Sprite(o.surface.image, [x=o.position@0, y=o.position@1], [cam=true])
+            spawn @ims eng.Sprite(o.surface.image, [x=o.position@0, y=o.position@1]) <-
+                &[cam=true]
         }
     }
     pin dots = tasks()
