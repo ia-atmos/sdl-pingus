@@ -15,8 +15,8 @@ task Liquid (g, o) {
     }
     pin ss = tasks()
     loop i in n {
-        spawn @ss eng.Sprite(o.surface.image, [x=pos.x + (i*fw), y=pos.y]) <-
-            &[world=true]
+        spawn @ss eng.Sprite(o.surface.image, [x=pos.x + (i*fw), y=pos.y])
+            <- &[world=true]
     }
     await(false)
 }

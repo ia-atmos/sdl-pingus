@@ -87,8 +87,8 @@ task ActionKeys (g, acts) {
 
 task Counters (g) {
     val c = g.counter
-    spawn eng.Sprite("core/buttons/info", [x=pg.W//2, y=0]) <-
-        &[anchor=:top_center]
+    spawn eng.Sprite("core/buttons/info", [x=pg.W//2, y=0])
+        <- &[anchor=:top_center]
     loop on :draw {
         eng.text(eng.FONT.pingus_small,
             to.stringf(eng.tr(:counters),
@@ -165,8 +165,8 @@ task Armageddon (g) {
     pin pos = [x=r.x+19, y=r.y+30]
     spawn eng.Sprite("core/buttons/hbuttonbgb", r)
     do {
-        spawn eng.Sprite("core/buttons/armageddon_anim", pos) <-
-            &[anchor=:center, still=true, frame=7]
+        spawn eng.Sprite("core/buttons/armageddon_anim", pos)
+            <- &[anchor=:center, still=true, frame=7]
         loop {
             await eng.Click(r)
             watching 1s {

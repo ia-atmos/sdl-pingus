@@ -222,8 +222,8 @@ task WmView (wm) {
     pin ims = tasks()
     loop _, o in wm.objects {
         if o.surface {
-            spawn @ims eng.Sprite(o.surface.image, [x=o.position@0, y=o.position@1]) <-
-                &[cam=true]
+            spawn @ims eng.Sprite(o.surface.image, [x=o.position@0, y=o.position@1])
+                <- &[cam=true]
         }
     }
     pin dots = tasks()

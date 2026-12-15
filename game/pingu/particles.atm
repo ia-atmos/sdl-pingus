@@ -12,8 +12,8 @@ task PinguParticle (g, x, y) {
     pin pos = [x=x, y=y]
     var vx = (math.random() * 7) - 3.5
     var vy = math.random() * -9
-    spawn eng.Sprite("particles/pingu_explo", pos) <-
-        &[world=true, anchor=:bottom_left]
+    spawn eng.Sprite("particles/pingu_explo", pos)
+        <- &[world=true, anchor=:bottom_left]
 
     val func hit () {
         pg.map_get(pos.x, pos.y) != pg.GP.nothing

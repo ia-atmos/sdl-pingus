@@ -48,8 +48,8 @@ task MenuButton (x, y, s) {
 ;; Menu(): returns the choice of the player.
 task Menu () {
     spawn MenuBackground()
-    spawn eng.Sprite("core/misc/logo", [x=pg.W//2, y=20]) <-
-        &[anchor=:top_center]
+    spawn eng.Sprite("core/misc/logo", [x=pg.W//2, y=20])
+        <- &[anchor=:top_center]
     eng.music("pingus-1.it")
     spawn {
         val f = eng.FONT.pingus_small

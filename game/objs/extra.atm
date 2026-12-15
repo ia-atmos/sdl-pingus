@@ -165,8 +165,8 @@ task FakeExit (g, o) {
         } with {
             await :tock -> filter \{ (g.pingus -> iter.v -> any \(t) { zone(t.pub) } -> run) }
         }
-        pin s = spawn eng.Sprite("traps/fake_exit", pos) <-
-            &[world=true, loop=false]
+        pin s = spawn eng.Sprite("traps/fake_exit", pos)
+            <- &[world=true, loop=false]
         par :any {
             await(s)
         } with {
@@ -316,11 +316,11 @@ task ConveyorBelt (g, o) {
     pin ss = tasks()
     spawn @ss eng.Sprite("worldobjs/conveyorbelt_left", pos) <- &[world=true]
     loop i in n {
-        spawn @ss eng.Sprite("worldobjs/conveyorbelt_middle", [x=pos.x + lw + (i*mw), y=pos.y]) <-
-            &[world=true]
+        spawn @ss eng.Sprite("worldobjs/conveyorbelt_middle", [x=pos.x + lw + (i*mw), y=pos.y])
+            <- &[world=true]
     }
-    spawn @ss eng.Sprite("worldobjs/conveyorbelt_right", [x=pos.x + lw + (n*mw), y=pos.y]) <-
-        &[world=true]
+    spawn @ss eng.Sprite("worldobjs/conveyorbelt_right", [x=pos.x + lw + (n*mw), y=pos.y])
+        <- &[world=true]
     loop on :tock {
         loop t in g.pingus {
             if zones.in_zone(pos, t.pub, 0, -2, 15 * (n + 2), 10) {
