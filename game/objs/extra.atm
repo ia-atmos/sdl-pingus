@@ -206,7 +206,7 @@ task Hammer (g, o) {
 ;; zone at each tick.
 task TeleporterZone (g, pos, target) {
     loop on :tock {
-        val hit = (g.pingus -> iter.v -> any \(t) { zones.in_zone(pos, t.pub, -3, -52, 3, 0) } -> run)
+        val hit = (g.pingus -> iter.v -> any \{ zones.in_zone(pos, it.pub, -3, -52, 3, 0) } -> run)
         if hit {
             loop t in g.pingus {
                 if zones.in_zone(pos, t.pub, -3, -52, 3, 0) {

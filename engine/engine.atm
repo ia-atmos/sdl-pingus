@@ -297,7 +297,7 @@ func text_width (f, s) {
 func break_lines (f, s, w) {
     pin lines = []
     var cur = ""
-    loop word in iter.slices(s, " ") -> filter \{ #it > 0 } {
+    loop word in (s, " ") -> iter.slices -> filter \{ #it > 0 } {
         val try = if cur ?? ("") => word => cur ++ " " ++ word
         if (text_width(f, try) > w) && (cur !? ("")) {
             vector.insert(lines, cur)
