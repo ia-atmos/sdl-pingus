@@ -49,40 +49,27 @@ task Orders (g, s) {
 
 ;; Clock(): the time of the world, in ticks of 20ms, from the time of
 ;; the screen. It emits `:tick` to the game, 4 times as many with fast
-;; forward. The time not yet given to the world goes to the next frame.
+;; forward. A timer of 20ms keeps the time not yet given to the world.
 ;;
 ;; Each tick has two phases, as the update of the original: `:tick`
 ;; moves the pingus (and the objects drawn after them), then `:tock`
 ;; lets the objects drawn before them (exits, teleporters, ...) react
 ;; to where the pingus are now.
 task Clock (g) {
-    var late = 0                ;; microseconds not yet given to the world
-    loop {
-        watching :game.ff.on {
-            loop us on :clock {
-                set late += us
-                loop {
-                    while late >= 20000
-                    set late -= 20000
-                    set g.time += 1
-                    emit @:parent :tick
-                    emit @:parent :tock
-                }
-            }
+    pin ff = [n=1]              ;; ticks per 20ms: 4 with fast forward
+    spawn {
+        loop {
+            await :game.ff.on
+            set ff.n = 4
+            await :game.ff.off
+            set ff.n = 1
         }
-        watching :game.ff.off {
-            loop us on :clock {
-                set late += us
-                loop {
-                    while late >= 20000
-                    set late -= 20000
-                    loop in 4 {
-                        set g.time += 1
-                        emit @:parent :tick
-                        emit @:parent :tock
-                    }
-                }
-            }
+    }
+    loop on 20ms {
+        loop in ff.n {
+            set g.time += 1
+            emit @:parent :tick
+            emit @:parent :tock
         }
     }
 }
