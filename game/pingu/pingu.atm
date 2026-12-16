@@ -110,10 +110,11 @@ task Danger (p) {
     :deceased
 }
 
-;; Go(p): the orders to the pingu, from the player and the world:
-;; `:pingu.go [act]`. A persistent ability is kept in the pingu, and an
-;; action that it can take now is returned.
-task Go (p, g) {
+;; Go(p, g, me): the orders to the pingu, from the player and the world:
+;; `:pingu.go [act]`. A persistent ability is kept in the pingu, and
+;; announced to it (`:pingu.ability [act]`); an action that it can take
+;; now is returned.
+task Go (p, g, me) {
     loop {
         val e = await :pingu.go -> filter \{ can(p, it.act) }
         match ACTION_MODE@(e.act) {
@@ -124,6 +125,7 @@ task Go (p, g) {
             :fall => do {
                 set p.fall = e.act
                 trace(g, p, to.stringf("+%s", e.act))
+                emit @me :pingu.ability [act=e.act]
             }
             else  => return e.act
         }
@@ -159,7 +161,7 @@ task Pingu (g, x, y, dir, owner) {
                 await ACTIONS@act(p, g, prev)
             } with {
                 ;; the orders of the player, if the action allows them
-                await Go(p, g)
+                await Go(p, g, task)
             } with {
                 ;; the orders of the world (exits, traps), whatever the
                 ;; action is, as the original
