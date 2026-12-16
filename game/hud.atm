@@ -73,7 +73,8 @@ task ActionButton (g, i, act, n) {
 task ActionKeys (g, acts) {
     val n = #acts
     loop {
-        val c = eng.key(await :key.dn)      ;; the keys 0 to 9: '0' to '9'
+        val e = await :key.dn
+        val c = eng.key(e)      ;; the keys 0 to 9: '0' to '9'
         if (c ?? :number) && (c >= '0') && (c <= '9') {
             val i = if c == '0' => 9 => c - '1'
             if i < n {
@@ -177,7 +178,7 @@ task Armageddon (g) {
     }
     spawn eng.Sprite("core/buttons/armageddon_anim", pos) <- &[anchor=:center]
     emit @:parent :game.armageddon
-    await(false)
+    await false
 }
 
 ;; Fast forward: on while the button is pressed.
@@ -200,7 +201,7 @@ task FastForward (g) {
         }
     }
     spawn eng.Sprite("core/buttons/fast_forward", pos) <- &[anchor=:center]
-    await(false)
+    await false
 }
 
 ;; Pause: shows the state of the pause, and toggles it on click.
@@ -223,7 +224,7 @@ task Pause (g) {
         }
     }
     spawn eng.Sprite("core/buttons/pause", pos) <- &[anchor=:center]
-    await(false)
+    await false
 }
 
 [ActionButton=ActionButton, ActionKeys=ActionKeys, Counters=Counters, Time=Time, SmallMap=SmallMap, Armageddon=Armageddon, FastForward=FastForward, Pause=Pause]

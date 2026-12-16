@@ -168,7 +168,7 @@ task FakeExit (g, o) {
         pin s = spawn eng.Sprite("traps/fake_exit", pos)
             <- &[world=true, loop=false]
         par :any {
-            await(s)
+            await s
         } with {
             await :sprite.frame -> filter \{ it.n == 4 }
             loop t in g.pingus {
@@ -176,7 +176,7 @@ task FakeExit (g, o) {
                     emit @t :pingu.set [act=:splashed]
                 }
             }
-            await(false)
+            await false
         }
     }
 }
@@ -339,7 +339,7 @@ task SwitchDoorSwitch (g, o) {
     spawn eng.Sprite("worldobjs/switchdoor_switch", pos) <- &[world=true]
     await :tock -> filter \{ zones.zone_any(g, pos, 0, 0, 15, 40) }
     emit @:parent :door.open [id=o.target_id]
-    await(false)
+    await false
 }
 
 ;; SwitchDoor: a door of solid ground, which goes up when opened, and
@@ -378,7 +378,7 @@ task SwitchDoor (g, o) {
             col(pg.GP.nothing)
         }
     }
-    await(false)
+    await false
 }
 
 [SolidColorBackground=SolidColorBackground, StarfieldBackground=StarfieldBackground, SnowFlake=SnowFlake, SnowGenerator=SnowGenerator, RainDrop=RainDrop, RainGenerator=RainGenerator, FakeExit=FakeExit, Hammer=Hammer, Teleporter=Teleporter, TeleporterTarget=TeleporterTarget, IceBlock=IceBlock, ConveyorBelt=ConveyorBelt, SwitchDoorSwitch=SwitchDoorSwitch, SwitchDoor=SwitchDoor]

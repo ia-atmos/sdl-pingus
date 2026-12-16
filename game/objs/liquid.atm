@@ -18,7 +18,7 @@ task Liquid (g, o) {
         spawn @ss eng.Sprite(o.surface.image, [x=pos.x + (i*fw), y=pos.y])
             <- &[world=true]
     }
-    await(false)
+    await false
 }
 
 [Liquid=Liquid]

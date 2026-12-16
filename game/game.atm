@@ -279,7 +279,7 @@ task Game (path, orders) {
         await :tick -> filter \{ c.alive == 0 }
     } with {
         if g.limit < 0 {
-            await(false)
+            await false
         }
         await :tick -> filter \{ g.time >= g.limit }
     } with {

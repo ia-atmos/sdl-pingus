@@ -15,7 +15,7 @@ task Bomber (p, g) {
     ;; pingu dies at the end of the animation
     pin s = spawn eng.Sprite(body.pspr(p, "bomber/left"), p, body.PSPR1)
     par :any {
-        await(s)
+        await s
         :deceased
     } with {
         ;; it moves, and may drown or splash
@@ -32,7 +32,7 @@ task Bomber (p, g) {
     } with {
         await :sprite.frame -> filter \{ it.n == 10 }
         eng.sound("plop", 0.5)
-        await(false)
+        await false
     } with {
         await :sprite.frame -> filter \{ it.n == 13 }
         loop in 50 {
@@ -43,7 +43,7 @@ task Bomber (p, g) {
         val w, h = sdl.size(col)
         ground.ground_remove(gfx, col, body.trunc(p.x) - (w//2), body.trunc(p.y) - (w//2) - 16)
         spawn eng.Sprite(body.pspr(p, "explo"), p, body.PSPR1)
-        await(false)
+        await false
     }
 }
 

@@ -6,7 +6,7 @@ val body = import "../body.atm"
 
 task Smashed (p, g) {
     await eng.Sprite(body.pspr(p, "splat"), p, body.PSPR1)
-    await(false)
+    await false
 }
 
 [Smashed=Smashed]

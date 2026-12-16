@@ -214,7 +214,7 @@ task Sprite (name, pos, o) {
 
     par :any {
         if opt.still || (delay == 0) || ((n == 1) && loops) {
-            await(false)
+            await false
         } else {
             if opt.world {
                 loop on :tick {

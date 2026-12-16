@@ -81,7 +81,8 @@ task Result (r) {
 ;; and again while the player retries. Returns the last result, or nil.
 task Play (path) {
     pin lvl = level.level_load(path)
-    if await start.Start(lvl) {
+    val go = await start.Start(lvl)
+    if go {
         loop {
             val r = await game.Game(path)
             common.level_store(path, r)

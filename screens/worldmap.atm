@@ -135,7 +135,8 @@ task WmPingu (wm, at) {
         val goal = par :any {
             await eng.Sprite("core/worldmap/pingus_standing", pos, &[cam=true, anchor=:bottom_center])
         } with {
-            (await :wm.click).node
+            val e = await :wm.click
+            e.node
         }
         if goal == cur {
             return wm.nodes@cur

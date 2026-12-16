@@ -122,7 +122,7 @@ spawn {
         defer {
             print("frames: " ++ to.string(sdl.frame()))
         }
-        await(false)
+        await false
     }
 }
 

@@ -24,11 +24,11 @@ task Guillotine (g, o) {
                                        "traps/guillotinekill/right"
         pin s = spawn eng.Sprite(name, pos) <- &[world=true]
         par :any {
-            await(s)
+            await s
         } with {
             await :sprite.frame -> filter \{ it.n == 7 }
             eng.sound("splash", 0.5)
-            await(false)
+            await false
         }
     }
 }
