@@ -9,15 +9,14 @@ task Slider (p, g) {
     spawn eng.Sprite(body.pspr(p, "slider"), p, body.PSPR)
     var speed = (10.0)
     loop on :tick {
-        var i = 0
-        loop {
-            while (i < speed) && (body.rel(p, 1, 0) == pg.GP.nothing)
+        ;; a step per unit of speed, the last one for its fraction
+        loop in math.ceil(speed) {
+            while body.rel(p, 1, 0) == pg.GP.nothing
             set p.x += p.dir
             if body.rel(p, 0, -1) == pg.GP.nothing {
                 set p.vx = body.vel(p.vx + (math.min(speed, 5) * p.dir))
                 return :faller
             }
-            set i += 1
         }
         set speed = (speed - (7 * 0.025))
         if speed < 1 {
