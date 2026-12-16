@@ -119,3 +119,37 @@ What remains mutable in Atmos is data, each one listed with the reason:
   (inside the sprite), the thickness of an ice block, the height of a
   door, the letters shown of a story: data that is drawn.
 - `late` of the clock: the time not yet given to the world.
+
+## Review against PORTS.md (2026-12-16)
+
+The rule of the author (lang `.claude/plans/PORTS.md`): "State variables
+must go!!! Question the ones that remain. Ask. But do not leave them
+there." Every `var`, every field set at run time and every C static of
+the port was read again.
+
+Removed in this review:
+
+| Where | Variable | Class | Now | Commit |
+|-------|----------|-------|-----|--------|
+| `screens/options.atm` | `odd`, the fps text alternates each frame | control | two `await :draw` in sequence | `8f80428` |
+| `game/game.atm` | `late`, the time not yet given to the world, read by `while late >= 20000` | period | `loop on 20ms`: the timer keeps the remainder; fast forward is the number of ticks per period | `346ce45` |
+| `screens/worldmap.atm` | `me.at`, `nil` while the pingu walks, read by the view to decide what a click does; the event `:wm.go` | control | the pingu takes the clicks itself: standing, a click on its dot ends it with that dot, another sets out; walking, a click changes the target | `8105ac2` |
+| `game/pingu/actions/slider.atm` | `i`, the steps of a tick | period | `loop in math.ceil(speed)` | `febc89a` |
+
+Left, each with what would remove it (put to the author one at a time,
+in `.claude/plans/TODO.md`):
+
+| Where | Variable | Read by | What would remove it |
+|-------|----------|---------|----------------------|
+| `game/pingu/pingu.atm` | `p.act`, the current action, published | the traps and the exit (`q.act != :splashed`), the armageddon and the orders (`pingu.can`), the playfield (the cursor and the label) | collisions as events: a broad phase per tick emits to each pingu in a zone, and the action that runs decides; `pingu.can` as a question the pingu answers. The labels of the playfield still need it as data |
+| `game/game.atm` | the counters `released`, `alive` (data, drawn), polled at each tick for the end of the level | `await :tick -> filter` | an event when the last pingu leaves; the entrances end when all are out. The end must stay on the same tick |
+| `engine/engine.atm` | `MOUSE.moved`, the mouse moved once since the start | the scroll at the borders | the scroll starts at the first motion of the mouse in each level (a change: today a motion in a menu is enough) |
+| `engine/engine.atm` | `MUSIC.name`, the music that plays | `eng.music`, to let the same music go on | a music task that lives over the screens, awaited by name |
+| `engine/pingus.h` | `dirty` per tile, `serial` and `small_serial` of the map | the redraw of the tiles and of the small map | events from the ground to the drawing; this is C for hot pixel loops |
+
+Kept as data (no `if` decides on them, or they are what is drawn):
+`ff.n` of the clock and `speed.k` of the worldmap (multipliers), the
+target `dst.node` of the walking pingu, `g.next` (the selected button,
+drawn), `p.wall`, `p.fall` and `p.bricks` (abilities and bricks, as the
+original), the letters `shown` of a story, the caches of images, sounds
+and fonts.
