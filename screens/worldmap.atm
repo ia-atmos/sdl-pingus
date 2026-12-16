@@ -109,11 +109,12 @@ func wm_cam (wm, x, y) {
         math.max(0, math.min(wm.head.height - pg.H, py - (pg.H//2)))
 }
 
-;; The pingu of the worldmap: walks to the target of the player, one
+;; The pingu of the worldmap: walks to the dots the player clicks, one
 ;; edge at a time, at 100 pixels per second, 4 times as fast while
-;; fast forward (F or Space) is held, as the original.
-task WmPingu (wm, me) {
-    pin pos = [x=wm.nodes@(me.at).x, y=wm.nodes@(me.at).y, dir=0]
+;; fast forward (F or Space) is held, as the original. A click on the
+;; dot where it stands ends it, with that dot.
+task WmPingu (wm, at) {
+    pin pos = [x=wm.nodes@at.x, y=wm.nodes@at.y, dir=0]
     pin speed = [k=1]
     spawn {
         loop {
@@ -128,39 +129,49 @@ task WmPingu (wm, me) {
             wm_cam(wm, pos.x, pos.y)
         }
     }
-    var cur = me.at
+    var cur = at
     loop {
         ;; standing
-        watching :wm.go {
+        val goal = par :any {
             await eng.Sprite("core/worldmap/pingus_standing", pos, &[cam=true, anchor=:bottom_center])
+        } with {
+            (await :wm.click).node
         }
-        ;; walking to the target, which may change on the way
-        loop {
-            pin path = wm_path(wm, cur, me.goal)
-            while path && (#path > 1)
-            set me.at = nil
-            val nxt = path@1
-            pin pts = [[x=pos.x, y=pos.y]] ++ wm.nodes@cur.next@nxt ++
-                      [[x=wm.nodes@nxt.x, y=wm.nodes@nxt.y]]
-            loop i in #pts - 1 {
-                val a, b = pts@i, pts@(i+1)
-                val len = math.max(1, math.sqrt(((b.x-a.x)*(b.x-a.x)) + ((b.y-a.y)*(b.y-a.y))))
-                set pos.dir = if b.x < a.x => -1 => 1
-                par :any {
-                    await eng.Sprite("core/worldmap/pingus", pos, &[cam=true, turn=true, anchor=:bottom_center])
-                } with {
-                    var t = 0.0
-                    loop us on :clock {
-                        set t = math.min(len, t + ((us / 1000000) * 100 * speed.k))
-                        set pos.x = a.x + (((b.x - a.x) * t) / len)
-                        set pos.y = a.y + (((b.y - a.y) * t) / len)
-                        until t >= len
+        if goal == cur {
+            return wm.nodes@cur
+        }
+        ;; walking to the target, which a click on the way changes
+        pin dst = [node=goal]
+        par :any {
+            loop e on :wm.click {
+                set dst.node = e.node
+            }
+        } with {
+            loop {
+                pin path = wm_path(wm, cur, dst.node)
+                while path && (#path > 1)
+                val nxt = path@1
+                pin pts = [[x=pos.x, y=pos.y]] ++ wm.nodes@cur.next@nxt ++
+                          [[x=wm.nodes@nxt.x, y=wm.nodes@nxt.y]]
+                loop i in #pts - 1 {
+                    val a, b = pts@i, pts@(i+1)
+                    val len = math.max(1, math.sqrt(((b.x-a.x)*(b.x-a.x)) + ((b.y-a.y)*(b.y-a.y))))
+                    set pos.dir = if b.x < a.x => -1 => 1
+                    par :any {
+                        await eng.Sprite("core/worldmap/pingus", pos, &[cam=true, turn=true, anchor=:bottom_center])
+                    } with {
+                        var t = 0.0
+                        loop us on :clock {
+                            set t = math.min(len, t + ((us / 1000000) * 100 * speed.k))
+                            set pos.x = a.x + (((b.x - a.x) * t) / len)
+                            set pos.y = a.y + (((b.y - a.y) * t) / len)
+                            until t >= len
+                        }
                     }
                 }
+                set cur = nxt
             }
-            set cur = nxt
         }
-        set me.at = cur
         set common.SAVE.worldmaps@(wm.head.short_name) = cur
         common.save()
     }
@@ -217,8 +228,7 @@ task WmDot (wm, n, v) {
 
 ;; WmView(wm): the worldmap, until the player chooses something.
 task WmView (wm) {
-    pin me = [at = common.SAVE.worldmaps@(wm.head.short_name) || wm.head.default_node, goal=nil]
-    set me.goal = me.at
+    val at = common.SAVE.worldmaps@(wm.head.short_name) || wm.head.default_node
     pin ims = tasks()
     loop _, o in wm.objects {
         if o.surface {
@@ -230,7 +240,7 @@ task WmView (wm) {
     loop k, n in wm.nodes {
         spawn @dots WmDot(wm, n, task)
     }
-    spawn WmPingu(wm, me)
+    pin me = spawn WmPingu(wm, at)
     spawn {
         ;; the border of a worldmap smaller than the screen, as the original
         val bw = math.max(0, (pg.W - wm.head.width) // 2)
@@ -264,14 +274,7 @@ task WmView (wm) {
         await common.Key(:Escape)
         nil
     } with {
-        loop {
-            val e = await :wm.click
-            if e.node == me.at {
-                break wm.nodes@(e.node)
-            }
-            set me.goal = e.node
-            emit :wm.go
-        }
+        await me
     }
 }
 
