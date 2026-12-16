@@ -5,8 +5,6 @@ val pg = import "../../../engine/gfx.atm"
 val eng = import "../../../engine/engine.atm"
 val body = import "../body.atm"
 
-val WALKER_MAX_STEPS = 5   ;; max nr. of pixels that a pingu walks up/down
-
 task Walker (p, g) {
     set p.vx = 0.0
     set p.vy = 0.0
@@ -86,4 +84,4 @@ task Walker (p, g) {
     }
 }
 
-[WALKER_MAX_STEPS=WALKER_MAX_STEPS, Walker=Walker]
+[Walker=Walker]

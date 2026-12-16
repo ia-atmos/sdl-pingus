@@ -200,12 +200,10 @@ task WmDot (wm, n, v) {
                 await :mouse.motion -> filter \{ over(it.x, it.y) }
                 watching :mouse.motion -> filter \{ !over(it.x, it.y) } {
                     par {
-                        if !n.story && open {
-                            await eng.Sprite(img ++ "_hl", pos, &[cam=true, anchor=:center])
-                        } else {
-                            if n.story {
-                                await eng.Sprite("core/worldmap/story_dot_highlight", pos, &[cam=true, anchor=:center])
-                            }
+                        ifs {
+                            !n.story && open => await eng.Sprite(img ++ "_hl", pos, &[cam=true, anchor=:center])
+                            n.story => await eng.Sprite("core/worldmap/story_dot_highlight", pos, &[cam=true, anchor=:center])
+                            else => nil
                         }
                     } with {
                         loop on :draw {
@@ -213,7 +211,7 @@ task WmDot (wm, n, v) {
                         }
                     } with {
                         loop {
-                            val e = await :mouse.button.dn -> filter \{ it.button == :left }
+                            await :mouse.button.dn -> filter \{ it.button == :left }
                             if open && ok {
                                 emit @v :wm.click [node=n.name]
                             } else {
@@ -238,7 +236,7 @@ task WmView (wm) {
         }
     }
     pin dots = tasks()
-    loop k, n in wm.nodes {
+    loop _, n in wm.nodes {
         spawn @dots WmDot(wm, n, task)
     }
     pin me = spawn WmPingu(wm, at)
