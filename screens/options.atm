@@ -196,7 +196,7 @@ task Overlay () {
         loop {
             if eng.OPTIONS.fps {
                 watching :options {
-                    var n, s, odd = 0, "", false
+                    var n, s = 0, ""
                     par {
                         loop {
                             await 1s
@@ -206,10 +206,13 @@ task Overlay () {
                     } with {
                         ;; alternates each frame, as the original, so that
                         ;; a frame still on the screen shows
-                        loop on :draw {
+                        loop {
+                            await :draw
                             set n += 1
-                            set odd = !odd
-                            eng.text(eng.FONT.pingus_small, if odd => s => "+ " ++ s ++ " +", pg.W // 2, 35, :center)
+                            eng.text(eng.FONT.pingus_small, s, pg.W // 2, 35, :center)
+                            await :draw
+                            set n += 1
+                            eng.text(eng.FONT.pingus_small, "+ " ++ s ++ " +", pg.W // 2, 35, :center)
                         }
                     }
                 }
