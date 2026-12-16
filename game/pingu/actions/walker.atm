@@ -32,7 +32,7 @@ task Walker (p, g) {
             ;; 1) The ground under the pingu may have gone (a digger, a
             ;; bomber): it looks for ground a few pixels below, or falls.
             if body.rel(p, 0, -1) == pg.GP.nothing {
-                val i = loop _, d in [-2, -3, -4] {
+                val i = loop _, d in &[-2, -3, -4] {
                     until body.rel(p, 0, d) != pg.GP.nothing, d
                 }
                 if i {
@@ -48,7 +48,7 @@ task Walker (p, g) {
                 set p.y -= 1
             } else {
                 ;; 3) Up or down hill: the highest free step ahead.
-                val step = loop _, y in [5,4,3,2,1,0,-1,-2,-3,-4,-5] {
+                val step = loop _, y in &[5,4,3,2,1,0,-1,-2,-3,-4,-5] {
                     val px = body.rel(p, 1, y)
                     until ((px == pg.GP.nothing) || (px == pg.GP.bridge)) &&
                           (body.rel(p, 1, y-1) != pg.GP.nothing), y

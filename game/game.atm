@@ -248,7 +248,7 @@ task Game (path, orders) {
         }
     }
     spawn {
-        loop on :key.up -> filter \{ is.in(eng.key(it), ['f', :Space]) } {
+        loop on :key.up -> filter \{ is.in(eng.key(it), &['f', :Space]) } {
             emit :game.ff.off
         }
     }

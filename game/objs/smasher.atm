@@ -18,7 +18,7 @@ func smasher_any (g, pos) {
 task Smasher (g, o) {
     pin pos = [x=o.position@0, y=o.position@1]
     ground.ground_put(eng.res_surface("traps/smasher_cmap"), pos.x, pos.y, pg.GP.solid)
-    pin one = [world=true, speed=33, loop=false]
+    pin one = &[world=true, speed=33, loop=false]
     loop {
         ;; still, until a pingu walks under it
         par :any {
@@ -42,7 +42,7 @@ task Smasher (g, o) {
         }
 
         ;; up
-        await eng.Sprite("traps/smasher", pos, one ++ [back=true])
+        await eng.Sprite("traps/smasher", pos, &[world=true, speed=33, loop=false, back=true])
     }
 }
 

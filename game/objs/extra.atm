@@ -184,7 +184,7 @@ task FakeExit (g, o) {
 ;; Hammer: swings down and up, forever, and smashes the pingus under it.
 task Hammer (g, o) {
     pin pos = [x=o.position@0, y=o.position@1]
-    pin one = [world=true, speed=33, loop=false]
+    pin one = &[world=true, speed=33, loop=false]
     ;; down, one frame per tick, it splashes, and goes up
     loop {
         await eng.Sprite("traps/hammer", pos, one)
@@ -194,7 +194,7 @@ task Hammer (g, o) {
                 emit @t :pingu.set [act=:splashed]
             }
         }
-        await eng.Sprite("traps/hammer", pos, one ++ [back=true])
+        await eng.Sprite("traps/hammer", pos, &[world=true, speed=33, loop=false, back=true])
     }
 }
 
@@ -268,8 +268,8 @@ task IceBlock (g, o) {
     spawn {
         val d = eng.res_desc("worldobjs/iceblock")
         val n = d.array@0 * d.array@1
+        pin k = eng.look(d, nil)
         loop on :draw {
-            pin k = eng.look(d, nil)
             val f = body.trunc((1.0 - ice.thick) * (n - 1))
             sdl.part(k.img, k.fw * f, 0, k.fw, k.fh, pos.x - eng.CAM.x, pos.y - eng.CAM.y)
         }

@@ -102,7 +102,7 @@ task Playfield (g) {
     } with {
         ;; scrolling: the arrow keys, while pressed
         loop {
-            val e = await :key.dn -> filter \{ is.in(eng.key(it), [:Arrow.Left, :Arrow.Right, :Arrow.Up, :Arrow.Down]) }
+            val e = await :key.dn -> filter \{ is.in(eng.key(it), &[:Arrow.Left, :Arrow.Right, :Arrow.Up, :Arrow.Down]) }
             val dx, dy = match e.key {
                 :Arrow.Left     => (-1, 0)
                 :Arrow.Right    => (1, 0)

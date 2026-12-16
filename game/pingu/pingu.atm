@@ -46,7 +46,7 @@ pin ACTION_UNCATCHABLE = &[ drown=true, laserkill=true, smashed=true, splashed=t
 ;; `CHANGE_ALLOWED` of the Céu rewrite was stricter).
 func allowed (a, b) {
     ifs {
-        is.in(a, [:bomber, :splashed]) => false
+        is.in(a, &[:bomber, :splashed]) => false
         a == :faller  => is.in(b) <- &[:floater, :climber, :bomber]
         a == :floater => b == :bomber
         a == :climber => is.in(b) <- &[:floater, :bomber, :jumper]
