@@ -64,7 +64,7 @@ references in the history; the open ones are numbered here.
 | #44 | `MOUSE.moved`: the scroll at the borders waits for a first motion of the mouse | to put to the author |
 | #45 | `MUSIC.name`: the same music goes on from screen to screen | to put to the author |
 | #46 | C of the map: `dirty` per tile, `serial`, `small_serial` | to put to the author |
-| #47 | PORTS.md, section 6: each piece of C names its class in a comment, and the port keeps the count by class (`engine/pingus.h`, `engine/gfx.atm`; `doc/loc.md` has only the total) | open, by the session |
+| #47 | PORTS.md, section 6: each piece of C names its class in a comment, and the port keeps the count by class (`engine/pingus.h`, `engine/gfx.atm`; `doc/loc.md` has only the total) | done: classes in `engine/pingus.h`, count in `doc/loc.md` |
 | #48 | PORTS.md, section 7: collisions as one broad phase per tick that emits to each task; the traps, the exits and the blockers scan `g.pingus` at each tick | open; with #42 |
 | #49 | PORTS.md, section 10: measures missing in `doc/bench.md`: the mechanisms (`await`, `par`, `watching`, pools, `emit`, `defer`) against the state machines and callbacks of the original; the defects of the original made impossible; the CPU of the game logic alone (#17) | open, by the session |
 | #50 | PORTS.md, section 8: threads not evaluated; the original has no heavy computation per frame, to measure before saying so | open, by the session |

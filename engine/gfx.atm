@@ -26,6 +26,8 @@
 
 import os, to
 
+;; The C of the game (classes in `engine/pingus.h`); the natives below
+;; are bindings to it.
 ```:prelude.c
 #include "engine/pingus.h"
 ```

@@ -12,6 +12,14 @@
 //     ground map (its image), with put and remove through masks;
 //   - the small map.
 //
+// The class of each part (lang `261213-c-survey.md`, PORTS.md section 6):
+//   - images: drawing the environment does not offer (pixel access to
+//     crop, rotate and flip a surface);
+//   - fonts: drawing the environment does not offer (a glyph is a part
+//     of an image); could be Atmos over `sdl.draw_ex` (TODO #30);
+//   - ground, its drawing and the small map: performance of hot pixel
+//     loops (a type per pixel, put and removed through masks).
+//
 // The window, the loop of frames, the events, the shapes, the sounds,
 // and the test mode are of the environment.
 
@@ -33,6 +41,7 @@ static int pg_int (AVal v) {
 
 ///////////////////////////////////////////////////////////////////////////////
 // IMAGES
+// (class: drawing the environment does not offer)
 ///////////////////////////////////////////////////////////////////////////////
 
 // The modifiers of the data files, as numbers:
@@ -141,6 +150,7 @@ static void pg_img_part (AVal v, int sx, int sy, int sw, int sh, int dx, int dy,
 
 ///////////////////////////////////////////////////////////////////////////////
 // FONTS
+// (class: drawing the environment does not offer)
 ///////////////////////////////////////////////////////////////////////////////
 
 typedef struct {
@@ -277,6 +287,7 @@ static void pg_font_draw (int fi, const char* s, int x, int y, int origin, int a
 
 ///////////////////////////////////////////////////////////////////////////////
 // GROUND: the collision map and the ground map of the level
+// (class: performance of hot pixel loops)
 ///////////////////////////////////////////////////////////////////////////////
 
 enum {

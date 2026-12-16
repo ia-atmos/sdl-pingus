@@ -26,6 +26,17 @@ called (display, fonts, sounds, collision and ground maps):
 | `engine/pingus.h` | 727 |
 | C++ called by the Céu code (`src/`, see the plan) | 22106 |
 
+The C left, by class (lang `261213-c-survey.md`; lines of code, with no
+comments or blank lines, at `0bc6632`):
+
+| Class | Where | Lines |
+|-------|-------|-------|
+| Drawing the environment does not offer | `engine/pingus.h`: images (crops, rotations, flips) | 90 |
+| Drawing the environment does not offer | `engine/pingus.h`: bitmap fonts (could be Atmos, TODO #30) | 118 |
+| Performance of hot pixel loops | `engine/pingus.h`: the ground, its drawing, the small map | 236 |
+| Bindings (the door to the C above) | `engine/pingus.h`: includes and helpers; `engine/gfx.atm`: the prelude and 14 natives of one line | 13 + 17 |
+| Total | | 474 |
+
 The data converter (`tools/convert.py`, Python) has 380 lines, and
 replaces the s-expression reader (936 lines of C++) and the readers of
 each kind of file.
