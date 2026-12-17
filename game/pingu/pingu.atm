@@ -172,17 +172,9 @@ task Pingu (g, x, y, dir, owner) {
             set act, prev = nxt, act
         }
     }
-    ;; the forced action, drown or splashed, ends in death
-    val st = if is.in(end) <- &[:drown, :splashed] {
-        set p.act = end
-        trace(g, p, end)
-        await ACTIONS@end(p, g)
-    } else {
-        end
-    }
-    trace(g, p, st)
-    pingu_out(g, st)
-    st
+    trace(g, p, end)
+    pingu_out(g, end)
+    end
 }
 
 [ACTIONS=ACTIONS, ACTIONS_PLAYER=ACTIONS_PLAYER, ACTION_MODE=ACTION_MODE, ACTION_UNCATCHABLE=ACTION_UNCATCHABLE, allowed=allowed, can=can, TRACE=TRACE, trace=trace, pingu_in=pingu_in, pingu_out=pingu_out, Danger=Danger, Go=Go, Pingu=Pingu]

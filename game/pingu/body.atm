@@ -98,16 +98,6 @@ func vel (v) {
     v -> math.clamp(-PINGU.terminal, PINGU.terminal)
 }
 
-;; Mover(p): moves the pingu at each tick, and signals each collision
-;; to its parent task with `:collided`.
-task Mover (p) {
-    loop on :tick {
-        if move_(p) {
-            emit @:parent :collided
-        }
-    }
-}
-
 ;; Ticks(n): awaits `n` ticks of the world.
 task Ticks (n) {
     loop in n {
@@ -115,4 +105,4 @@ task Ticks (n) {
     }
 }
 
-[PINGU=PINGU, rel=rel, head=head, turn=turn, trunc=trunc, pspr=pspr, PSPR=PSPR, PSPR1=PSPR1, collides=collides, move=move_, vel=vel, Mover=Mover, Ticks=Ticks]
+[PINGU=PINGU, rel=rel, head=head, turn=turn, trunc=trunc, pspr=pspr, PSPR=PSPR, PSPR1=PSPR1, collides=collides, move=move_, vel=vel, Ticks=Ticks]
