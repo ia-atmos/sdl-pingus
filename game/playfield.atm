@@ -44,9 +44,8 @@ task Playfield (g) {
         loop e on :mouse.button.dn -> filter \{ (it.button == :left) && !on_hud(g, it.x, it.y) } {
             val t = pingu_at(g, e.x, e.y)
             val act = g.next
-            if t && act && pingu.can(t.pub, act) && ((g.actions@act || 0) > 0) {
+            if t && act && ((g.actions@act || 0) > 0) && pingu.order(t, act) {
                 set g.actions@act -= 1
-                emit @t :pingu.go [act=act]
             }
         }
     } with {

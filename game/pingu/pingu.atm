@@ -4,15 +4,20 @@
 ;; the tag of the next action: `await Walker(p)` is `:faller` when the
 ;; ground ends. No action enum is stored for control: the action that
 ;; runs is the position in the loop. The tag of the current action is
-;; published in `p.act`, only for the observers (the playfield, the
-;; traps, armageddon), which cannot see the position of the code.
+;; published in `p.act` only for the playfield, which draws its name.
+;; The others ask the pingu, which answers from its loop:
+;;
+;;      order(t, act)   the player gives `act` (`:pingu.go`), if the
+;;                      action allows it; true if taken
+;;      would(t, act)   whether an order of the world (`:pingu.set`)
+;;                      would change the pingu: it is not in `act`
 ;;
 ;; The data of a pingu is its `pub`, a table shared with its actions:
 ;;
 ;;      x, y        position of its feet, in the level
 ;;      dir         -1 (left) or 1 (right)
 ;;      vx, vy      velocity
-;;      act         the current action, for observers
+;;      act         the current action, for the playfield
 ;;      wall, fall  the persistent abilities: `:climber`, `:floater`
 ;;      owner       the player, for the names of the sprites
 ;;
@@ -54,13 +59,31 @@ func allowed (a, b) {
     }
 }
 
-;; Whether the action `b` would do something to the pingu `p` now.
-func can (p, b) {
+;; Whether the action `b` would do something to the pingu `p`, in the
+;; action `a`.
+func can (p, a, b) {
     match ACTION_MODE@b {
         :wall => p.wall != b
         :fall => p.fall != b
-        else  => (b != p.act) && allowed(p.act, b)
+        else  => (b != a) && allowed(a, b)
     }
+}
+
+;; The player gives the action `act` to the pingu of the task `t`: true
+;; if it takes it (`Go` answers).
+func order (t, act) {
+    val e = :pingu.go [act=act, ok=false]
+    emit @t (e)
+    e.ok
+}
+
+;; Whether an order `act` of the world would change the pingu of the
+;; task `t`: it is not in that action already (its loop answers). The
+;; traps ask it before they trigger, as the original.
+func would (t, act) {
+    val e = :pingu.would [act=act, ok=false]
+    emit @t (e)
+    e.ok
 }
 
 ;;; PINGU ;;;
@@ -110,13 +133,14 @@ task Danger (p) {
     :deceased
 }
 
-;; Go(p, g, me): the orders to the pingu, from the player and the world:
-;; `:pingu.go [act]`. A persistent ability is kept in the pingu, and
-;; announced to it (`:pingu.ability [act]`); an action that it can take
-;; now is returned.
-task Go (p, g, me) {
+;; Go(p, g, me, act): the orders of the player to the pingu in the action
+;; `act`: `:pingu.go [act, ok]`, answered in `ok`. A persistent ability
+;; is kept in the pingu, and announced to it (`:pingu.ability [act]`);
+;; an action that it can take now is returned.
+task Go (p, g, me, act) {
     loop {
-        val e = await :pingu.go -> filter \{ can(p, it.act) }
+        val e = await :pingu.go -> filter \{ can(p, act, it.act) }
+        set e.ok = true
         match ACTION_MODE@(e.act) {
             :wall => do {
                 set p.wall = e.act
@@ -161,12 +185,17 @@ task Pingu (g, x, y, dir, owner) {
                 await ACTIONS@act(p, g, prev)
             } with {
                 ;; the orders of the player, if the action allows them
-                await Go(p, g, task)
+                await Go(p, g, task, act)
             } with {
                 ;; the orders of the world (exits, traps), whatever the
-                ;; action is, as the original
-                val e = await :pingu.set
+                ;; action is, but the action itself, as the original
+                val e = await :pingu.set -> filter \{ it.act != act }
                 e.act
+            } with {
+                ;; the questions of the world: would it change the action
+                loop e on :pingu.would {
+                    set e.ok = (e.act != act)
+                }
             }
             until (nxt == :deceased) || (nxt == :exited), nxt
             set act, prev = nxt, act
@@ -177,4 +206,4 @@ task Pingu (g, x, y, dir, owner) {
     end
 }
 
-[ACTIONS=ACTIONS, ACTIONS_PLAYER=ACTIONS_PLAYER, ACTION_MODE=ACTION_MODE, ACTION_UNCATCHABLE=ACTION_UNCATCHABLE, allowed=allowed, can=can, TRACE=TRACE, trace=trace, pingu_in=pingu_in, pingu_out=pingu_out, Danger=Danger, Go=Go, Pingu=Pingu]
+[ACTIONS=ACTIONS, ACTIONS_PLAYER=ACTIONS_PLAYER, ACTION_MODE=ACTION_MODE, ACTION_UNCATCHABLE=ACTION_UNCATCHABLE, allowed=allowed, can=can, order=order, would=would, TRACE=TRACE, trace=trace, pingu_in=pingu_in, pingu_out=pingu_out, Danger=Danger, Go=Go, Pingu=Pingu]

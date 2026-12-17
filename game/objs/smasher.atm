@@ -5,6 +5,7 @@ val pg = import "../../engine/gfx.atm"
 val eng = import "../../engine/engine.atm"
 val ground = import "../ground.atm"
 val particles = import "../pingu/particles.atm"
+val pingu = import "../pingu/pingu.atm"
 
 func smasher_trigger (pos, q) {
     ((q.dir == -1) && (q.x > pos.x+65)  && (q.x < pos.x+85)) ||
@@ -12,7 +13,7 @@ func smasher_trigger (pos, q) {
 }
 
 func smasher_any (g, pos) {
-    (g.pingus -> iter.v -> any \{ smasher_trigger(pos, it.pub) && (it.pub.act != :splashed) } -> run)
+    (g.pingus -> iter.v -> any \{ smasher_trigger(pos, it.pub) && pingu.would(it, :splashed) } -> run)
 }
 
 task Smasher (g, o) {
