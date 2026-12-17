@@ -104,5 +104,19 @@ Occurrences in the Atmos of the game (`engine/`, `game/`, `screens/`,
 
 The state machines and callbacks they replace are counted per unit in
 `doc/state.md`: 46 variables of control in the C++ units of the study,
-none in Atmos; the ones left are listed there with what would remove
-them.
+none in Atmos; after the review of 2026-12-16 none is left (the cache
+of the drawing in C is kept as such, #46).
+
+## Defects of the original made impossible
+
+Checks that the original must repeat by hand, where one missing is a
+defect, and that the port cannot miss, because there is nothing to
+check (`Pingus/pingus` at `ffe3851`, `src/pingus/`):
+
+| The original | Where | In the port |
+|--------------|-------|-------------|
+| An order to a pingu that died must be refused: `if (status == PS_DEAD)` | `Pingu::request_set_action` | the pingu that leaves is a task that ended: no `emit` reaches it, and the pool no longer holds it |
+| Each trap guards its action, `pingu.get_action() != ActionName::SPLASHED` before `set_action`, in 6 places (exit, smasher twice, fake exit, hammer, laser); one that forgets it restarts the action at each tick | `ecs/traps.cpp`, `ecs/objects.cpp` | one filter in the pingu, `await :pingu.set -> filter \{ it.act != act }`: a new trap cannot forget it |
+| The phases of a trap are flags and counters reset in the right branch: `smasher.smashing`, `downwards`, `count`; `laser.killing`; `guillotine.killing`; `fake_exit.smashing`; a flag left set blocks the trap | `ecs/traps.cpp` | the phases are a sequence of `await`s in a loop (idle, down, up): the next iteration is the reset |
+| The armageddon walks the pingus with an index, `armageddon_count`, skipped over the dead ones | `World::update` | a loop over the pool, which holds only the living pingus |
+| The end of the level compares counters after each update | `GoalManager::is_finished`, from `GameSession::update_server` | the last pingu that leaves emits; the counters are only drawn |
