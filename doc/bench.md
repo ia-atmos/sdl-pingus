@@ -83,3 +83,26 @@ in the tasks.
   one frame that did not loop waited forever), and the cost grew with
   the time. With the fix, a rainy level in fast forward takes 11 ms per
   frame, constant.
+
+## Mechanisms
+
+Occurrences in the Atmos of the game (`engine/`, `game/`, `screens/`,
+`main.atm`, no comments), at `63ba506` (PORTS.md section 10):
+
+| Mechanism | Count |
+|-----------|-------|
+| `await` | 206 |
+| `loop on` (an await in a loop) | 68 |
+| `watching` | 32 |
+| `par :any` | 34 |
+| `par` | 12 |
+| `spawn` | 151 |
+| pools (`tasks()`) | 14 |
+| `emit` | 41 |
+| `mute` | 5 |
+| `defer` | 2 |
+
+The state machines and callbacks they replace are counted per unit in
+`doc/state.md`: 46 variables of control in the C++ units of the study,
+none in Atmos; the ones left are listed there with what would remove
+them.
