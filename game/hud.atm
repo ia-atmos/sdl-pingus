@@ -27,29 +27,32 @@ task ActionButton (g, i, act, n) {
         val s = to.stringf("pingus/player0/%s", act)
         if eng.file_exists("data/images/" ++ s ++ "/right.sprite.atm") => s ++ "/right" => s
     }
+    ;; not selected: until clicked, or selected by key; the click is
+    ;; announced after the watching, which the announce itself would
+    ;; abort, to the pool of the buttons (`@2` from this inner task)
+    val task Idle () {
+        val clicked = watching :game.select -> filter \{ it.i == i } {
+            spawn eng.Sprite("core/buttons/buttonbackground", r)
+            spawn eng.Sprite(name, sp) <- &[anchor=:center, still=true]
+            await eng.Click(r)
+        }
+        if clicked {
+            emit @2 :game.select [i=i, act=act]
+        }
+    }
     par {
-        ;; the first button starts selected: its first turn skips the
-        ;; state of not selected (the state is the position, not g.next,
-        ;; which another button sets only after its own emit)
-        loop k {
-            if (k > 0) || (i != 0) {
-                ;; not selected: until clicked, or selected by key; the
-                ;; click is announced after the watching, which the
-                ;; announce itself would abort
-                val clicked = watching :game.select -> filter \{ it.i == i } {
-                    spawn eng.Sprite("core/buttons/buttonbackground", r)
-                    spawn eng.Sprite(name, sp) <- &[anchor=:center, still=true]
-                    await eng.Click(r)
-                }
-                if clicked {
-                    emit @:parent :game.select [i=i, act=act]
-                }
-            }
+        ;; the first button starts selected (the state is the position,
+        ;; not g.next, which another button sets only after its own emit)
+        if i != 0 {
+            await Idle()
+        }
+        loop {
             set g.next = act
             watching :game.select -> filter \{ it.i != i } {
                 spawn eng.Sprite("core/buttons/buttonbackgroundhl", r)
                 await eng.Sprite(name, sp, &[anchor=:center, loop=true])
             }
+            await Idle()
         }
     } with {
         val f = eng.FONT.pingus_small
