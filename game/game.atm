@@ -269,12 +269,22 @@ task Game (path, orders) {
 
     ;; the goal: all pingus out, all gone after the armageddon, or the
     ;; time is over; or the player quits
+    ;; (the last pingu that leaves ends the level at once, in its tick;
+    ;; a level with no pingus ends at the next tick)
     val c = g.counter
     val quit = par :any {
-        await :tick -> filter \{ (c.released == c.allowed) && (c.alive == 0) }
+        if (c.released < c.allowed) || (c.alive > 0) {
+            await :pingu.out -> filter \{ (c.released == c.allowed) && (c.alive == 0) }
+        } else {
+            await :tick
+        }
     } with {
         await :game.armageddon
-        await :tick -> filter \{ c.alive == 0 }
+        if c.alive > 0 {
+            await :pingu.out -> filter \{ c.alive == 0 }
+        } else {
+            await :tick
+        }
     } with {
         if g.limit < 0 {
             await false
