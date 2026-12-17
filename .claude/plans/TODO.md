@@ -68,6 +68,8 @@ references in the history; the open ones are numbered here.
 | #48 | PORTS.md, section 7: collisions as one broad phase per tick that emits to each task; the traps, the exits and the blockers scan `g.pingus` at each tick | open: #42 removed the reads of `p.act`; the traps still scan the positions in `g.pingus` |
 | #49 | PORTS.md, section 10: measures missing in `doc/bench.md`: the mechanisms (`await`, `par`, `watching`, pools, `emit`, `defer`) against the state machines and callbacks of the original; the defects of the original made impossible; the CPU of the game logic alone (#17) | mechanisms done (`doc/bench.md`); the defects of the original made impossible and #17 open |
 | #50 | PORTS.md, section 8: threads not evaluated; the original has no heavy computation per frame, to measure before saying so | open, by the session |
+| #51 | Text as a key: `eng.tr("Give Up")` gave the string as it is, never translated; the original translates "Give up" | done: the id `:give_up`, with the translations of the original (`c7ae5b3`); "off" stays a text, as the original; "Credits" is a button of the port, with no translation in the original |
+| #52 | The letters of a story by arithmetic over the clock (`shown.t * 0.02`) | done: `loop on 50ms`, the same letters (57 screenshots) |
 
 ## A. Decisions waiting for the author
 

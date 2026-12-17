@@ -3,10 +3,9 @@
 ;; page. A case of the study: continuation passing, the next page is
 ;; the next iteration.
 
-import math, vector, is, bit
+import vector, is, bit
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
-val body = import "../game/pingu/body.atm"
 val common = import "common.atm"
 
 task Story (path) {
@@ -35,7 +34,7 @@ task Story (path) {
                     vector.insert(starts, k)
                 }
             }
-            pin shown = [n=0, t=0]      ;; characters
+            pin shown = [n=0]           ;; characters, one each 50ms
             spawn {
                 loop on :draw {
                     if shown.n > 0 {
@@ -45,9 +44,8 @@ task Story (path) {
                 }
             }
             par :any {
-                loop us on :clock {
-                    set shown.t += us / 1000
-                    set shown.n = math.min(#starts, body.trunc(shown.t * 0.02))
+                loop on 50ms {
+                    set shown.n += 1
                     until shown.n >= #starts
                 }
             } with {

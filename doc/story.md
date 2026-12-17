@@ -47,16 +47,15 @@ end
 ```
 loop _, page in st.pages {
     <...the image of the page...>
-    val shown = [n=0, t=0]
+    pin shown = [n=0]           ;; characters, one each 50ms
     spawn {
         loop on :draw {
             text(FONT.chalk_normal, string.sub(txt, 0, shown.n - 1), ...)
         }
     }
     par :any {
-        loop us on :clock {
-            set shown.t += us / 1000
-            set shown.n = math.min(#txt, trunc(shown.t * 0.02))
+        loop on 50ms {
+            set shown.n += 1
             until shown.n >= #txt
         }
     } with {
@@ -79,8 +78,10 @@ loop _, page in st.pages {
   blocks, as in Céu. The page is the iteration of the loop: there is no
   current page variable, and the end of the pages is the end of the
   loop.
-- `shown` is the data of the drawing: how many letters are visible. It
-  is not read to decide what to do next.
+- `shown` is the data of the drawing: how many letters are visible, one
+  more at each 50ms of a `loop on 50ms` (a rhythm is a timer, not
+  arithmetic over the clock; the timer fires at the exact instants, so
+  the letters are the same as `time*0.02`).
 - Céu uses an event `next_text`, emitted by the *next* button and by the
   key. In Atmos the button is a task that returns when clicked: the
   phase awaits it directly, or the key, in a `par :any`. The event is
