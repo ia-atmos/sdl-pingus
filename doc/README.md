@@ -46,5 +46,5 @@ The Atmos code is in this repository.
 | `do ... finalize ... end` | `defer { ... }` |
 | `event T e`, `emit e(v)`, `await e` | `emit :e [v]`, `await :e` (tags) |
 | `pause/if e do ... end` | `mute t(true)`, `mute on :e { ... }` |
-| `var&` alias to data of another unit | a table shared by reference, or `pub` |
+| `var&` alias to data of another unit | a table shared by reference, or the fields of a task |
 | `outer.x` | a variable captured by the closure, or an argument |
