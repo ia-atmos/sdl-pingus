@@ -140,12 +140,12 @@ Removed in this review:
 | `engine/engine.atm` | `MOUSE.moved`, the mouse moved once since the start, read by the scroll at the borders | signal | `await :mouse.motion` before the scroll, in each level (the author: a level that starts with the mouse at a border scrolls after it moves) | `e54a003` |
 | `engine/engine.atm` | `MUSIC.name`, the music that plays | control | a task `Music` over the screens holds it in a block until `:music [name]` brings another | `589992d` |
 
-Left, each with what would remove it (put to the author one at a time,
-in `.claude/plans/TODO.md`):
+Left: none. Each was put to the author, one at a time
+(`.claude/plans/TODO.md`, #42 to #46).
 
-| Where | Variable | Read by | What would remove it |
-|-------|----------|---------|----------------------|
-| `engine/pingus.h` | `dirty` per tile, `serial` and `small_serial` of the map | the redraw of the tiles and of the small map | events from the ground to the drawing; this is C for hot pixel loops |
+Kept by the author: `dirty` per tile, `serial` and `small_serial` of
+the map in `engine/pingus.h`, a cache of the drawing in C (the class
+performance of hot pixel loops), not a state of the game (#46).
 
 Kept as data (no `if` decides on them, or they are what is drawn):
 `ff.n` of the clock and `speed.k` of the worldmap (multipliers), the

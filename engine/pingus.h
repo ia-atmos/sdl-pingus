@@ -303,6 +303,9 @@ typedef struct {
     SDL_Surface*  gfx;      // the image of the ground, RGBA32
     int           tw, th;   // number of tiles
     SDL_Texture** tiles;
+    // A cache of the drawing, not a state of the game (class: performance
+    // of hot pixel loops; the author kept it in C, #46): which tiles and
+    // whether the small map must be uploaded again after a change.
     uint8_t*      dirty;
     unsigned      serial;   // changes of the collision map
     SDL_Texture*  small;    // the small map

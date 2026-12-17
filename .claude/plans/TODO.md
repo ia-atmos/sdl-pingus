@@ -63,7 +63,7 @@ references in the history; the open ones are numbered here.
 | #43 | The end of the level polls the counters `released`, `alive` at each tick | done: `:pingu.out` from each pingu that leaves, the same tick as before (`4ddea8e`) |
 | #44 | `MOUSE.moved`: the scroll at the borders waits for a first motion of the mouse | done, the author chose 1: the scroll awaits the first motion in each level |
 | #45 | `MUSIC.name`: the same music goes on from screen to screen | done: a task `Music` over the screens, `:music [name]` (`589992d`) |
-| #46 | C of the map: `dirty` per tile, `serial`, `small_serial` | to put to the author |
+| #46 | C of the map: `dirty` per tile, `serial`, `small_serial` | kept, the author: a cache of the drawing in C (class performance), commented in `engine/pingus.h` |
 | #47 | PORTS.md, section 6: each piece of C names its class in a comment, and the port keeps the count by class (`engine/pingus.h`, `engine/gfx.atm`; `doc/loc.md` has only the total) | done: classes in `engine/pingus.h`, count in `doc/loc.md` |
 | #48 | PORTS.md, section 7: collisions as one broad phase per tick that emits to each task; the traps, the exits and the blockers scan `g.pingus` at each tick | open: #42 removed the reads of `p.act`; the traps still scan the positions in `g.pingus` |
 | #49 | PORTS.md, section 10: measures missing in `doc/bench.md`: the mechanisms (`await`, `par`, `watching`, pools, `emit`, `defer`) against the state machines and callbacks of the original; the defects of the original made impossible; the CPU of the game logic alone (#17) | mechanisms done (`doc/bench.md`); the defects of the original made impossible and #17 open |
