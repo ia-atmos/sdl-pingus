@@ -55,7 +55,7 @@ task List (items, per, height, title, draw, can, marker) {
             }
             match e {
                 :up   => set top = math.max(0, top - 1)
-                :down => set top = math.max(0, math.min(#items - per, top + 1))
+                :down => set top = (top + 1) -> math.clamp(0, math.max(0, #items - per))
                 else  => break e
             }
         }

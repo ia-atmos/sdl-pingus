@@ -29,10 +29,6 @@ func turn (p) {
     set p.dir = -p.dir
 }
 
-func clamp (v, a, b) {
-    math.max(a, math.min(b, v))
-}
-
 func trunc (v) {
     if v < 0 => math.ceil(v) => math.floor(v)
 }
@@ -99,7 +95,7 @@ func move_ (p) {
 
 ;; A velocity of the original: clamped to the terminal velocity.
 func vel (v) {
-    clamp(v, -PINGU.terminal, PINGU.terminal)
+    v -> math.clamp(-PINGU.terminal, PINGU.terminal)
 }
 
 ;; Mover(p): moves the pingu at each tick, and signals each collision
@@ -119,4 +115,4 @@ task Ticks (n) {
     }
 }
 
-[PINGU=PINGU, rel=rel, head=head, turn=turn, clamp=clamp, trunc=trunc, pspr=pspr, PSPR=PSPR, PSPR1=PSPR1, collides=collides, move=move_, vel=vel, Mover=Mover, Ticks=Ticks]
+[PINGU=PINGU, rel=rel, head=head, turn=turn, trunc=trunc, pspr=pspr, PSPR=PSPR, PSPR1=PSPR1, collides=collides, move=move_, vel=vel, Mover=Mover, Ticks=Ticks]

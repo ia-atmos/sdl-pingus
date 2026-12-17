@@ -101,7 +101,7 @@ task SliderBox (key, s, col, row) {
     pin box = [x=r.x + 140, y=r.y, w=r.w - 140, h=r.h]
     val func value (x) {
         val v = (STEPS * (x - box.x)) // (box.w - 12)
-        math.max(0, math.min(STEPS, v)) * (100 // STEPS)
+        (v -> math.clamp(0, STEPS)) * (100 // STEPS)
     }
     par {
         loop {

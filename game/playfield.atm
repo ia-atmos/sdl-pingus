@@ -10,8 +10,8 @@ val body = import "pingu/body.atm"
 ;; Keeps the view inside the level.
 
 func cam_clamp (g) {
-    set eng.CAM.x = math.max(0, math.min(eng.CAM.x, g.w - pg.W))
-    set eng.CAM.y = math.max(0, math.min(eng.CAM.y, g.h - pg.H))
+    set eng.CAM.x = eng.CAM.x -> math.clamp(0, math.max(0, g.w - pg.W))
+    set eng.CAM.y = eng.CAM.y -> math.clamp(0, math.max(0, g.h - pg.H))
 }
 
 ;; The pingu under the mouse, the nearest to its center, or nil.

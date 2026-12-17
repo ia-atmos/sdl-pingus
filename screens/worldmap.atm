@@ -104,9 +104,9 @@ func wm_path (wm, a, b) {
 func wm_cam (wm, x, y) {
     val px, py = body.trunc(x), body.trunc(y)
     set eng.CAM.x = if wm.head.width < pg.W => -((pg.W - wm.head.width) // 2) =>
-        math.max(0, math.min(wm.head.width - pg.W, px - (pg.W//2)))
+        (px - (pg.W//2)) -> math.clamp(0, wm.head.width - pg.W)
     set eng.CAM.y = if wm.head.height < pg.H => -((pg.H - wm.head.height) // 2) =>
-        math.max(0, math.min(wm.head.height - pg.H, py - (pg.H//2)))
+        (py - (pg.H//2)) -> math.clamp(0, wm.head.height - pg.H)
 }
 
 ;; The pingu of the worldmap: walks to the dots the player clicks, one
