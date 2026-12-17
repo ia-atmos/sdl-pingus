@@ -59,13 +59,13 @@ references in the history; the open ones are numbered here.
 | #39 | Excerpt, bad (IDIOMS.md): `game/hud.atm:114`, `loop m on :mouse.motion until inside(r, it.x, it.y) { cam_to(m.x, m.y) }`, two names for one event | shown to the author; sent to `atmos-lang`; done in lang `9d4561a` (atmos-lang#135), applied |
 | #40 | Excerpt, idiomatic (closed modules): `game/pingu/actions/drown.atm`, a module that names what it uses (`val eng = import ...`, `eng.Sprite`) and ends with its exports | shown to the author |
 | #41 | Excerpt, bad (closed modules): the actions registered by an import with no name that filled `pingu.ACTIONS`; the cycle was the port's | fixed: `game/pingu/body.atm` apart, `val ACTIONS = import "actions.atm"` (`79bdd57`) |
-| #42 | State variable `p.act`, read by the traps, the exit, the armageddon, the orders and the playfield (`doc/state.md`, review of 2026-12-16) | put to the author, recommended: collisions as events, the action decides |
-| #43 | The end of the level polls the counters `released`, `alive` at each tick | to put to the author |
+| #42 | State variable `p.act`, read by the traps, the exit, the armageddon, the orders and the playfield (`doc/state.md`, review of 2026-12-16) | done, the author chose 1: the traps and the orders ask the pingu (`pingu.would`, `pingu.order`); `p.act` only for the labels of the playfield (`db664b3`) |
+| #43 | The end of the level polls the counters `released`, `alive` at each tick | done: `:pingu.out` from each pingu that leaves, the same tick as before (`4ddea8e`) |
 | #44 | `MOUSE.moved`: the scroll at the borders waits for a first motion of the mouse | to put to the author |
-| #45 | `MUSIC.name`: the same music goes on from screen to screen | to put to the author |
+| #45 | `MUSIC.name`: the same music goes on from screen to screen | done: a task `Music` over the screens, `:music [name]` (`589992d`) |
 | #46 | C of the map: `dirty` per tile, `serial`, `small_serial` | to put to the author |
 | #47 | PORTS.md, section 6: each piece of C names its class in a comment, and the port keeps the count by class (`engine/pingus.h`, `engine/gfx.atm`; `doc/loc.md` has only the total) | done: classes in `engine/pingus.h`, count in `doc/loc.md` |
-| #48 | PORTS.md, section 7: collisions as one broad phase per tick that emits to each task; the traps, the exits and the blockers scan `g.pingus` at each tick | open; with #42 |
+| #48 | PORTS.md, section 7: collisions as one broad phase per tick that emits to each task; the traps, the exits and the blockers scan `g.pingus` at each tick | open: #42 removed the reads of `p.act`; the traps still scan the positions in `g.pingus` |
 | #49 | PORTS.md, section 10: measures missing in `doc/bench.md`: the mechanisms (`await`, `par`, `watching`, pools, `emit`, `defer`) against the state machines and callbacks of the original; the defects of the original made impossible; the CPU of the game logic alone (#17) | mechanisms done (`doc/bench.md`); the defects of the original made impossible and #17 open |
 | #50 | PORTS.md, section 8: threads not evaluated; the original has no heavy computation per frame, to measure before saying so | open, by the session |
 
