@@ -21,6 +21,7 @@
         @:faller = "Fallare",
         @:floater = "Svävare",
         @:fullscreen = "Helskärm",
+        @:give_up = "Ge upp",
         @:jumper = "Hoppare",
         @:language = "Språk:",
         @:laserkill = "Laserdöd",

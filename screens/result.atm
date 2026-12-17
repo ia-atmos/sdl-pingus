@@ -60,7 +60,7 @@ task Result (r) {
         false
     } else {
         spawn common.Label(eng.tr(:retry), common.OK_R.x + (common.OK_R.w//2), common.OK_R.y - 24)
-        spawn common.Label(eng.tr("Give Up"), common.BACK_R.x + (common.BACK_R.w//2), common.BACK_R.y - 4)
+        spawn common.Label(eng.tr(:give_up), common.BACK_R.x + (common.BACK_R.w//2), common.BACK_R.y - 4)
         par :any {
             await common.Ok()
             true

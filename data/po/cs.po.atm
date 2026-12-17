@@ -23,6 +23,7 @@
         @:faller = "Padající",
         @:floater = "Parašutista",
         @:fullscreen = "Celá obrazovka",
+        @:give_up = "Vzdát se",
         @:jumper = "Skokan",
         @:language = "Jazyk:",
         @:laserkill = "Zabitý laserem",

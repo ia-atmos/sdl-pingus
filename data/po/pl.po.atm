@@ -23,6 +23,7 @@
         @:faller = "Spadający",
         @:floater = "Spadochroniarz",
         @:fullscreen = "Pełny ekran",
+        @:give_up = "Poddaj się",
         @:jumper = "Skoczek",
         @:language = "Język:",
         @:laserkill = "Zabijany laserem",

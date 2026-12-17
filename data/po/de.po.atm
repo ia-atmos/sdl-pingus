@@ -23,6 +23,7 @@
         @:faller = "fällt",
         @:floater = "Schweber",
         @:fullscreen = "Vollbildmodus",
+        @:give_up = "Aufgeben",
         @:jumper = "Springer",
         @:language = "Sprache:",
         @:laserkill = "Lasertod",

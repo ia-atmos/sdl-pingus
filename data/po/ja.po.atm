@@ -19,6 +19,7 @@
         @:faller = "転倒",
         @:floater = "フローター",
         @:fullscreen = "フルスクリーン",
+        @:give_up = "ギブアップ",
         @:jumper = "ジャンパー",
         @:language = "言語：",
         @:laserkill = "レーザーキル",

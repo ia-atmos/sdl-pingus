@@ -19,6 +19,7 @@
         @:faller = "Krintatysis",
         @:floater = "Skraidūnas",
         @:fullscreen = "Visame ekrane",
+        @:give_up = "Baigti",
         @:jumper = "Šoklys",
         @:language = "Kalba:",
         @:leave = "Išeiti",

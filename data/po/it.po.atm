@@ -23,6 +23,7 @@
         @:faller = "In caduta",
         @:floater = "Paracadutista",
         @:fullscreen = "Schermo intero",
+        @:give_up = "Rinuncia",
         @:jumper = "Saltatore",
         @:language = "Lingua:",
         @:laserkill = "Laserkill",

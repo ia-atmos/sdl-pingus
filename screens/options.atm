@@ -121,8 +121,8 @@ task SliderBox (key, s, col, row) {
             val f = eng.FONT.chalk_normal
             val n = eng.OPTIONS@key // (100 // STEPS)
             eng.text(f, eng.tr(s), r.x, r.y)
-            if n == 0 {
-                eng.text(f, eng.tr("off"), box.x + (box.w // 2), box.y, :center)
+            if n == 0 {                     ;; not translated, as the original
+                eng.text(f, "off", box.x + (box.w // 2), box.y, :center)
             } else {
                 loop i in (0, n + 1) {
                     eng.text(f, "|", box.x + ((i * (box.w - 12)) // STEPS) + 6, box.y)

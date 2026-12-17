@@ -23,6 +23,7 @@
         @:faller = "Падач",
         @:floater = "Падобранац",
         @:fullscreen = "Преко целог екана",
+        @:give_up = "Одустајем",
         @:jumper = "Скакач",
         @:language = "Језик:",
         @:laserkill = "Жртва ласера",

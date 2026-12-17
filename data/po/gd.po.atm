@@ -23,6 +23,7 @@
         @:faller = "A' tuiteam",
         @:floater = "Fleòdragan",
         @:fullscreen = "Làn-sgrìn",
+        @:give_up = "Gèill",
         @:jumper = "Leumadair",
         @:language = "Cànan:",
         @:laserkill = "Murtair-Leusair",

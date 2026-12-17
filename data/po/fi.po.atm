@@ -22,6 +22,7 @@
         @:faller = "Putoaja",
         @:floater = "Leijuja",
         @:fullscreen = "Kokoruututila",
+        @:give_up = "Luovuta",
         @:jumper = "Hyppääjä",
         @:language = "Kieli:",
         @:laserkill = "Laserkuolema",

@@ -23,6 +23,7 @@
         @:faller = "En caída",
         @:floater = "Flotador",
         @:fullscreen = "Pantalla completa",
+        @:give_up = "Abandonar",
         @:jumper = "Saltador",
         @:language = "Idioma:",
         @:laserkill = "Láser",

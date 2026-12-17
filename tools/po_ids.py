@@ -73,6 +73,7 @@ UI = {
     'Retry': 'retry',
     'Play': 'play',
     'Back': 'back',
+    'Give up': 'give_up',
     'Number of Pingus: ': 'number_of_pingus',
     'Number to Save: ': 'number_to_save',
     'Time: ': 'time',

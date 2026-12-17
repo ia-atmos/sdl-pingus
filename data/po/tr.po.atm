@@ -23,6 +23,7 @@
         @:faller = "Düşen",
         @:floater = "Süzülen",
         @:fullscreen = "Tam ekran",
+        @:give_up = "Pes Et",
         @:jumper = "Zıplayan",
         @:language = "Dil:",
         @:laserkill = "Lazer atışı",

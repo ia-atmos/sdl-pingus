@@ -20,6 +20,7 @@
         @:faller = "Falanto",
         @:floater = "Paraŝutisto",
         @:fullscreen = "Tutekrane",
+        @:give_up = "Kapitulaci",
         @:jumper = "Saltisto",
         @:language = "Lingvo:",
         @:laserkill = "Lasermortigo",

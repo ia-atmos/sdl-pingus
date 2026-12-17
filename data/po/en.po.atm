@@ -24,6 +24,7 @@
         @:faller = "Faller",
         @:floater = "Floater",
         @:fullscreen = "Fullscreen",
+        @:give_up = "Give up",
         @:jumper = "Jumper",
         @:language = "Language:",
         @:laserkill = "Laserkill",

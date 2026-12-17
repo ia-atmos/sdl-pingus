@@ -23,6 +23,7 @@
         @:faller = "Tombeur",
         @:floater = "Planeur",
         @:fullscreen = "Plein écran",
+        @:give_up = "Abandonner",
         @:jumper = "Sauteur",
         @:language = "Langue :",
         @:laserkill = "Brûlé au laser",
