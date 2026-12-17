@@ -35,6 +35,9 @@ func ends (s, suffix) {
 
 val file = ...
 
+;; the music, which goes on from screen to screen
+spawn eng.Music()
+
 par :any {
     ;; the options over a screen: the releases still reach it, so that
     ;; a key or a button held when they open is not left down

@@ -351,25 +351,32 @@ func sound (name, vol) {
     pg.sound("data/sounds/" ++ name ++ ".wav", vol)
 }
 
-;; The music that plays, until another replaces it, from screen to screen:
-;; this table owns it (a music stops when its value goes), and its name,
-;; so that the same music goes on.
-pin MUSIC = [now=nil, name=nil]
+;; The music that plays, from screen to screen, until another replaces
+;; it: `music(name)` tells the task `Music`, which lives over the
+;; screens. The same name goes on; none (nil, "", "none") stops it. A
+;; music stops when its value goes, at the end of the block that holds it.
+
+func none (name) {
+    (name == nil) || (name ?? ("")) || (name ?? ("none"))
+}
 
 func music (name) {
-    ifs {
-        (name == nil) || (name ?? ("")) || (name ?? ("none")) => do {
-            sdl.music_stop()
-            set MUSIC.now = nil
-            set MUSIC.name = nil
-        }
-        MUSIC.name && (MUSIC.name ?? name) => nil
-        else => do {
-            set MUSIC.now = sdl.music("data/music/" ++ name)
-            set MUSIC.name = data.copy(name)
-            if MUSIC.now {
-                sdl.music_play(MUSIC.now)
+    emit @:global :music [name=data.copy(name)]
+}
+
+task Music () {
+    val e = await :music
+    var name = e.name
+    loop {
+        set name = do {
+            pin m = if !none(name) => sdl.music("data/music/" ++ name)
+            if m {
+                sdl.music_play(m)
+            } else {
+                sdl.music_stop()
             }
+            val nxt = await :music -> filter \{ !(none(it.name) && none(name)) && !(name && (name ?? it.name)) }
+            nxt.name
         }
     }
 }
@@ -485,4 +492,4 @@ task Wood () {
     }
 }
 
-[key=key, file_exists=file_exists, data_load=data_load, dirname=dirname, path_norm=path_norm, DESCS=DESCS, res_desc=res_desc, origin=origin, res_surface=res_surface, CAM=CAM, look=look, Sprite=Sprite, res_frame_size=res_frame_size, Image=Image, FONTS_CACHE=FONTS_CACHE, font=font, FONT=FONT, text=text, text_width=text_width, break_lines=break_lines, LANG=LANG, tr=tr, lang_set=lang_set, langs=langs, sound=sound, music=music, MOUSE=MOUSE, OPTIONS=OPTIONS, inside=inside, Click=Click, Hover=Hover, Button=Button, Wood=Wood]
+[key=key, file_exists=file_exists, data_load=data_load, dirname=dirname, path_norm=path_norm, DESCS=DESCS, res_desc=res_desc, origin=origin, res_surface=res_surface, CAM=CAM, look=look, Sprite=Sprite, res_frame_size=res_frame_size, Image=Image, FONTS_CACHE=FONTS_CACHE, font=font, FONT=FONT, text=text, text_width=text_width, break_lines=break_lines, LANG=LANG, tr=tr, lang_set=lang_set, langs=langs, sound=sound, music=music, Music=Music, MOUSE=MOUSE, OPTIONS=OPTIONS, inside=inside, Click=Click, Hover=Hover, Button=Button, Wood=Wood]
