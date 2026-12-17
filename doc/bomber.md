@@ -41,29 +41,42 @@ escape {ActionName::DEAD};
 
 ```
 task Bomber (p, g) {
-    sound("ohno", 0.5)
-    pin s = spawn Sprite(pspr(p, "bomber/left"), p, PSPR1)
+    eng.sound("ohno", 0.5)
+    ;; the frames of the sprite are the clock: 16 frames of 60ms; the
+    ;; pingu dies at the end of the animation
+    pin s = spawn eng.Sprite(body.pspr(p, "bomber/left"), p, body.PSPR1)
     par :any {
-        await(s)
+        await s
+        :deceased
     } with {
-        await Mover(p)
-    } with {
-        await :sprite.frame until it.n == 10
-        sound("plop", 0.5)
-        await :sprite.frame until it.n == 13
-        loop _ in 50 {
-            spawn @(g.particles) PinguParticle(g, p.x, p.y - 5)
+        ;; it moves, and may drown or splash
+        loop on :tick {
+            val v = p.vy
+            body.move(p)
+            val px = body.rel(p, 0, -1)
+            ifs {
+                (px == pg.GP.water) || (px == pg.GP.lava) => return :drown
+                (px != pg.GP.nothing) && (v > body.PINGU.deadly) => return :splashed
+                else => nil
+            }
         }
-        val gfx = res_surface("other/bomber_radius_gfx")
-        val col = res_surface("other/bomber_radius")
-        val w, h = pg.size(col)
-        ground_remove(gfx, col, p.x - (w//2), p.y - (w//2) - 16)
-        spawn Sprite(pspr(p, "explo"), p, PSPR1)
-        await :tick
+    } with {
+        await :sprite.frame -> filter \{ it.n == 10 }
+        eng.sound("plop", 0.5)
+        await false
+    } with {
+        await :sprite.frame -> filter \{ it.n == 13 }
+        loop in 50 {
+            spawn @(g.particles) particles.PinguParticle(g, body.trunc(p.x), body.trunc(p.y) - 5)
+        }
+        val gfx = eng.res_surface("other/bomber_radius_gfx")
+        val col = eng.res_surface("other/bomber_radius")
+        val w, h = sdl.size(col)
+        ground.ground_remove(gfx, col, body.trunc(p.x) - (w//2), body.trunc(p.y) - (w//2) - 16)
+        spawn eng.Sprite(body.pspr(p, "explo"), p, body.PSPR1)
+        await false
     }
-    :dead
-}
-```
+}```
 
 ## Discussion
 
@@ -75,10 +88,13 @@ task Bomber (p, g) {
   calls a "dual" variable: data for the sprite, control for its users.
   In Atmos, the sprite signals each new frame to its parent task,
   `:sprite.frame [n]`, and the bomber awaits the event:
-  `await :sprite.frame until it.n == 10`. The frame is no longer read from
+  `await :sprite.frame -> filter \{ it.n == 10 }`. The frame is no longer read from
   outside.
 - `watching sprite` of Céu (the bomber ends if the animation ends) is a
-  branch of the `par :any` that awaits the sprite task: `await(s)`.
-- The mover is a task that moves the pingu with its velocity at each
-  tick, and signals collisions, which the bomber ignores.
-- The action returns `:dead`: the pingu loop ends the pingu.
+  branch of the `par :any` that awaits the sprite task: `await s`, and
+  the pingu dies (`:deceased`).
+- The move is a branch that moves the pingu at each tick; landing in
+  water or too fast ends the bomber with the next action (`:drown`,
+  `:splashed`), as the original.
+- The sound and the explosion are two branches that await their frames
+  and then stay (`await false`), so that no branch ends the others.
