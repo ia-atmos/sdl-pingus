@@ -83,9 +83,12 @@ task Playfield (g) {
         }
     } with {
         ;; scrolling: at the borders of the screen, 800 pixels per second,
-        ;; in fullscreen or with the mouse grabbed, as the original
+        ;; in fullscreen or with the mouse grabbed, as the original; from
+        ;; the first motion of the mouse in the level, where its position
+        ;; is known
+        await :mouse.motion
         loop us on :clock {
-            if eng.OPTIONS.autoscroll && eng.MOUSE.moved && (eng.OPTIONS.fullscreen || eng.OPTIONS.grab) {
+            if eng.OPTIONS.autoscroll && (eng.OPTIONS.fullscreen || eng.OPTIONS.grab) {
                 val d = (800 * us) // 1000000
                 ifs {
                     eng.MOUSE.x < 10      => set eng.CAM.x -= d

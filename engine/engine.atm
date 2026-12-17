@@ -394,13 +394,12 @@ func key (e) {
 
 ;; The last position of the mouse, for the tasks that need it between
 ;; its events.
-pin MOUSE = [x=0, y=0, moved=false]
+pin MOUSE = [x=0, y=0]
 
 spawn {
     loop e on :mouse.motion {
         set MOUSE.x = e.x
         set MOUSE.y = e.y
-        set MOUSE.moved = true
     }
 }
 

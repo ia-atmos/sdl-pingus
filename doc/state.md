@@ -137,6 +137,7 @@ Removed in this review:
 | `game/pingu/actions/walker.atm` | `p.fall` polled at each tick to show the floater layer | signal | `await :pingu.ability`, which `Go` emits when it gives the ability | `ae273cd` |
 | `game/pingu/pingu.atm` | `p.act` read by the traps, the exit, the armageddon and the orders (`q.act != :splashed`, `pingu.can`) | control | questions answered by the pingu: `pingu.order` (`:pingu.go [act, ok]`, answered by `Go`) and `pingu.would` (`:pingu.would`, answered by the loop of actions); an order of the world equal to the action is ignored by the pingu, as each trap of the original guards it. `p.act` stays as the label of the playfield | `db664b3` |
 | `game/game.atm` | the counters `released`, `alive` polled at each tick for the end of the level | signal | `await :pingu.out`, which each pingu emits when it leaves; the same tick as before | `4ddea8e` |
+| `engine/engine.atm` | `MOUSE.moved`, the mouse moved once since the start, read by the scroll at the borders | signal | `await :mouse.motion` before the scroll, in each level (the author: a level that starts with the mouse at a border scrolls after it moves) | `COMMIT` |
 | `engine/engine.atm` | `MUSIC.name`, the music that plays | control | a task `Music` over the screens holds it in a block until `:music [name]` brings another | `589992d` |
 
 Left, each with what would remove it (put to the author one at a time,
@@ -144,7 +145,6 @@ in `.claude/plans/TODO.md`):
 
 | Where | Variable | Read by | What would remove it |
 |-------|----------|---------|----------------------|
-| `engine/engine.atm` | `MOUSE.moved`, the mouse moved once since the start | the scroll at the borders | the scroll starts at the first motion of the mouse in each level (a change: today a motion in a menu is enough) |
 | `engine/pingus.h` | `dirty` per tile, `serial` and `small_serial` of the map | the redraw of the tiles and of the small map | events from the ground to the drawing; this is C for hot pixel loops |
 
 Kept as data (no `if` decides on them, or they are what is drawn):

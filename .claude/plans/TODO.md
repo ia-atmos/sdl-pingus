@@ -61,7 +61,7 @@ references in the history; the open ones are numbered here.
 | #41 | Excerpt, bad (closed modules): the actions registered by an import with no name that filled `pingu.ACTIONS`; the cycle was the port's | fixed: `game/pingu/body.atm` apart, `val ACTIONS = import "actions.atm"` (`79bdd57`) |
 | #42 | State variable `p.act`, read by the traps, the exit, the armageddon, the orders and the playfield (`doc/state.md`, review of 2026-12-16) | done, the author chose 1: the traps and the orders ask the pingu (`pingu.would`, `pingu.order`); `p.act` only for the labels of the playfield (`db664b3`) |
 | #43 | The end of the level polls the counters `released`, `alive` at each tick | done: `:pingu.out` from each pingu that leaves, the same tick as before (`4ddea8e`) |
-| #44 | `MOUSE.moved`: the scroll at the borders waits for a first motion of the mouse | to put to the author |
+| #44 | `MOUSE.moved`: the scroll at the borders waits for a first motion of the mouse | done, the author chose 1: the scroll awaits the first motion in each level |
 | #45 | `MUSIC.name`: the same music goes on from screen to screen | done: a task `Music` over the screens, `:music [name]` (`589992d`) |
 | #46 | C of the map: `dirty` per tile, `serial`, `small_serial` | to put to the author |
 | #47 | PORTS.md, section 6: each piece of C names its class in a comment, and the port keeps the count by class (`engine/pingus.h`, `engine/gfx.atm`; `doc/loc.md` has only the total) | done: classes in `engine/pingus.h`, count in `doc/loc.md` |
