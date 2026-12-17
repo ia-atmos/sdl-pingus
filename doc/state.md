@@ -135,6 +135,7 @@ Removed in this review:
 | `game/game.atm` | `late`, the time not yet given to the world, read by `while late >= 20000` | period | `loop on 20ms`: the timer keeps the remainder; fast forward is the number of ticks per period | `346ce45` |
 | `screens/worldmap.atm` | `me.at`, `nil` while the pingu walks, read by the view to decide what a click does; the event `:wm.go` | control | the pingu takes the clicks itself: standing, a click on its dot ends it with that dot, another sets out; walking, a click changes the target | `8105ac2` |
 | `game/pingu/actions/slider.atm` | `i`, the steps of a tick | period | `loop in math.ceil(speed)` | `febc89a` |
+| `game/pingu/actions/walker.atm` | `p.fall` polled at each tick to show the floater layer | signal | `await :pingu.ability`, which `Go` emits when it gives the ability | `ae273cd` |
 
 Left, each with what would remove it (put to the author one at a time,
 in `.claude/plans/TODO.md`):
