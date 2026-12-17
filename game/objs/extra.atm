@@ -158,12 +158,12 @@ task RainGenerator (g, o) {
 ;; FakeExit: looks like an exit, and smashes the pingus that enter it.
 task FakeExit (g, o) {
     pin pos = [x=o.position@0, y=o.position@1]
-    pin zone = \(q) { zones.in_zone(pos, q, -7, -56, 8, 0) }
+    pin zone = \(q) { zones.in_zone(pos, q, -7, -56, 8, 0) && (q.act != :splashed) }
     loop {
         par :any {
             await eng.Sprite("traps/fake_exit", pos, &[world=true, still=true])
         } with {
-            await :tock -> filter \{ (g.pingus -> iter.v -> any \{ zone(it) && pingu.would(it, :splashed) } -> run) }
+            await :tock -> filter \{ (g.pingus -> iter.v -> any \(t) { zone(t) } -> run) }
         }
         pin s = spawn eng.Sprite("traps/fake_exit", pos)
             <- &[world=true, loop=false]
@@ -190,7 +190,7 @@ task Hammer (g, o) {
         await eng.Sprite("traps/hammer", pos, one)
         loop t in g.pingus {
             val q = t
-            if zones.in_zone(pos, q, 55, 146, 77, 185) {
+            if (q.act != :splashed) && zones.in_zone(pos, q, 55, 146, 77, 185) {
                 emit @t :pingu.set [act=:splashed]
             }
         }

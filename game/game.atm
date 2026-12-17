@@ -36,8 +36,9 @@ task Orders (g, s) {
         }
         loop k in g.pingus {
             if k.id == n {
-                if ((g.actions@act || 0) > 0) && pingu.order(k, act) {
+                if pingu.can(k, act) && ((g.actions@act || 0) > 0) {
                     set g.actions@act -= 1
+                    emit @k :pingu.go [act=act]
                 } else {
                     pingu.trace(g, k, to.stringf("refuses:%s", act))
                 }
@@ -227,8 +228,9 @@ task Game (path, orders) {
         eng.sound "goodidea"
         loop {
             await body.Ticks(4)
-            val ok = loop t in pingus { until pingu.order(t, :bomber), true }
-            while ok
+            val t = pingus -> iter.v -> filter \{ pingu.can(it, :bomber) } -> take(1) -> run
+            while t
+            emit @t :pingu.go [act=:bomber]
         }
     }
 

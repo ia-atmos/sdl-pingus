@@ -59,18 +59,18 @@ references in the history; the open ones are numbered here.
 | #39 | Excerpt, bad (IDIOMS.md): `game/hud.atm:114`, `loop m on :mouse.motion until inside(r, it.x, it.y) { cam_to(m.x, m.y) }`, two names for one event | shown to the author; sent to `atmos-lang`; done in lang `9d4561a` (atmos-lang#135), applied |
 | #40 | Excerpt, idiomatic (closed modules): `game/pingu/actions/drown.atm`, a module that names what it uses (`val eng = import ...`, `eng.Sprite`) and ends with its exports | shown to the author |
 | #41 | Excerpt, bad (closed modules): the actions registered by an import with no name that filled `pingu.ACTIONS`; the cycle was the port's | fixed: `game/pingu/body.atm` apart, `val ACTIONS = import "actions.atm"` (`79bdd57`) |
-| #42 | State variable `p.act`, read by the traps, the exit, the armageddon, the orders and the playfield (`doc/state.md`, review of 2026-12-16) | done, the author chose 1: the traps and the orders ask the pingu (`pingu.would`, `pingu.order`); `p.act` only for the labels of the playfield (`db664b3`); replaced by #53 |
+| #42 | State variable `p.act`, read by the traps, the exit, the armageddon, the orders and the playfield (`doc/state.md`, review of 2026-12-16) | done, the author chose 1: the traps and the orders ask the pingu (`pingu.would`, `pingu.order`); `p.act` only for the labels of the playfield (`db664b3`); reverted by #53 |
 | #43 | The end of the level polls the counters `released`, `alive` at each tick | done: `:pingu.out` from each pingu that leaves, the same tick as before (`4ddea8e`) |
 | #44 | `MOUSE.moved`: the scroll at the borders waits for a first motion of the mouse | done, the author chose 1: the scroll awaits the first motion in each level |
 | #45 | `MUSIC.name`: the same music goes on from screen to screen | done: a task `Music` over the screens, `:music [name]` (`589992d`) |
 | #46 | C of the map: `dirty` per tile, `serial`, `small_serial` | kept, the author: a cache of the drawing in C (class performance), commented in `engine/pingus.h` |
 | #47 | PORTS.md, section 6: each piece of C names its class in a comment, and the port keeps the count by class (`engine/pingus.h`, `engine/gfx.atm`; `doc/loc.md` has only the total) | done: classes in `engine/pingus.h`, count in `doc/loc.md` |
-| #48 | PORTS.md, section 7: collisions as one broad phase per tick that emits to each task; the traps, the exits and the blockers scan `g.pingus` at each tick | open: #42 removed the reads of `p.act`; the traps still scan the positions in `g.pingus` |
+| #48 | PORTS.md, section 7: collisions as one broad phase per tick that emits to each task; the traps, the exits and the blockers scan `g.pingus` at each tick | open: the traps read `t.act` (#53), and still scan the positions in `g.pingus` |
 | #49 | PORTS.md, section 10: measures missing in `doc/bench.md`: the mechanisms (`await`, `par`, `watching`, pools, `emit`, `defer`) against the state machines and callbacks of the original; the defects of the original made impossible; the CPU of the game logic alone (#17) | mechanisms and the defects of the original made impossible done (`doc/bench.md`); #17 open |
 | #50 | PORTS.md, section 8: threads not evaluated; the original has no heavy computation per frame, to measure before saying so | open, by the session |
 | #51 | Text as a key: `eng.tr("Give Up")` gave the string as it is, never translated; the original translates "Give up" | done: the id `:give_up`, with the translations of the original (`c7ae5b3`); "off" stays a text, as the original; "Credits" is a button of the port, with no translation in the original |
 | #52 | The letters of a story by arithmetic over the clock (`shown.t * 0.02`) | done: `loop on 50ms`, the same letters (57 screenshots) |
-| #53 | The questions of #42 are a round trip (`:pingu.would [act, ok]`), which the author rejects (2026-12-17, atmos) | done: each action runs at a label of the pingu task; `would`, `order` and the playfield read `data.path(t)`; no `p.act` |
+| #53 | The questions of #42 are a round trip (`:pingu.would [act, ok]`), which the author rejects (2026-12-17); the state labels (`ff62184`), too | done, as in Céu (the author): the field `task.act`, written by the loop and read by the others; `db664b3` and `ff62184` reverted |
 
 ## A. Decisions waiting for the author
 

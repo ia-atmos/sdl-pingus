@@ -44,8 +44,9 @@ task Playfield (g) {
         loop e on :mouse.button.dn -> filter \{ (it.button == :left) && !on_hud(g, it.x, it.y) } {
             val t = pingu_at(g, e.x, e.y)
             val act = g.next
-            if t && act && ((g.actions@act || 0) > 0) && pingu.order(t, act) {
+            if t && act && pingu.can(t, act) && ((g.actions@act || 0) > 0) {
                 set g.actions@act -= 1
+                emit @t :pingu.go [act=act]
             }
         }
     } with {
@@ -132,18 +133,18 @@ task Playfield (g) {
         }
         loop on :draw {
             val t = pingu_at(g, eng.MOUSE.x, eng.MOUSE.y)
-            val a = t && pingu.action(t)
-            if a && !pingu.ACTION_UNCATCHABLE@a {
-                val x = t.x - eng.CAM.x
-                val y = t.y - 16 - eng.CAM.y
-                center(if pingu.allowed(a, g.next) => good => bad, x, y)
-                center(if t.dir == -1 => left => right, x, y)
-                var s = eng.tr(a)
-                if a == :bridger {
-                    set s = s ++ to.stringf(" (%d)", t.bricks || 0)
+            if t && !pingu.ACTION_UNCATCHABLE@(t.act) {
+                val q = t
+                val x = q.x - eng.CAM.x
+                val y = q.y - 16 - eng.CAM.y
+                center(if pingu.allowed(q.act, g.next) => good => bad, x, y)
+                center(if q.dir == -1 => left => right, x, y)
+                var s = eng.tr(q.act)
+                if q.act == :bridger {
+                    set s = s ++ to.stringf(" (%d)", q.bricks || 0)
                 }
-                if t.wall || t.fall {
-                    set s = s ++ "[" ++ (if t.wall => "c" => "") ++ (if t.fall => "f" => "") ++ "]"
+                if q.wall || q.fall {
+                    set s = s ++ "[" ++ (if q.wall => "c" => "") ++ (if q.fall => "f" => "") ++ "]"
                 }
                 eng.text(eng.FONT.pingus_small, s, x, y - 46, :center)
             }

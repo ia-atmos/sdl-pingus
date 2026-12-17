@@ -1,30 +1,25 @@
 ;; The pingu: the rules of the actions, and the Pingu task.
 ;;
-;; A pingu runs each action at a label of its task, `::walker::`, and
-;; jumps to the next one: each action is a task that returns the tag of
-;; the next action (`await Walker(p)` is `:faller` when the ground
-;; ends), and `goto` takes it. No action is stored: the label where the
-;; pingu is, `data.path(t)`, is its action, which the others read:
-;;
-;;      action(t)       the action of the pingu of the task `t`, or nil
-;;                      once it is out
-;;
-;;      order(t, act)   the player gives `act` (`:pingu.go`), if the
-;;                      action allows it; true if given
-;;      would(t, act)   whether an order of the world (`:pingu.set`)
-;;                      would change the pingu: it is not in `act`
+;; A pingu is a loop over actions. Each action is a task that returns
+;; the tag of the next action: `await Walker(p)` is `:faller` when the
+;; ground ends. No action enum is stored for control: the action that
+;; runs is the position in the loop. The tag of the current action is
+;; the field `act` of the task (`task.act`), which the loop writes and
+;; the others read: the playfield, the traps, armageddon, and `can` for
+;; the orders, as `pingu.current_action` in the Céu rewrite.
 ;;
 ;; The data of a pingu are fields of its task, which its actions get as `p`:
 ;;
 ;;      x, y        position of its feet, in the level
 ;;      dir         -1 (left) or 1 (right)
 ;;      vx, vy      velocity
+;;      act         the current action, for observers
 ;;      wall, fall  the persistent abilities: `:climber`, `:floater`
 ;;      owner       the player, for the names of the sprites
 ;;
 ;; The physics and the helpers of the actions are in body.atm.
 
-import os, to, is, data
+import os, to, is
 val pg = import "../../engine/gfx.atm"
 val body = import "body.atm"
 
@@ -60,41 +55,13 @@ func allowed (a, b) {
     }
 }
 
-;; Whether the action `b` would do something to the pingu `p`, in the
-;; action `a`.
-func can (p, a, b) {
+;; Whether the action `b` would do something to the pingu `p` now.
+func can (p, b) {
     match ACTION_MODE@b {
         :wall => p.wall != b
         :fall => p.fall != b
-        else  => (b != a) && allowed(a, b)
+        else  => (b != p.act) && allowed(p.act, b)
     }
-}
-
-;; The action of the pingu of the task `t`: the label where it is, or
-;; nil once it is out (`:exited`, `:deceased`, `:done`).
-func action (t) {
-    val a = data.path(t)
-    if (a != :deceased) && ACTIONS@a => a => nil
-}
-
-;; The player gives the action `act` to the pingu of the task `t`, if
-;; its action allows it: true if given.
-func order (t, act) {
-    val a = action(t)
-    if a && can(t, a, act) {
-        emit @t :pingu.go [act=act]
-        true
-    } else {
-        false
-    }
-}
-
-;; Whether an order `act` of the world would change the pingu of the
-;; task `t`: it is not in that action already. The traps ask it before
-;; they trigger, as the original.
-func would (t, act) {
-    val a = action(t)
-    a && (a != act)
 }
 
 ;;; PINGU ;;;
@@ -144,13 +111,13 @@ task Danger (p) {
     :deceased
 }
 
-;; Go(p, g, me): the orders of the player to the pingu, `:pingu.go
-;; [act]`, which `order` gives only if the action allows them. A
-;; persistent ability is kept in the pingu, and announced to it
-;; (`:pingu.ability [act]`); an action that it can take now is returned.
+;; Go(p, g, me): the orders to the pingu, from the player and the world:
+;; `:pingu.go [act]`. A persistent ability is kept in the pingu, and
+;; announced to it (`:pingu.ability [act]`); an action that it can take
+;; now is returned.
 task Go (p, g, me) {
     loop {
-        val e = await :pingu.go
+        val e = await :pingu.go -> filter \{ can(p, it.act) }
         match ACTION_MODE@(e.act) {
             :wall => do {
                 set p.wall = e.act
@@ -175,90 +142,44 @@ task Pingu (g, x, y, dir, owner) {
     set p.dir = dir
     set p.vx = 0.0
     set p.vy = 0.0
+    set p.act = :faller
     set p.owner = owner || 0
     set p.id = g.counter.released - 1
     ;; tests: the position of the first pingu at each tick
     spawn {
         if (os.getenv("PINGUS_TRACE") ?? ("2")) && (p.id == (to.number(os.getenv("PINGUS_TRACE_ID") || "0") || 0)) {
             loop on :tock {
-                print(to.stringf("tick %d %.3f %.3f %.3f %.3f %d %s", g.time, p.x, p.y, p.vx, p.vy, p.dir, data.path(p)))
+                print(to.stringf("tick %d %.3f %.3f %.3f %.3f %d %s", g.time, p.x, p.y, p.vx, p.vy, p.dir, p.act))
             }
         }
     }
-    ;; Act(act): the action `act`, at its label, until the next one, or
-    ;; until a danger forces one
-    var prev = :faller
-    val task Act (act) {
-        trace(g, p, act)
-        val nxt = par :any {
-            await Danger(p)
-        } with {
-            await ACTIONS@act(p, g, prev)
-        } with {
-            ;; the orders of the player, if the action allows them
-            await Go(p, g, p)
-        } with {
-            ;; the orders of the world (exits, traps), whatever the
-            ;; action is, but the action itself, as the original
-            val e = await :pingu.set -> filter \{ it.act != act }
-            e.act
+    ;; the actions, until the end, or until a danger forces one
+    val end = par :any {
+        await Danger(p)
+    } with {
+        var act, prev = :faller, :faller
+        loop {
+            set p.act = act
+            trace(g, p, act)
+            val nxt = par :any {
+                await ACTIONS@act(p, g, prev)
+            } with {
+                ;; the orders of the player, if the action allows them
+                await Go(p, g, task)
+            } with {
+                ;; the orders of the world (exits, traps), whatever the
+                ;; action is, as the original
+                val e = await :pingu.set
+                e.act
+            }
+            until (nxt == :deceased) || (nxt == :exited), nxt
+            set act, prev = nxt, act
         }
-        set prev = act
-        nxt
     }
-    ;; the end, saved or dead
-    val func out (st) {
-        trace(g, p, st)
-        pingu_out(g, st)
-        emit @2 :pingu.out      ;; to the game, the owner of the pool
-        st
-    }
-    ::faller::
-    goto await Act(:faller)
-    ::walker::
-    goto await Act(:walker)
-    ::angel::
-    goto await Act(:angel)
-    ::basher::
-    goto await Act(:basher)
-    ::blocker::
-    goto await Act(:blocker)
-    ::boarder::
-    goto await Act(:boarder)
-    ::bomber::
-    goto await Act(:bomber)
-    ::bridger::
-    goto await Act(:bridger)
-    ::climber::
-    goto await Act(:climber)
-    ::digger::
-    goto await Act(:digger)
-    ::drown::
-    goto await Act(:drown)
-    ::exiter::
-    goto await Act(:exiter)
-    ::floater::
-    goto await Act(:floater)
-    ::jumper::
-    goto await Act(:jumper)
-    ::laserkill::
-    goto await Act(:laserkill)
-    ::miner::
-    goto await Act(:miner)
-    ::slider::
-    goto await Act(:slider)
-    ::smashed::
-    goto await Act(:smashed)
-    ::splashed::
-    goto await Act(:splashed)
-    ::superman::
-    goto await Act(:superman)
-    ::waiter::
-    goto await Act(:waiter)
-    ::exited::
-    return out(:exited)
-    ::deceased::
-    out(:deceased)
+    trace(g, p, end)
+    pingu_out(g, end)
+    emit @2 :pingu.out          ;; to the game, the owner of the pool
+    end
 }
 
-[ACTIONS=ACTIONS, ACTIONS_PLAYER=ACTIONS_PLAYER, ACTION_MODE=ACTION_MODE, ACTION_UNCATCHABLE=ACTION_UNCATCHABLE, allowed=allowed, can=can, action=action, order=order, would=would, TRACE=TRACE, trace=trace, pingu_in=pingu_in, pingu_out=pingu_out, Danger=Danger, Go=Go, Pingu=Pingu]
+[ACTIONS=ACTIONS, ACTIONS_PLAYER=ACTIONS_PLAYER, ACTION_MODE=ACTION_MODE, ACTION_UNCATCHABLE=ACTION_UNCATCHABLE, allowed=allowed, can=can, TRACE=TRACE, trace=trace, pingu_in=pingu_in, pingu_out=pingu_out, Danger=Danger, Go=Go, Pingu=Pingu]
