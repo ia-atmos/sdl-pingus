@@ -89,7 +89,7 @@ justified in a comment, or removed.
 | FastForward | is_fast_forwarded | control | var in `input.ceu` | the code position of the clock |
 | | do_single_step | control | var | `emit :tick` |
 | GoalManager | in_armageddon | control | var | `await :game.armageddon` in a branch |
-| Pingu | current_action | action | var | the loop; `p.act` published for the label of the playfield |
+| Pingu | current_action | action | var | the label of the pingu task where the action runs (`data.path(t)`) |
 | | wall_action, fall_action | data | var | `p.wall`, `p.fall` |
 | | previous_action | data | var | an argument of the next action |
 
@@ -106,13 +106,8 @@ dual on the side of the users, action), in the units above:
 
 What remains mutable in Atmos is data, each one listed with the reason:
 
-- `p.act` (`game/pingu/pingu.atm`): the name of the current action,
-  written by the loop of actions only for the playfield, which draws it
-  under the cursor. No one decides on it: the traps and the orders ask
-  the pingu (`pingu.would`, `pingu.order`), and its loop answers from
-  the action that runs.
-- `var act, prev` in the loop of actions: the result of the previous
-  action, which is the next one to run.
+- `var prev` in the pingu: the previous action, an argument of the
+  next one (the faller and the jumper read it).
 - `g.next`: the action selected by the player, which the buttons show.
 - velocities, positions, counters of the panel, the frame of a sprite
   (inside the sprite), the thickness of an ice block, the height of a
@@ -136,6 +131,7 @@ Removed in this review:
 | `game/pingu/actions/slider.atm` | `i`, the steps of a tick | period | `loop in math.ceil(speed)` | `febc89a` |
 | `game/pingu/actions/walker.atm` | `p.fall` polled at each tick to show the floater layer | signal | `await :pingu.ability`, which `Go` emits when it gives the ability | `ae273cd` |
 | `game/pingu/pingu.atm` | `p.act` read by the traps, the exit, the armageddon and the orders (`q.act != :splashed`, `pingu.can`) | control | questions answered by the pingu: `pingu.order` (`:pingu.go [act, ok]`, answered by `Go`) and `pingu.would` (`:pingu.would`, answered by the loop of actions); an order of the world equal to the action is ignored by the pingu, as each trap of the original guards it. `p.act` stays as the label of the playfield | `db664b3` |
+| `game/pingu/pingu.atm` | `p.act`, and the questions of `db664b3` with a round trip (`:pingu.would [act, ok]`, `:pingu.go [act, ok]`) | control | each action runs at a label of the pingu task (`::walker::`, then `goto` to the next); `pingu.action(t)` is `data.path(t)`, which `would`, `order` and the playfield read (the author: state labels, not a round trip) | #53 |
 | `game/game.atm` | the counters `released`, `alive` polled at each tick for the end of the level | signal | `await :pingu.out`, which each pingu emits when it leaves; the same tick as before | `4ddea8e` |
 | `engine/engine.atm` | `MOUSE.moved`, the mouse moved once since the start, read by the scroll at the borders | signal | `await :mouse.motion` before the scroll, in each level (the author: a level that starts with the mouse at a border scrolls after it moves) | `e54a003` |
 | `engine/engine.atm` | `MUSIC.name`, the music that plays | control | a task `Music` over the screens holds it in a block until `:music [name]` brings another | `589992d` |
