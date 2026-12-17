@@ -163,7 +163,7 @@ task FakeExit (g, o) {
         par :any {
             await eng.Sprite("traps/fake_exit", pos, &[world=true, still=true])
         } with {
-            await :tock -> filter \{ (g.pingus -> iter.v -> any \{ zone(it.pub) && pingu.would(it, :splashed) } -> run) }
+            await :tock -> filter \{ (g.pingus -> iter.v -> any \{ zone(it) && pingu.would(it, :splashed) } -> run) }
         }
         pin s = spawn eng.Sprite("traps/fake_exit", pos)
             <- &[world=true, loop=false]
@@ -172,7 +172,7 @@ task FakeExit (g, o) {
         } with {
             await :sprite.frame -> filter \{ it.n == 4 }
             loop t in g.pingus {
-                if zone(t.pub) {
+                if zone(t) {
                     emit @t :pingu.set [act=:splashed]
                 }
             }
@@ -189,7 +189,7 @@ task Hammer (g, o) {
     loop {
         await eng.Sprite("traps/hammer", pos, one)
         loop t in g.pingus {
-            val q = t.pub
+            val q = t
             if zones.in_zone(pos, q, 55, 146, 77, 185) {
                 emit @t :pingu.set [act=:splashed]
             }
@@ -206,12 +206,12 @@ task Hammer (g, o) {
 ;; zone at each tick.
 task TeleporterZone (g, pos, target) {
     loop on :tock {
-        val hit = (g.pingus -> iter.v -> any \{ zones.in_zone(pos, it.pub, -3, -52, 3, 0) } -> run)
+        val hit = (g.pingus -> iter.v -> any \{ zones.in_zone(pos, it, -3, -52, 3, 0) } -> run)
         if hit {
             loop t in g.pingus {
-                if zones.in_zone(pos, t.pub, -3, -52, 3, 0) {
-                    set t.pub.x = target.position@0
-                    set t.pub.y = target.position@1
+                if zones.in_zone(pos, t, -3, -52, 3, 0) {
+                    set t.x = target.position@0
+                    set t.y = target.position@1
                 }
             }
             emit @:parent :tele.go
@@ -323,8 +323,8 @@ task ConveyorBelt (g, o) {
         <- &[world=true]
     loop on :tock {
         loop t in g.pingus {
-            if zones.in_zone(pos, t.pub, 0, -2, 15 * (n + 2), 10) {
-                set t.pub.x -= speed * 0.025
+            if zones.in_zone(pos, t, 0, -2, 15 * (n + 2), 10) {
+                set t.x -= speed * 0.025
             }
         }
     }

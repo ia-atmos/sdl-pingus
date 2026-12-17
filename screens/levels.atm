@@ -45,7 +45,8 @@ task List (items, per, height, title, draw, can, marker) {
                          w=680 - 90, h=height - 1],
                         draw, can, marker)
                 }
-                await :any vis
+                val _, chosen = await :any vis
+                chosen
             } with {
                 await eng.Button(up, "core/menu/arrow_up", "core/menu/arrow_up_hover", "core/menu/arrow_up_pressed")
                 :up

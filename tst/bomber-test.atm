@@ -25,7 +25,7 @@ test {
     emit :key.dn [key=:Escape]
     ;; the bomber died at the tick 280 (as tst/golden/bomber.out), and
     ;; no pingu is out yet
-    val r = g.ret
+    val r = await g
     assert(r.time == 1000)
     assert(r.killed == 1)
     assert(r.saved == 0)

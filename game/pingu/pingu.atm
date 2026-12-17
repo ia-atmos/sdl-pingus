@@ -12,7 +12,7 @@
 ;;      would(t, act)   whether an order of the world (`:pingu.set`)
 ;;                      would change the pingu: it is not in `act`
 ;;
-;; The data of a pingu is its `pub`, a table shared with its actions:
+;; The data of a pingu are fields of its task, which its actions get as `p`:
 ;;
 ;;      x, y        position of its feet, in the level
 ;;      dir         -1 (left) or 1 (right)
@@ -159,12 +159,15 @@ task Go (p, g, me, act) {
 ;; Pingu(g, x, y, dir, owner): a pingu, from the fall at the entrance
 ;; to `:exited` or `:dead`.
 task Pingu (g, x, y, dir, owner) {
-    set pub = [
-        x = x, y = y, dir = dir, vx = 0.0, vy = 0.0,
-        act = :faller, wall = nil, fall = nil, owner = owner || 0,
-        id = g.counter.released - 1,
-    ]
-    val p = pub
+    val p = task
+    set p.x = x
+    set p.y = y
+    set p.dir = dir
+    set p.vx = 0.0
+    set p.vy = 0.0
+    set p.act = :faller
+    set p.owner = owner || 0
+    set p.id = g.counter.released - 1
     ;; tests: the position of the first pingu at each tick
     spawn {
         if (os.getenv("PINGUS_TRACE") ?? ("2")) && (p.id == (to.number(os.getenv("PINGUS_TRACE_ID") || "0") || 0)) {

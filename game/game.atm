@@ -35,11 +35,11 @@ task Orders (g, s) {
             await :tock -> filter \{ g.time >= t }
         }
         loop k in g.pingus {
-            if k.pub.id == n {
+            if k.id == n {
                 if ((g.actions@act || 0) > 0) && pingu.order(k, act) {
                     set g.actions@act -= 1
                 } else {
-                    pingu.trace(g, k.pub, to.stringf("refuses:%s", act))
+                    pingu.trace(g, k, to.stringf("refuses:%s", act))
                 }
             }
         }

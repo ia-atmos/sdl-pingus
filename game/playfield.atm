@@ -20,7 +20,7 @@ func pingu_at (g, mx, my) {
     val ly = my + eng.CAM.y
     var best, dist = nil, 500.0
     loop t in g.pingus {
-        val q = t.pub
+        val q = t
         if (lx > q.x-16) && (lx < q.x+16) && (ly > q.y-32) && (ly < q.y) {
             val d = math.sqrt(((q.x-lx)*(q.x-lx)) + ((q.y-16-ly)*(q.y-16-ly)))
             if d < dist {
@@ -132,8 +132,8 @@ task Playfield (g) {
         }
         loop on :draw {
             val t = pingu_at(g, eng.MOUSE.x, eng.MOUSE.y)
-            if t && !pingu.ACTION_UNCATCHABLE@(t.pub.act) {
-                val q = t.pub
+            if t && !pingu.ACTION_UNCATCHABLE@(t.act) {
+                val q = t
                 val x = q.x - eng.CAM.x
                 val y = q.y - 16 - eng.CAM.y
                 center(if pingu.allowed(q.act, g.next) => good => bad, x, y)

@@ -10,7 +10,7 @@ task LaserExit (g, o) {
                 <- &[world=true, still=true]
             loop on :tick {
                 loop t in g.pingus {
-                    val q = t.pub
+                    val q = t
                     if (q.x < pos.x+34+10) && (q.x > pos.x+34) && (q.y < pos.y+43+20) && (q.y > pos.y+43) {
                         emit @t :pingu.set [act=:laserkill]
                         emit :laser.kill

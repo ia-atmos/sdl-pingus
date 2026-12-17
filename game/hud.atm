@@ -149,7 +149,7 @@ task SmallMap (g) {
             sdl.rect(0x00FF00FF, r.x + ((eng.CAM.x*r.w)//g.w), r.y + ((eng.CAM.y*r.h)//g.h), vw, vh)
             ;; the pingus
             loop t in g.pingus {
-                val q = t.pub
+                val q = t
                 val x = r.x + ((q.x*r.w)//g.w)
                 val y = r.y + ((q.y*r.h)//g.h)
                 sdl.line(0xFFFF00FF, x, y, x, y-2)

@@ -20,7 +20,7 @@ task Exit (g, o) {
     ;; after the pingus moved
     loop on :tock {
         loop t in g.pingus {
-            val q = t.pub
+            val q = t
             if (q.x > pos.x-1) && (q.x < pos.x+1) && (q.y > pos.y-5) && (q.y < pos.y+5) {
                 emit @t :pingu.set [act=:exiter]
             }

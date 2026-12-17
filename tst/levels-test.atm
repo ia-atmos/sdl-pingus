@@ -11,7 +11,7 @@ val game = import "../game/game.atm"
 ;; Plays a level for 1200 frames of 25ms (1500 ticks of the world),
 ;; then quits; the pingus saved and killed.
 
-func play (level, orders) {
+task Play (level, orders) {
     math.randomseed(0)
     pin g = spawn game.Game("data/levels/" ++ level ++ ".pingus.atm", orders)
     loop n in 1200 {
@@ -20,33 +20,33 @@ func play (level, orders) {
         emit :draw
     }
     emit :key.dn [key=:Escape]
-    val r = g.ret
+    val r = await g
     print(to.stringf("%-40s saved %d, killed %d, of %d", level, r.saved, r.killed, r.total))
-    return r.saved, r.killed
+    [saved=r.saved, killed=r.killed]
 }
 
 test {
-    val s, k = play("tutorial/digger-tutorial2-grumbel", "230:0:digger")
-    assert((s == 7) && (k == 0))
+    val r = await Play("tutorial/digger-tutorial2-grumbel", "230:0:digger")
+    assert((r.saved == 7) && (r.killed == 0))
 }
 
 test {
-    val s, k = play("tutorial/solid-tutorial-grumbel", "300:0:blocker")
-    assert((s == 0) && (k == 5))
+    val r = await Play("tutorial/solid-tutorial-grumbel", "300:0:blocker")
+    assert((r.saved == 0) && (r.killed == 5))
 }
 
 test {
-    val s, k = play("tutorial/miner-tutorial2-grumbel", "300:0:miner")
-    assert((s == 0) && (k == 0))
+    val r = await Play("tutorial/miner-tutorial2-grumbel", "300:0:miner")
+    assert((r.saved == 0) && (r.killed == 0))
 }
 
 test {
-    val s, k = play("tutorial/basher-tutorial-grumbel", "500:0:basher")
-    assert((s == 0) && (k == 0))
+    val r = await Play("tutorial/basher-tutorial-grumbel", "500:0:basher")
+    assert((r.saved == 0) && (r.killed == 0))
 }
 
 test {
     ;; the wall jump: a climber, then a jumper
-    val s, k = play("xskat/new/stone3-marcotte", "200:0:climber,480:0:jumper")
-    assert((s == 0) && (k == 0))
+    val r = await Play("xskat/new/stone3-marcotte", "200:0:climber,480:0:jumper")
+    assert((r.saved == 0) && (r.killed == 0))
 }

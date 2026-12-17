@@ -13,7 +13,7 @@ func smasher_trigger (pos, q) {
 }
 
 func smasher_any (g, pos) {
-    (g.pingus -> iter.v -> any \{ smasher_trigger(pos, it.pub) && pingu.would(it, :splashed) } -> run)
+    (g.pingus -> iter.v -> any \{ smasher_trigger(pos, it) && pingu.would(it, :splashed) } -> run)
 }
 
 task Smasher (g, o) {
@@ -36,7 +36,7 @@ task Smasher (g, o) {
                                             math.random() - 0.5, math.random() - 0.5)
         }
         loop t in g.pingus {
-            val q = t.pub
+            val q = t
             if (q.x > pos.x+30) && (q.x < pos.x+250) && (q.y > pos.y+90) && (q.y < pos.y+190) {
                 emit @t :pingu.set [act=:splashed]
             }

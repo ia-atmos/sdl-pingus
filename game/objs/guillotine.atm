@@ -10,7 +10,7 @@ task Guillotine (g, o) {
             spawn eng.Sprite("traps/guillotineidle", pos) <- &[world=true]
             loop on :tick {
                 loop t in g.pingus {
-                    val q = t.pub
+                    val q = t
                     if (q.x > pos.x+38) && (q.x < pos.x+42) && (q.y > pos.y+90) && (q.y < pos.y+98) {
                         val d = q.dir
                         emit @t :pingu.set [act=:deceased]
