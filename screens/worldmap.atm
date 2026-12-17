@@ -237,7 +237,7 @@ task WmView (wm) {
     }
     pin dots = tasks()
     loop _, n in wm.nodes {
-        spawn @dots WmDot(wm, n, task)
+        spawn @dots WmDot(wm, n, pub)
     }
     pin me = spawn WmPingu(wm, at)
     spawn {

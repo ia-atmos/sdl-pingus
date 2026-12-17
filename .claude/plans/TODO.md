@@ -70,7 +70,7 @@ references in the history; the open ones are numbered here.
 | #50 | PORTS.md, section 8: threads not evaluated; the original has no heavy computation per frame, to measure before saying so | open, by the session |
 | #51 | Text as a key: `eng.tr("Give Up")` gave the string as it is, never translated; the original translates "Give up" | done: the id `:give_up`, with the translations of the original (`c7ae5b3`); "off" stays a text, as the original; "Credits" is a button of the port, with no translation in the original |
 | #52 | The letters of a story by arithmetic over the clock (`shown.t * 0.02`) | done: `loop on 50ms`, the same letters (57 screenshots) |
-| #53 | The questions of #42 are a round trip (`:pingu.would [act, ok]`), which the author rejects (2026-12-17); the state labels (`ff62184`), too | done, as in Céu (the author): the field `task.act`, written by the loop and read by the others; `db664b3` and `ff62184` reverted |
+| #53 | The questions of #42 are a round trip (`:pingu.would [act, ok]`), which the author rejects (2026-12-17); the state labels (`ff62184`), too | done, as in Céu (the author): the field `pub.act`, written by the loop and read by the others; `db664b3` and `ff62184` reverted |
 
 ## A. Decisions waiting for the author
 

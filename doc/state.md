@@ -89,7 +89,7 @@ justified in a comment, or removed.
 | FastForward | is_fast_forwarded | control | var in `input.ceu` | the code position of the clock |
 | | do_single_step | control | var | `emit :tick` |
 | GoalManager | in_armageddon | control | var | `await :game.armageddon` in a branch |
-| Pingu | current_action | action | var | the loop; the field `task.act`, read by the others, as in Céu |
+| Pingu | current_action | action | var | the loop; the field `pub.act`, read by the others, as in Céu |
 | | wall_action, fall_action | data | var | `p.wall`, `p.fall` |
 | | previous_action | data | var | an argument of the next action |
 
@@ -106,7 +106,7 @@ dual on the side of the users, action), in the units above:
 
 What remains mutable in Atmos is data, each one listed with the reason:
 
-- `task.act` (`game/pingu/pingu.atm`): the current action, written by
+- `pub.act` (`game/pingu/pingu.atm`): the current action, written by
   the loop of actions and read by the playfield, the traps, armageddon
   and the orders, as `pingu.current_action` in the Céu rewrite (the
   author, 2026-12-17: the questions with a round trip of `db664b3`, and

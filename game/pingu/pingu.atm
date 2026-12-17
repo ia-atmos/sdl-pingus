@@ -4,11 +4,11 @@
 ;; the tag of the next action: `await Walker(p)` is `:faller` when the
 ;; ground ends. No action enum is stored for control: the action that
 ;; runs is the position in the loop. The tag of the current action is
-;; the field `act` of the task (`task.act`), which the loop writes and
+;; the field `act` of the task (`pub.act`), which the loop writes and
 ;; the others read: the playfield, the traps, armageddon, and `can` for
 ;; the orders, as `pingu.current_action` in the Céu rewrite.
 ;;
-;; The data of a pingu are fields of its task, which its actions get as `p`:
+;; The data of a pingu is its `pub`, the fields of its task, which its actions get as `p`:
 ;;
 ;;      x, y        position of its feet, in the level
 ;;      dir         -1 (left) or 1 (right)
@@ -136,15 +136,12 @@ task Go (p, g, me) {
 ;; Pingu(g, x, y, dir, owner): a pingu, from the fall at the entrance
 ;; to `:exited` or `:dead`.
 task Pingu (g, x, y, dir, owner) {
-    val p = task
-    set p.x = x
-    set p.y = y
-    set p.dir = dir
-    set p.vx = 0.0
-    set p.vy = 0.0
-    set p.act = :faller
-    set p.owner = owner || 0
-    set p.id = g.counter.released - 1
+    set pub = [
+        x = x, y = y, dir = dir, vx = 0.0, vy = 0.0,
+        act = :faller, wall = nil, fall = nil, owner = owner || 0,
+        id = g.counter.released - 1,
+    ]
+    val p = pub
     ;; tests: the position of the first pingu at each tick
     spawn {
         if (os.getenv("PINGUS_TRACE") ?? ("2")) && (p.id == (to.number(os.getenv("PINGUS_TRACE_ID") || "0") || 0)) {
@@ -165,7 +162,7 @@ task Pingu (g, x, y, dir, owner) {
                 await ACTIONS@act(p, g, prev)
             } with {
                 ;; the orders of the player, if the action allows them
-                await Go(p, g, task)
+                await Go(p, g, pub)
             } with {
                 ;; the orders of the world (exits, traps), whatever the
                 ;; action is, as the original
