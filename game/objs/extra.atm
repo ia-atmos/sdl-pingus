@@ -167,7 +167,7 @@ task FakeExit (g, o) {
         par :any {
             await eng.Sprite("traps/fake_exit", pos, &[world=true, still=true])
         } with {
-            await :tock -> filter \{ (g.pingus -> iter.v -> any \(t) { zone(t) } -> run) }
+            await :tock -> filter \{ (g.pingus -> iter.v -> any zone -> run) }
         }
         pin s = spawn eng.Sprite("traps/fake_exit", pos)
             <- &[world=true, loop=false]
@@ -279,7 +279,7 @@ task IceBlock (g, o) {
         }
     }
     loop {
-        await :tock -> filter \{ contact() }
+        await :tock -> filter contact
         ;; melts, until no contact for 1000 ticks
         par :any {
             loop {
@@ -287,7 +287,7 @@ task IceBlock (g, o) {
                     await body.Ticks(1000)
                     false
                 } with {
-                    await :tock -> filter \{ contact() }
+                    await :tock -> filter contact
                     true
                 }
                 until !again

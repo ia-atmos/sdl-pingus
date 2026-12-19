@@ -30,5 +30,5 @@ test {
     assert(r.killed == 1)
     assert(r.saved == 0)
     assert(r.total == 30)
-    print("ok")
+    print "ok"
 }

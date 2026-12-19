@@ -22,4 +22,4 @@ spawn {
 val w, h = eng.res_frame_size("core/start/ok")
 pin r = [x=400-(w//2), y=300-(h//2), w=w, h=h]
 await eng.Button(r, "core/start/ok", "core/start/ok_hover", "core/start/ok_clicked")
-print("clicked")
+print "clicked"
