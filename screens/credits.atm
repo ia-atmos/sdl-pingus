@@ -8,9 +8,16 @@ val body = import "../game/pingu/body.atm"
 val common = import "common.atm"
 
 task Credits () {
+    ;; a line of the file: `-` a text in the normal font, `_` in the
+    ;; large font, else a space; read once, as the font, the text, the
+    ;; margin at the bottom and the height
     pin lines = []
     loop l in io.lines("data/credits/pingus.credits") {
-        vector.insert(lines, l)
+        vector.insert(lines, ifs {
+            l@0 == '-' => [font=eng.FONT.chalk_normal, s=l@(1, #), m=40, h=25]
+            l@0 == '_' => [font=eng.FONT.chalk_large,  s=l@(1, #), m=60, h=45]
+            else       => [h=50]
+        })
     }
     spawn common.Board()
     spawn eng.Sprite("core/misc/creditpingu", [x=pg.W//2, y=(pg.H//2) - 20])
@@ -21,23 +28,10 @@ task Credits () {
         loop on :draw {
             var yy = body.trunc(y.v)
             loop _, l in lines {
-                val c = l@(0, 1)
-                val s = l@(1, #)
-                ifs {
-                    is.deep(c, "-") => {
-                        if (yy > common.BOARD.y) && (yy < common.BOARD.y + common.BOARD.h - 40) {
-                            eng.text(eng.FONT.chalk_normal, s, cx, yy, :center)
-                        }
-                        set yy += 25
-                    }
-                    is.deep(c, "_") => {
-                        if (yy > common.BOARD.y) && (yy < common.BOARD.y + common.BOARD.h - 60) {
-                            eng.text(eng.FONT.chalk_large, s, cx, yy, :center)
-                        }
-                        set yy += 45
-                    }
-                    else => set yy += 50
+                if l.s && (yy > common.BOARD.y) && (yy < common.BOARD.y + common.BOARD.h - l.m) {
+                    eng.text(l.font, l.s, cx, yy, :center)
                 }
+                set yy += l.h
             }
         }
     }
