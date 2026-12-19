@@ -8,7 +8,6 @@
         number_of_pingus = 14,
         number_to_save = 14,
         time = -1,
-        music = "",
         actions = [basher = 14, digger = 4, floater = 14, miner = 25, slider = 25],
         levelsize = [1600, 1200],
     ],

@@ -10,7 +10,6 @@
         difficulty = 55,
         playable = 1,
         comment = [],
-        music = "none",
         actions = [blocker = 5, bomber = 5, jumper = 100, slider = 30],
         levelsize = [2156, 1001],
     ],

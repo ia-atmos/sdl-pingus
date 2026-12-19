@@ -8,7 +8,6 @@
         number_of_pingus = 15,
         number_to_save = 5,
         time = -1,
-        music = "",
         actions = [
             basher = 10,
             bomber = 10,

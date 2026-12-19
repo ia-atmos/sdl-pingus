@@ -21,7 +21,6 @@
             jumper = 5,
             miner = 5,
         ],
-        music = "none",
         levelsize = [875, 950],
     ],
     objects = [

@@ -16,7 +16,6 @@
             blocker = 1,
             climber = 1,
         ],
-        music = "none",
         levelsize = [1216, 576],
     ],
     objects = [

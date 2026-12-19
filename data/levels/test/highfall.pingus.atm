@@ -10,7 +10,6 @@
         time = -1,
         difficulty = 0,
         playable = 1,
-        music = "",
         actions = [
             basher = 20,
             blocker = 20,

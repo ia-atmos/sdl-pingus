@@ -11,7 +11,6 @@
         playable = 0,
         comment = [],
         actions = [basher = 1, blocker = 1, bridger = 20, digger = 5, miner = 1],
-        music = "none",
         levelsize = [1100, 1200],
     ],
     objects = [

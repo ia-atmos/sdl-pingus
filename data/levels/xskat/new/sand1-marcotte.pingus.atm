@@ -9,7 +9,6 @@
         number_to_save = 15,
         time = -1,
         playable = 1,
-        music = "none",
         actions = [
             basher = 2,
             blocker = 3,

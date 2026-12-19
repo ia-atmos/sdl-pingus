@@ -46,7 +46,9 @@
 #   - `_` and `-` in names are the same (`laser_exit`, `intro-story`);
 #   - a field that appears twice in a table keeps its first value;
 #   - a bare symbol as a value becomes a string;
-#   - the lexeme of a number (`.5` is `0.5`).
+#   - the lexeme of a number (`.5` is `0.5`);
+#   - a `music` of `""` or `"none"` (no music) is left out: the field is
+#     nil.
 
 import os
 import re
@@ -69,6 +71,10 @@ LISTS = {
     'objects', 'pages', 'levels', 'nodes', 'edges', 'positions',
     'images', 'glyphs',
 }
+
+# A field `music` with no music, left out (the game tests nil).
+def no_music (v):
+    return v[0] == 'music' and len(v) == 2 and v[1] in ('', 'none')
 
 # Fields whose strings are enumerations.
 ENUMS = { 'modifier', 'type', 'direction', 'origin', 'action' }
@@ -224,6 +230,8 @@ def body_to_atm (t, name, rest, path):
                 k = name_to_atm(v[0])
                 if v[0] in seen:
                     continue                    # loss: the first one stays
+                if no_music(v):
+                    continue                    # loss: no music is nil
                 assert k not in seen, (path, 'name collision', k)
                 assert k != 'tag', (path, 'field `tag`')
                 seen.add(v[0])
@@ -411,7 +419,8 @@ def normal (x):
             for v in rest:
                 if v[0] not in seen:
                     seen.add(v[0])
-                    out.append(v)
+                    if not no_music(v):
+                        out.append(v)
             rest = out
         return [head] + [ normal(v) for v in rest ]
     elif isinstance(x, Sym):

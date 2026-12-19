@@ -9,7 +9,6 @@
         time = -1,
         playable = 1,
         actions = [blocker = 5, bomber = 5, bridger = 10, miner = 2, slider = 5],
-        music = "none",
         levelsize = [1504, 928],
     ],
     objects = [

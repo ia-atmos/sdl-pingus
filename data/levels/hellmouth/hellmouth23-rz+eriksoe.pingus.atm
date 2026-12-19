@@ -8,7 +8,6 @@
         number_of_pingus = 50,
         number_to_save = 45,
         time = -1,
-        music = "",
         actions = [
             bridger = 2,
             climber = 20,

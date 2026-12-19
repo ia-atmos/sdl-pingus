@@ -10,7 +10,6 @@
         difficulty = 10,
         playable = 1,
         comment = [],
-        music = "none",
         actions = [floater = 10, jumper = 20, slider = 20],
         levelsize = [1025, 604],
     ],

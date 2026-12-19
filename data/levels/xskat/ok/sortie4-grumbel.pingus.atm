@@ -11,7 +11,6 @@
         playable = 1,
         comment = [],
         actions = [blocker = 1, bomber = 10, bridger = 10, slider = 5],
-        music = "none",
         levelsize = [1728, 600],
     ],
     objects = [

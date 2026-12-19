@@ -16,7 +16,6 @@
             digger = 5,
             floater = 20,
         ],
-        music = "none",
         levelsize = [1728, 1312],
     ],
     objects = [

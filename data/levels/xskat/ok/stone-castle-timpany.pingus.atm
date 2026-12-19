@@ -16,7 +16,6 @@
             bridger = 10,
             climber = 10,
         ],
-        music = "none",
         levelsize = [2016, 600],
     ],
     objects = [

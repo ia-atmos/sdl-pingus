@@ -11,7 +11,6 @@
         playable = 0,
         comment = [],
         actions = [basher = 20, digger = 20, jumper = 20, miner = 20],
-        music = "none",
         levelsize = [2000, 800],
     ],
     objects = [

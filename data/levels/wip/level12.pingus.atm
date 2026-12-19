@@ -8,7 +8,6 @@
         number_to_save = 30,
         time = -1,
         actions = [blocker = 20, bomber = 20, bridger = 50, digger = 20, jumper = 200],
-        music = "none",
         levelsize = [2016, 800],
     ],
     objects = [

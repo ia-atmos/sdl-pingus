@@ -9,7 +9,6 @@
         time = 5000,
         playable = 1,
         actions = [digger = 20],
-        music = "none",
         levelsize = [1200, 600],
     ],
     objects = [

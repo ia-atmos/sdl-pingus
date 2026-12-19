@@ -9,7 +9,6 @@
         time = -1,
         comment = "I think 4 blockers are needed -Phlog",
         actions = [basher = 5, blocker = 3, bomber = 3, bridger = 25, digger = 5],
-        music = "none",
         levelsize = [1600, 600],
     ],
     objects = [

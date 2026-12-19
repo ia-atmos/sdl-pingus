@@ -10,7 +10,6 @@
         difficulty = 40,
         playable = 1,
         comment = [],
-        music = "none",
         actions = [jumper = 40, basher = 20, bridger = 30],
         levelsize = [800, 800],
     ],

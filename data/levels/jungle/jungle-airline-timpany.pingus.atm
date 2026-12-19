@@ -18,7 +18,6 @@
             floater = 30,
             jumper = 30,
         ],
-        music = "none",
         levelsize = [864, 1216],
     ],
     objects = [

@@ -8,7 +8,6 @@
         number_of_pingus = 50,
         number_to_save = 20,
         time = -1,
-        music = "",
         actions = [jumper = 50],
         levelsize = [2000, 1000],
     ],

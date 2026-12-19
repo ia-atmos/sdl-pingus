@@ -16,7 +16,6 @@
             miner = 1,
             digger = 5,
         ],
-        music = "none",
         levelsize = [1024, 1216],
     ],
     objects = [

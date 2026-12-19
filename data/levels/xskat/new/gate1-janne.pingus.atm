@@ -10,7 +10,6 @@
         difficulty = 42,
         playable = 1,
         comment = [],
-        music = "none",
         actions = [basher = 5, blocker = 5, jumper = 5, bomber = 5, digger = 5],
         levelsize = [1200, 600],
     ],

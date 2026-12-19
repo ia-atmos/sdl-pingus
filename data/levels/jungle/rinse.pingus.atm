@@ -12,7 +12,6 @@
             "of plant and stuck on the left side of the map (at the top) too easily.",
         ],
         actions = [basher = 20, blocker = 10, bomber = 10, bridger = 20],
-        music = "none",
         levelsize = [1024, 600],
     ],
     objects = [

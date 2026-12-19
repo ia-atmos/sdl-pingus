@@ -16,7 +16,6 @@
             climber = 20,
             digger = 20,
         ],
-        music = "none",
         levelsize = [1312, 1120],
     ],
     objects = [

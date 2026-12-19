@@ -353,13 +353,12 @@ func sound (name, vol) {
 
 ;; The music that plays, from screen to screen, until another replaces
 ;; it: `music(name)` tells the task `Music`, which lives over the
-;; screens. The same name goes on; none stops it: nil, or, in the data of
-;; the levels, "" or "none", which become nil here, at the entry. A music
-;; stops when its value goes, at the end of the block that holds it.
+;; screens. The same name goes on; nil stops it (the data have no
+;; `music` where there is none, tools/convert.py). A music stops when its
+;; value goes, at the end of the block that holds it.
 
 func music (name) {
-    val none = (name == nil) || (#name == 0) || is.deep(name, "none")
-    emit @:global :music [name=if none => nil => data.copy(name)]
+    emit @:global :music [name=data.copy(name)]
 }
 
 task Music () {

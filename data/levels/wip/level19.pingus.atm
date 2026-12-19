@@ -22,7 +22,6 @@
             miner = 20,
             slider = 20,
         ],
-        music = "none",
         levelsize = [800, 600],
     ],
     objects = [

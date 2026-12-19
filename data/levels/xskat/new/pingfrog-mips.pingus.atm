@@ -10,7 +10,6 @@
         difficulty = 70,
         playable = 1,
         comment = [],
-        music = "none",
         actions = [
             basher = 10,
             blocker = 10,

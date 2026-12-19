@@ -10,7 +10,6 @@
         difficulty = 40,
         playable = 0,
         comment = [],
-        music = "none",
         actions = [],
         levelsize = [1024, 768],
     ],

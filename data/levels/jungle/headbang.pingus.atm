@@ -18,7 +18,6 @@
             bridger = 5,
             bomber = 1,
         ],
-        music = "none",
         levelsize = [800, 480],
     ],
     objects = [

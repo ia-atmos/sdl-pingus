@@ -8,7 +8,6 @@
         number_of_pingus = 50,
         number_to_save = 40,
         time = -1,
-        music = "none",
         actions = [blocker = 10, bomber = 10, bridger = 10, floater = 5, miner = 10],
         levelsize = [1920, 1200],
     ],

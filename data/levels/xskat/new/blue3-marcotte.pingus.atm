@@ -10,7 +10,6 @@
         difficulty = 55,
         playable = 1,
         comment = [],
-        music = "none",
         actions = [bomber = 4, bridger = 6, climber = 30],
         levelsize = [600, 800],
     ],

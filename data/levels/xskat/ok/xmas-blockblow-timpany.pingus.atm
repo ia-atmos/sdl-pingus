@@ -14,7 +14,6 @@
             "in wall errors",
         ],
         actions = [blocker = 20, bomber = 20],
-        music = "none",
         levelsize = [800, 1600],
     ],
     objects = [

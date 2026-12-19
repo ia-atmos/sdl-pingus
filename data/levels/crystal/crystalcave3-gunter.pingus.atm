@@ -10,7 +10,6 @@
         difficulty = 40,
         playable = 1,
         comment = [],
-        music = "none",
         actions = [bridger = 1, miner = 1, blocker = 1, digger = 1, floater = 1],
         levelsize = [800, 800],
     ],

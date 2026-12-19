@@ -10,7 +10,6 @@
         difficulty = 2,
         playable = 1,
         comment = "",
-        music = "none",
         actions = [basher = 2, blocker = 1, bridger = 21, digger = 2, miner = 1],
         levelsize = [2000, 1000],
     ],

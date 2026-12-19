@@ -10,7 +10,6 @@
         difficulty = 0,
         playable = 1,
         comment = "",
-        music = "none",
         actions = [
             blocker = 5,
             bomber = 5,

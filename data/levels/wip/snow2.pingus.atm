@@ -17,7 +17,6 @@
             floater = 20,
             miner = 0,
         ],
-        music = "none",
         levelsize = [5000, 640],
     ],
     objects = [

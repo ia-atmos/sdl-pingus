@@ -9,7 +9,6 @@
         number_to_save = 30,
         time = -1,
         actions = [blocker = 20],
-        music = "none",
         levelsize = [1504, 1312],
     ],
     objects = [
