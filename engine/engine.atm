@@ -413,7 +413,7 @@ pin OPTIONS = [
     autoscroll = true,          ;; scroll at the borders (fullscreen or grab)
     dragdrop   = false,         ;; the right button drags the level
     fps        = false,         ;; the frames per second, on top
-    resolution = "800x600",     ;; the size of the window
+    resolution = [w=800, h=600], ;; the size of the window
     lang       = :en,
     master     = 100,           ;; volumes, 0 to 100
     sound      = 100,

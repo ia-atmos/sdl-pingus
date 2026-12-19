@@ -80,14 +80,14 @@ logged here: what, the options, the choice, and why.
 ## 6. The texts left after the review of strings
 
 - **What.** After f245cd5 (the language as a tag), 7f7a642 (the credits
-  markers read once) and 67b97b6 (music none at the entry, empty texts
-  by length), `is.deep` is left on: path parts (`..`, `.`), the music
-  file names and the `"none"` of the level data (once, in `music()`),
-  the `PINGUS_TRACE` variable, the suffix in `main.atm`, and the
-  `ChoiceBox` of the options, whose resolutions are texts (`"800x600"`).
-- **Options.** (a) Keep. (b) Resolutions as data `[w, h]`, with names
-  to show them; the level data with `music = nil`.
-- **Choice.** (a), keep.
-- **Why.** These are texts by nature (files, paths, the environment, a
-  size written as the player reads it); (b) changes the saves again and
-  323 level files made by the converter, for no change of behavior.
+  markers read once) and 67b97b6 (empty texts by length), `is.deep` was
+  left on the music sentinels of the level data (`""`, `"none"`) and on
+  the resolutions (`"800x600"`), besides real texts.
+- **Options.** (a) Keep. (b) The converter leaves out the music with no
+  music (nil); the resolutions are data `[w, h]`.
+- **Choice.** (b), by the author ("Sim, converter"): a438343 and the
+  commit of the resolutions; the older saves are read.
+- **Left.** `is.deep` stays only on real texts: path parts (`..`, `.`),
+  music file names, the `PINGUS_TRACE` variable, the suffix in
+  `main.atm`, and the choice of the options (data and tags, compared by
+  content).
