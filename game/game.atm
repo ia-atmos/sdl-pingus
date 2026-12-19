@@ -119,7 +119,6 @@ task Game (path, orders) {
             allowed = head.number_of_pingus, to_save = head.number_to_save,
         ],
         actions = if head.actions => data.copy(head.actions) => [],
-        next = acts@0,
         time = 0,
         hud = [],               ;; the rectangles of the panel, the small map, the buttons
         limit = if head.time == nil => -1 => head.time,
@@ -265,7 +264,7 @@ task Game (path, orders) {
         spawn @buttons hud.ActionButton(g, i, a, #acts)
     }
     spawn hud.ActionKeys(g, acts)
-    spawn playfield.Playfield(g)
+    spawn playfield.Playfield(g, buttons)
     val ords = orders || os.getenv("PINGUS_ORDERS")
     val order = if ords && (!is.deep(ords, "")) => spawn Orders(g, ords)
 

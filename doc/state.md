@@ -113,7 +113,6 @@ What remains mutable in Atmos is data, each one listed with the reason:
   the labels of `ff62184`, are reverted).
 - `var act, prev` in the loop of actions: the result of the previous
   action, which is the next one to run.
-- `g.next`: the action selected by the player, which the buttons show.
 - velocities, positions, counters of the panel, the frame of a sprite
   (inside the sprite), the thickness of an ice block, the height of a
   door, the letters shown of a story: data that is drawn.

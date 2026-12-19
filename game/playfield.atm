@@ -37,13 +37,20 @@ func on_hud (g, x, y) {
     (g.hud -> iter.v -> any \{ eng.inside(it, x, y) } -> run)
 }
 
-task Playfield (g) {
+;; The action of the selected button, if any.
+func selected (buttons) {
+    loop b in buttons {
+        until b ?? ::selected::, b.act
+    }
+}
+
+task Playfield (g, buttons) {
     par {
         ;; a click on a pingu gives it the selected action, if there is
         ;; one left
         loop e on :mouse.button.dn -> filter \{ (it.button == :left) && !on_hud(g, it.x, it.y) } {
             val t = pingu_at(g, e.x, e.y)
-            val act = g.next
+            val act = selected(buttons)
             if t && act && pingu.can(t, act) && ((g.actions@act || 0) > 0) {
                 set g.actions@act -= 1
                 emit @t :pingu.go [act=act]
@@ -137,7 +144,7 @@ task Playfield (g) {
                 val q = t
                 val x = q.x - eng.CAM.x
                 val y = q.y - 16 - eng.CAM.y
-                center(if pingu.allowed(q.act, g.next) => good => bad, x, y)
+                center(if pingu.allowed(q.act, selected(buttons)) => good => bad, x, y)
                 center(if q.dir == -1 => left => right, x, y)
                 var s = eng.tr(q.act)
                 if q.act == :bridger {
