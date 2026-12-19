@@ -101,21 +101,25 @@ task RainDrop (g, x) {
     pin pos = [x=x, y=-32]
     val m = 1.0 + (math.random() * 3.0)
     val name = if math.random(3) == 0 => "particles/rain2" => "particles/rain1"
-    pin hit = \{
+    pin on_ground = \{
         val px = pg.map_get(body.trunc(pos.x), body.trunc(pos.y))
-        ((px != pg.GP.nothing) && (px != pg.GP.outofscreen) && (math.random(2) == 0)) || (pos.y > g.h)
+        (px != pg.GP.nothing) && (px != pg.GP.outofscreen) && (math.random(2) == 0)
     }
-    par :any {
+    ;; whether it splashes: on the ground, or at the end of its sprite;
+    ;; not below the level
+    val splash = par :any {
         await eng.Sprite(name, pos, &[world=true])
+        pos.y <= g.h
     } with {
         loop on :tick {
-            until hit()
+            until on_ground(), true
+            until pos.y > g.h, false
             set pos.x -= 5 * m
             set pos.y += 16 * m
         }
     }
     ;; the splash lasts 4 ticks, as the original
-    if pos.y <= g.h {
+    if splash {
         par :any {
             await eng.Sprite("particles/rain_splash", pos, &[world=true, still=true])
         } with {
