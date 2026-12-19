@@ -147,8 +147,8 @@ the map in `engine/pingus.h`, a cache of the drawing in C (the class
 performance of hot pixel loops), not a state of the game (#46).
 
 Kept as data (no `if` decides on them, or they are what is drawn):
-`ff.n` of the clock and `speed.k` of the worldmap (multipliers), the
-target `dst.node` of the walking pingu, `g.next` (the selected button,
-drawn), `p.wall`, `p.fall` and `p.bricks` (abilities and bricks, as the
+the target `dst.node` of the walking pingu, `p.wall`, `p.fall` and `p.bricks` (abilities and bricks, as the
 original), the letters `shown` of a story, the caches of images, sounds
-and fonts.
+and fonts. The fast forward of the clock and of the worldmap, and the
+selected action button, were fields too (`ff.n`, `speed.k`, `g.next`):
+they are labels since the general review (`::fast::`, `::selected::`).

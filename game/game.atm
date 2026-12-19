@@ -56,17 +56,17 @@ task Orders (g, s) {
 ;; lets the objects drawn before them (exits, teleporters, ...) react
 ;; to where the pingus are now.
 task Clock (g) {
-    pin ff = [n=1]              ;; ticks per 20ms: 4 with fast forward
-    spawn {
+    ;; fast forward: 4 ticks per 20ms while at `::fast::`
+    pin ff = spawn {
         loop {
+            ::normal::
             await :game.ff.on
-            set ff.n = 4
+            ::fast::
             await :game.ff.off
-            set ff.n = 1
         }
     }
     loop on 20ms {
-        loop in ff.n {
+        loop in (if ff ?? ::fast:: => 4 => 1) {
             set g.time += 1
             emit @:parent :tick
             emit @:parent :tock
