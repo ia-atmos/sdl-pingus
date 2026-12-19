@@ -115,13 +115,13 @@ func wm_cam (wm, x, y) {
 ;; dot where it stands ends it, with that dot.
 task WmPingu (wm, at) {
     pin pos = [x=wm.nodes@at.x, y=wm.nodes@at.y, dir=0]
-    pin speed = [k=1]
-    spawn {
+    ;; fast forward: 4 times as fast while at `::fast::`
+    pin ff = spawn {
         loop {
+            ::normal::
             await :key.dn -> filter \{ is.in(eng.key(it), &['f', :Space]) }
-            set speed.k = 4
+            ::fast::
             await :key.up -> filter \{ is.in(eng.key(it), &['f', :Space]) }
-            set speed.k = 1
         }
     }
     spawn {
@@ -163,7 +163,7 @@ task WmPingu (wm, at) {
                     } with {
                         var t = 0.0
                         loop us on :clock {
-                            set t = math.min(len, t + ((us / 1000000) * 100 * speed.k))
+                            set t = math.min(len, t + ((us / 1000000) * 100 * (if ff ?? ::fast:: => 4 => 1)))
                             set pos.x = a.x + (((b.x - a.x) * t) / len)
                             set pos.y = a.y + (((b.y - a.y) * t) / len)
                             until t >= len
