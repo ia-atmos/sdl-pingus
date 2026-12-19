@@ -24,13 +24,13 @@ task Credits () {
                 val c = l@(0, 1)
                 val s = l@(1, #)
                 ifs {
-                    c ?? ("-") => {
+                    is.deep(c, "-") => {
                         if (yy > common.BOARD.y) && (yy < common.BOARD.y + common.BOARD.h - 40) {
                             eng.text(eng.FONT.chalk_normal, s, cx, yy, :center)
                         }
                         set yy += 25
                     }
-                    c ?? ("_") => {
+                    is.deep(c, "_") => {
                         if (yy > common.BOARD.y) && (yy < common.BOARD.y + common.BOARD.h - 60) {
                             eng.text(eng.FONT.chalk_large, s, cx, yy, :center)
                         }

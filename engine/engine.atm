@@ -6,7 +6,7 @@
 ;; terminates when an animation that does not loop ends. Its users keep
 ;; no frame counters and no "is finished" flags: they await the sprite.
 
-import string, vector, iter, io, to, data
+import string, vector, iter, io, to, data, is
 val pg = import "gfx.atm"
 
 ;;; FILES ;;;
@@ -46,8 +46,8 @@ func path_norm (path) {
     pin out = []
     loop _, s in vector.slices(path, "/") {
         ifs {
-            s ?? ("..") => vector.remove(out)
-            s ?? (".")  => nil
+            is.deep(s, "..") => vector.remove(out)
+            is.deep(s, ".")  => nil
             else      => vector.insert(out, s)
         }
     }
@@ -298,15 +298,15 @@ func break_lines (f, s, w) {
     pin lines = []
     var cur = ""
     loop word in (s, " ") -> iter.slices -> filter \{ #it > 0 } {
-        val try = if cur ?? ("") => word => cur ++ " " ++ word
-        if (text_width(f, try) > w) && (cur !? ("")) {
+        val try = if is.deep(cur, "") => word => cur ++ " " ++ word
+        if (text_width(f, try) > w) && (!is.deep(cur, "")) {
             vector.insert(lines, cur)
             set cur = word
         } else {
             set cur = try
         }
     }
-    if cur !? ("") {
+    if !is.deep(cur, "") {
         vector.insert(lines, cur)
     }
     vector.join(lines, "\n")
@@ -335,7 +335,7 @@ func tr (s) {
 }
 
 func lang_set (code) {
-    set LANG.texts = if (code == nil) || (code ?? ("en")) => nil =>
+    set LANG.texts = if (code == nil) || (is.deep(code, "en")) => nil =>
         data_load("data/po/" ++ code ++ ".po.atm").texts
 }
 
@@ -357,7 +357,7 @@ func sound (name, vol) {
 ;; music stops when its value goes, at the end of the block that holds it.
 
 func none (name) {
-    (name == nil) || (name ?? ("")) || (name ?? ("none"))
+    (name == nil) || (is.deep(name, "")) || (is.deep(name, "none"))
 }
 
 func music (name) {
@@ -375,7 +375,7 @@ task Music () {
             } else {
                 sdl.music_stop()
             }
-            val nxt = await :music -> filter \{ !(none(it.name) && none(name)) && !(name && (name ?? it.name)) }
+            val nxt = await :music -> filter \{ !(none(it.name) && none(name)) && !(name && is.deep(name, it.name)) }
             nxt.name
         }
     }

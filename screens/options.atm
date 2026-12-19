@@ -9,7 +9,7 @@
 ;; of 32 pixels. The renderer of the original (sdl or opengl) has no
 ;; counterpart here: the port has one renderer.
 
-import math, vector, to, data
+import math, vector, to, data, is, string
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val common = import "common.atm"
@@ -76,7 +76,7 @@ task ChoiceBox (key, s, choices, col, row, names) {
         loop {
             val e = await :mouse.button.dn -> filter \{ (it.button == :left) && eng.inside(box, it.x, it.y) }
             val i = loop j, c in choices {
-                until c ?? eng.OPTIONS@key, j
+                until is.deep(c, eng.OPTIONS@key), j
             } || 0
             val d = if (e.x - box.x) > (box.w // 2) => 1 => (#choices - 1)
             option_set(key, choices@((i + d) % #choices))
@@ -162,7 +162,7 @@ task Options () {
     spawn ChoiceBox(:resolution, :resolution, RESOLUTIONS, 1, 0)
     ;; the languages in the order of their names, as the original
     pin ls = eng.langs()
-    vector.sort(ls, \(a, b) { (LANG_NAMES@(to.tag(a, :name)) || a) < (LANG_NAMES@(to.tag(b, :name)) || b) })
+    vector.sort(ls, \(a, b) { string.compare(LANG_NAMES@(to.tag(a, :name)) || a, LANG_NAMES@(to.tag(b, :name)) || b) == :lt })
     spawn ChoiceBox(:lang,       :language,   ls,          1, 3, LANG_NAMES)
     spawn SliderBox(:master, :master_volume, 1, 5)
     spawn SliderBox(:sound,  :sound_volume,  1, 6)
