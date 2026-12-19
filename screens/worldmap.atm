@@ -211,7 +211,7 @@ task WmDot (wm, n, v) {
                         }
                     } with {
                         loop {
-                            await :mouse.button.dn -> filter \{ it.button == :left }
+                            await :mouse.button.dn &[button=:left]
                             if open && ok {
                                 emit @v :wm.click [node=n.name]
                             } else {

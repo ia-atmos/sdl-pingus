@@ -174,7 +174,7 @@ task FakeExit (g, o) {
         par :any {
             await s
         } with {
-            await :sprite.frame -> filter \{ it.n == 4 }
+            await :sprite.frame &[n=4]
             loop t in g.pingus {
                 if zone(t) {
                     emit @t :pingu.set [act=:splashed]
@@ -205,8 +205,8 @@ task Hammer (g, o) {
 ;;; TELEPORTER ;;;
 
 ;; TeleporterZone(g, pos, target): moves the pingus that enter the zone
-;; to the target, and tells the teleporter (`:tele.go`) and the target,
-;; through the game (`:teleport [id]`). As the original, it checks the
+;; to the target, and tells the teleporter (`:tele.go`) and the target
+;; (`:teleport`, at its object). As the original, it checks the
 ;; zone at each tick.
 task TeleporterZone (g, pos, target) {
     loop on :tock {
@@ -219,7 +219,7 @@ task TeleporterZone (g, pos, target) {
                 }
             }
             emit @:parent :tele.go
-            emit @2 :teleport [id=target.id]      ;; the pool of the teleporter
+            emit @target :teleport
         }
     }
 }
@@ -244,11 +244,11 @@ task Teleporter (g, o, target) {
 task TeleporterTarget (g, o) {
     pin pos = [x=o.position@0, y=o.position@1]
     val img = "worldobjs/teleportertarget"
-    watching :teleport -> filter \{ it.id == o.id } {
+    watching @o :teleport {
         await eng.Sprite(img, pos, &[world=true, still=true])
     }
     loop {
-        watching :teleport -> filter \{ it.id == o.id } {
+        watching @o :teleport {
             await eng.Sprite(img, pos, &[world=true, loop=false])
             await eng.Sprite(img, pos, &[world=true, still=true])
         }
@@ -374,7 +374,7 @@ task SwitchDoor (g, o) {
             }
         }
     }
-    await :door.open -> filter \{ it.id == o.id }
+    await :door.open &[id=o.id]
     loop on :tock {
         until door.h == 0
         set door.h -= 1

@@ -48,7 +48,7 @@ task Playfield (g, buttons) {
     par {
         ;; a click on a pingu gives it the selected action, if there is
         ;; one left
-        loop e on :mouse.button.dn -> filter \{ (it.button == :left) && !on_hud(g, it.x, it.y) } {
+        loop e on :mouse.button.dn &[button=:left] -> filter \{ !on_hud(g, it.x, it.y) } {
             val t = pingu_at(g, e.x, e.y)
             val act = selected(buttons)
             if t && act && pingu.can(t, act) && ((g.actions@act || 0) > 0) {
@@ -61,8 +61,8 @@ task Playfield (g, buttons) {
         ;; level follows the mouse (drag and drop), or scrolls at a speed
         ;; from the point of the click (a band)
         loop {
-            val e = await :mouse.button.dn -> filter \{ (it.button == :right) && !on_hud(g, it.x, it.y) }
-            watching :mouse.button.up -> filter \{ it.button == :right } {
+            val e = await :mouse.button.dn &[button=:right] -> filter \{ !on_hud(g, it.x, it.y) }
+            watching :mouse.button.up &[button=:right] {
                 if eng.OPTIONS.dragdrop {
                     val cx, cy = eng.CAM.x, eng.CAM.y
                     loop on :mouse.motion {
@@ -119,7 +119,7 @@ task Playfield (g, buttons) {
                 :Arrow.Up       => (0, -1)
                 else    => (0, 1)
             }
-            watching :key.up -> filter \{ it.key == e.key } {
+            watching :key.up &[key=e.key] {
                 loop us on :clock {
                     set eng.CAM.x += dx * (us // 2000)
                     set eng.CAM.y += dy * (us // 2000)

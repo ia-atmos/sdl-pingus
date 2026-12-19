@@ -16,11 +16,12 @@ val playfield = import "playfield.atm"
 
 ;;; ACTION BUTTONS ;;;
 
-;; ActionButton(g, i, act, n): the button `i` of `n`, for the action
+;; ActionButton(g, i, act, n, buttons): the button `i` of `n`, in the
+;; pool `buttons`, for the action
 ;; `act` (`pub.act`). It is either selected (`::selected::`, which the
 ;; playfield reads) or not, and goes from one to the other.
 
-task ActionButton (g, i, act, n) {
+task ActionButton (g, i, act, n, buttons) {
     set pub = [act=act]
     pin r = [x=0, y=(pg.H//2) + (i*38) - ((n*38)//2) - 19, w=60, h=38]
     vector.insert(g.hud, data.copy(r))     ;; the clicks here are not of the playfield
@@ -31,15 +32,15 @@ task ActionButton (g, i, act, n) {
     }
     ;; not selected: until clicked, or selected by key; the click is
     ;; announced after the watching, which the announce itself would
-    ;; abort, to the pool of the buttons (`@2` from this inner task)
+    ;; abort, to the pool of the buttons
     val task Idle () {
-        val clicked = watching :game.select -> filter \{ it.i == i } {
+        val clicked = watching :game.select &[i=i] {
             spawn eng.Sprite("core/buttons/buttonbackground", r)
             spawn eng.Sprite(name, sp) <- &[anchor=:center, still=true]
             await eng.Click(r)
         }
         if clicked {
-            emit @2 :game.select [i=i, act=act]
+            emit @buttons :game.select [i=i, act=act]
         }
     }
     par {
@@ -127,7 +128,7 @@ task SmallMap (g) {
     }
     par {
         loop {
-            val e = await :mouse.button.dn -> filter \{ (it.button == :left) && eng.inside(r, it.x, it.y) }
+            val e = await :mouse.button.dn &[button=:left] -> filter \{ eng.inside(r, it.x, it.y) }
             cam_to(e.x, e.y)
             watching :mouse.button.up {
                 loop m on :mouse.motion -> filter \{ eng.inside(r, it.x, it.y) } {
@@ -195,12 +196,12 @@ task FastForward (g) {
         loop {
             watching :game.ff.on {
                 spawn eng.Sprite("core/buttons/hbuttonbgb", r)
-                await :mouse.button.dn -> filter \{ (it.button == :left) && eng.inside(r, it.x, it.y) }
+                await :mouse.button.dn &[button=:left] -> filter \{ eng.inside(r, it.x, it.y) }
                 emit @:parent :game.ff.on
             }
             watching :game.ff.off {
                 spawn eng.Sprite("core/buttons/hbuttonbg", r)
-                await :mouse.button.up -> filter \{ it.button == :left }
+                await :mouse.button.up &[button=:left]
                 emit @:parent :game.ff.off
             }
         }

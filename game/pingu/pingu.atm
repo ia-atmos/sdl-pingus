@@ -175,7 +175,7 @@ task Pingu (g, x, y, dir, owner) {
     }
     trace(g, p, end)
     pingu_out(g, end)
-    emit @2 :pingu.out          ;; to the game, the owner of the pool
+    emit @(g.counter) :pingu.out    ;; to the game, at the counter
     end
 }
 

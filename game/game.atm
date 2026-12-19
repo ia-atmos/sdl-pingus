@@ -266,7 +266,7 @@ task Game (path, orders) {
     spawn hud.Pause(g, pause)
     pin buttons = tasks()
     loop i, a in acts {
-        spawn @buttons hud.ActionButton(g, i, a, #acts)
+        spawn @buttons hud.ActionButton(g, i, a, #acts, buttons)
     }
     spawn hud.ActionKeys(g, acts)
     spawn playfield.Playfield(g, buttons)
@@ -280,14 +280,14 @@ task Game (path, orders) {
     val c = g.counter
     val quit = par :any {
         if (c.released < c.allowed) || (c.alive > 0) {
-            await :pingu.out -> filter \{ (c.released == c.allowed) && (c.alive == 0) }
+            await @c :pingu.out -> filter \{ (c.released == c.allowed) && (c.alive == 0) }
         } else {
             await :tick
         }
     } with {
         await :game.armageddon
         if c.alive > 0 {
-            await :pingu.out -> filter \{ c.alive == 0 }
+            await @c :pingu.out -> filter \{ c.alive == 0 }
         } else {
             await :tick
         }

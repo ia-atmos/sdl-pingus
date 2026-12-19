@@ -20,14 +20,14 @@ task Spike (g, o) {
         par :any {
             await eng.Sprite("traps/spike", pos, &[world=true, loop=true])
         } with {
-            await :sprite.frame -> filter \{ it.n == 3 }
-            watching :sprite.frame -> filter \{ it.n == 4 } {
+            await :sprite.frame &[n=3]
+            watching :sprite.frame &[n=4] {
                 spike_kill(g, pos)
                 loop on :tick {
                     spike_kill(g, pos)
                 }
             }
-            await :sprite.frame -> filter \{ it.n == 13 }
+            await :sprite.frame &[n=13]
         }
     }
 }

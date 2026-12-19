@@ -433,8 +433,8 @@ func inside (r, x, y) {
 task Click (r, but) {
     val b = but || :left
     loop {
-        await :mouse.button.dn -> filter \{ (it.button == b) && inside(r, it.x, it.y) }
-        val e = await :mouse.button.up -> filter \{ it.button == b }
+        await :mouse.button.dn &[button=b] -> filter \{ inside(r, it.x, it.y) }
+        val e = await :mouse.button.up &[button=b]
         until inside(r, e.x, e.y)
     }
 }
