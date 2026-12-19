@@ -271,7 +271,7 @@ task Game (path, orders) {
     spawn hud.ActionKeys(g, acts)
     spawn playfield.Playfield(g, buttons)
     val ords = orders || os.getenv("PINGUS_ORDERS")
-    val order = if ords && (!is.deep(ords, "")) => spawn Orders(g, ords)
+    val order = if ords && (#ords > 0) => spawn Orders(g, ords)
 
     ;; the goal: all pingus out, all gone after the armageddon, or the
     ;; time is over; or the player quits

@@ -298,15 +298,15 @@ func break_lines (f, s, w) {
     pin lines = []
     var cur = ""
     loop word in (s, " ") -> iter.slices -> filter \{ #it > 0 } {
-        val try = if is.deep(cur, "") => word => cur ++ " " ++ word
-        if (text_width(f, try) > w) && (!is.deep(cur, "")) {
+        val try = if #cur == 0 => word => cur ++ " " ++ word
+        if (text_width(f, try) > w) && (#cur > 0) {
             vector.insert(lines, cur)
             set cur = word
         } else {
             set cur = try
         }
     }
-    if !is.deep(cur, "") {
+    if #cur > 0 {
         vector.insert(lines, cur)
     }
     vector.join(lines, "\n")
@@ -353,15 +353,13 @@ func sound (name, vol) {
 
 ;; The music that plays, from screen to screen, until another replaces
 ;; it: `music(name)` tells the task `Music`, which lives over the
-;; screens. The same name goes on; none (nil, "", "none") stops it. A
-;; music stops when its value goes, at the end of the block that holds it.
-
-func none (name) {
-    (name == nil) || (is.deep(name, "")) || (is.deep(name, "none"))
-}
+;; screens. The same name goes on; none stops it: nil, or, in the data of
+;; the levels, "" or "none", which become nil here, at the entry. A music
+;; stops when its value goes, at the end of the block that holds it.
 
 func music (name) {
-    emit @:global :music [name=data.copy(name)]
+    val none = (name == nil) || (#name == 0) || is.deep(name, "none")
+    emit @:global :music [name=if none => nil => data.copy(name)]
 }
 
 task Music () {
@@ -369,13 +367,14 @@ task Music () {
     var name = e.name
     loop {
         set name = do {
-            pin m = if !none(name) => sdl.music("data/music/" ++ name)
+            pin m = if name => sdl.music("data/music/" ++ name)
             if m {
                 sdl.music_play(m)
             } else {
                 sdl.music_stop()
             }
-            val nxt = await :music -> filter \{ !(none(it.name) && none(name)) && !(name && is.deep(name, it.name)) }
+            ;; another name (a file name, a text), or none after a music
+            val nxt = await :music -> filter \{ if it.name => !(name && is.deep(name, it.name)) => (name != nil) }
             nxt.name
         }
     }
