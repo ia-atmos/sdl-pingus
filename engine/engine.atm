@@ -335,14 +335,14 @@ func tr (s) {
 }
 
 func lang_set (code) {
-    set LANG.texts = if (code == nil) || (is.deep(code, "en")) => nil =>
-        data_load("data/po/" ++ code ++ ".po.atm").texts
+    set LANG.texts = if (code == nil) || (code == :en) => nil =>
+        data_load("data/po/" ++ to.string(code, true) ++ ".po.atm").texts
 }
 
 ;; The languages with enough texts, with English first.
 func langs () {
-    ["en"] <++ ("data/po/index.atm" -> data_load -> iter.v
-        -> filter \{ it.texts >= 100 } -> map \{ it.lang })
+    [:en] <++ ("data/po/index.atm" -> data_load -> iter.v
+        -> filter \{ it.texts >= 100 } -> map \{ to.tag(it.lang, :name) })
 }
 
 ;;; SOUNDS ;;;
@@ -416,7 +416,7 @@ pin OPTIONS = [
     dragdrop   = false,         ;; the right button drags the level
     fps        = false,         ;; the frames per second, on top
     resolution = "800x600",     ;; the size of the window
-    lang       = "en",
+    lang       = :en,
     master     = 100,           ;; volumes, 0 to 100
     sound      = 100,
     music      = 100,

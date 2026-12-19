@@ -1,6 +1,7 @@
 #!/bin/sh
 # The options: clicks on the screen of options change them and save
-# them (an old save with `sound` and `music` as booleans gets volumes),
+# them (an old save with `sound` and `music` as booleans gets volumes;
+# one with the language as a text keeps it),
 # and the scrolling options change the view of a level: autoscroll only
 # with the mouse grabbed, drag and drop or the band with the right
 # button. Screenshots of the options screen and of the menu with the
@@ -19,6 +20,14 @@ PINGUS_HOME=$HD SDL_ATM_FRAMES=80:25 SDL_ATM_KEYS=10:dn:Function.5,60:dn:Escape 
 SDL_ATM_MOUSE="15:dn:90:370:1,16:up:90:370:1,20:dn:700:250:1,21:up:700:250:1,25:dn:700:330:1,26:mv:545:330,27:up:545:330:1,30:dn:90:255:1,31:up:90:255:1,35:mv:300:450" \
 SDL_ATM_SHOT="50:$OUT/options.png,75:$OUT/overlay.png" $BIN
 cat "$HD/.pingus-atmos.atm"
+rm -rf "$HD"
+
+# an old save with the language as a text: the language goes on, as a tag
+HD=$(mktemp -d)
+echo '[options=[lang="de"], levels=[]]' > "$HD/.pingus-atmos.atm"
+PINGUS_HOME=$HD SDL_ATM_FRAMES=40:25 SDL_ATM_KEYS=10:dn:Function.5,30:dn:Escape \
+SDL_ATM_MOUSE="15:dn:90:370:1,16:up:90:370:1" $BIN > /dev/null 2>&1
+grep -o 'lang=[^,]*' "$HD/.pingus-atmos.atm"
 rm -rf "$HD"
 
 # the scrolling, in a level: whether the view moved

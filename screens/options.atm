@@ -24,8 +24,10 @@ func options_apply () {
 }
 
 ;; the saved options over the defaults, if of the same type (the saves of
-;; the first version had `sound` and `music` as booleans)
-loop k, v in (common.SAVE.options || []) {
+;; the first version had `sound` and `music` as booleans; the older saves
+;; have the language as a text)
+loop k, x in (common.SAVE.options || []) {
+    val v = if (k == :lang) && (type(x) == :bytes) => to.tag(x, :name) => x
     if type(v) == type(eng.OPTIONS@k) {
         set eng.OPTIONS@k = v
     }
@@ -88,7 +90,7 @@ task ChoiceBox (key, s, choices, col, row, names) {
             eng.text(f, "<", box.x, box.y)
             eng.text(f, ">", box.x + box.w, box.y, :right)
             val v = eng.OPTIONS@key
-            eng.text(f, (names && names@(to.tag(v, :name))) || v, box.x + (box.w // 2), box.y, :center)
+            eng.text(f, (names && names@v) || v, box.x + (box.w // 2), box.y, :center)
         }
     }
 }
@@ -162,7 +164,7 @@ task Options () {
     spawn ChoiceBox(:resolution, :resolution, RESOLUTIONS, 1, 0)
     ;; the languages in the order of their names, as the original
     pin ls = eng.langs()
-    vector.sort(ls, \(a, b) { string.compare(LANG_NAMES@(to.tag(a, :name)) || a, LANG_NAMES@(to.tag(b, :name)) || b) == :lt })
+    vector.sort(ls, \(a, b) { string.compare(LANG_NAMES@a || to.string(a, true), LANG_NAMES@b || to.string(b, true)) == :lt })
     spawn ChoiceBox(:lang,       :language,   ls,          1, 3, LANG_NAMES)
     spawn SliderBox(:master, :master_volume, 1, 5)
     spawn SliderBox(:sound,  :sound_volume,  1, 6)
