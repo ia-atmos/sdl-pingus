@@ -195,26 +195,31 @@ task Game (path, orders) {
     ;; original counts it at the start of each update
     pin clock = spawn Clock(g)
 
-    ;; pause: the clock stops; a single step gives one tick
-    spawn {
+    ;; pause: the clock stops; a single step gives one tick; the panel
+    ;; shows it, from the labels
+    pin pause = spawn {
         loop {
+            ::running:: -> emit
             val e = await <:game.pause || :game.step>
             ;; the clock still sees the ends of fast forward: a key
             ;; pressed before the pause and released during it (IDIOMS:
             ;; a pause lets through the events that close a pair)
             mute <!<:game.ff.on || :game.ff.off>> clock(true)
-            if e ?? :game.step {
-                set g.time += 1
-                emit :tick
-                emit :tock
-            }
-            par :any {
-                await <:game.pause || :game.ff.on>
-            } with {
-                loop on :game.step {
+            do {
+                ::paused:: -> emit
+                if e ?? :game.step {
                     set g.time += 1
                     emit :tick
                     emit :tock
+                }
+                par :any {
+                    await <:game.pause || :game.ff.on>
+                } with {
+                    loop on :game.step {
+                        set g.time += 1
+                        emit :tick
+                        emit :tock
+                    }
                 }
             }
             mute clock(false)
@@ -258,7 +263,7 @@ task Game (path, orders) {
     spawn hud.Counters(g)
     spawn hud.Armageddon(g)
     spawn hud.FastForward(g)
-    spawn hud.Pause(g)
+    spawn hud.Pause(g, pause)
     pin buttons = tasks()
     loop i, a in acts {
         spawn @buttons hud.ActionButton(g, i, a, #acts)

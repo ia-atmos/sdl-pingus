@@ -33,3 +33,17 @@ logged here: what, the options, the choice, and why.
   (b) Ask for a language change.
 - **Choice.** (a); reported to `atmos` as a note for PORTS.md (a phase
   that a port reads with `??` needs a label after it, too).
+
+## 3. The pause button follows the pause of the game
+
+- **What.** The panel kept its own copy of the pause (two `watching
+  :game.pause`), but the game also pauses on `:game.step` ('s') and
+  resumes on `:game.ff.on` ('f'): after those, the button showed the
+  opposite of the game. The same state in two places (PORTS.md 0.1).
+- **Options.** (a) Keep the copy, as the port had it. (b) One pause, in
+  the game (`::running::`, `::paused::`, both `-> emit`), which the
+  button awaits (`watching @pause ::paused::`).
+- **Choice.** (b).
+- **Why.** No event and no tick change (the traces and the suite are the
+  same); only the button is drawn as the game is, as in the original,
+  where the button reads the pause of the server.

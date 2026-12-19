@@ -209,22 +209,27 @@ task FastForward (g) {
     await false
 }
 
-;; Pause: shows the state of the pause, and toggles it on click.
-task Pause (g) {
+;; Pause: shows the state of the pause of the game, the task `pause`
+;; (`::running::` or `::paused::`), and toggles it on click.
+task Pause (g, pause) {
     pin r = [x=pg.W-124, y=pg.H-65, w=38, h=60]
     vector.insert(g.hud, data.copy(r))     ;; the clicks here are not of the playfield
     pin pos = [x=r.x+19, y=r.y+30]
     spawn {
         loop {
-            watching :game.pause {
+            watching @pause ::paused:: {
                 spawn eng.Sprite("core/buttons/hbuttonbgb", r)
-                await eng.Click(r)
-                emit @:parent :game.pause
+                loop {
+                    await eng.Click(r)
+                    emit @:parent :game.pause
+                }
             }
-            watching :game.pause {
+            watching @pause ::running:: {
                 spawn eng.Sprite("core/buttons/hbuttonbg", r)
-                await eng.Click(r)
-                emit @:parent :game.pause
+                loop {
+                    await eng.Click(r)
+                    emit @:parent :game.pause
+                }
             }
         }
     }
