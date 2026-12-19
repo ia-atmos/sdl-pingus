@@ -47,3 +47,32 @@ logged here: what, the options, the choice, and why.
 - **Why.** No event and no tick change (the traces and the suite are the
   same); only the button is drawn as the game is, as in the original,
   where the button reads the pause of the server.
+
+## 4. The abilities of a pingu: fields or labels
+
+- **What.** `p.wall` and `p.fall` (climber, floater) are set by `Go` and
+  read by `can`, the walker, the faller and the playfield (`[cf]`); the
+  walker tests `p.fall` and else awaits `:pingu.ability` to show the
+  floater layer.
+- **Options.** (a) Keep them as data. (b) A task per ability, at
+  `::has:: -> emit`, read with `p.fall ?? ::has::` and awaited with
+  `await @(p.fall) ::has::`.
+- **Choice.** (a), keep.
+- **Why.** They are facts that the pingu has, shown as data by the
+  original (the `[cf]` of the cursor) and kept as variables by the Céu
+  rewrite (`wall_action`, `fall_action`); the action itself stays a field
+  by the author's decision (doubt 1), and the abilities go with it.
+  (b) also moves the trace `+climber` between two reactions to the same
+  emit, a risk for the traces.
+
+## 5. The options read where they are used
+
+- **What.** The overlay of the options tests `OPTIONS.cursor` and
+  `OPTIONS.fps` again after any `:options`; the playfield tests
+  autoscroll, fullscreen and grab at each `:clock`.
+- **Options.** (a) Keep. (b) Filter the overlay by key; events for the
+  playfield.
+- **Choice.** (a), keep.
+- **Why.** The options are saved data, changed only in the options
+  screen, while the game is muted (`:options` does not reach it): an
+  event would be lost there, and change the behavior.
