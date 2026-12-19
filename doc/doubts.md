@@ -76,3 +76,18 @@ logged here: what, the options, the choice, and why.
 - **Why.** The options are saved data, changed only in the options
   screen, while the game is muted (`:options` does not reach it): an
   event would be lost there, and change the behavior.
+
+## 6. The texts left after the review of strings
+
+- **What.** After f245cd5 (the language as a tag), 7f7a642 (the credits
+  markers read once) and 67b97b6 (music none at the entry, empty texts
+  by length), `is.deep` is left on: path parts (`..`, `.`), the music
+  file names and the `"none"` of the level data (once, in `music()`),
+  the `PINGUS_TRACE` variable, the suffix in `main.atm`, and the
+  `ChoiceBox` of the options, whose resolutions are texts (`"800x600"`).
+- **Options.** (a) Keep. (b) Resolutions as data `[w, h]`, with names
+  to show them; the level data with `music = nil`.
+- **Choice.** (a), keep.
+- **Why.** These are texts by nature (files, paths, the environment, a
+  size written as the player reads it); (b) changes the saves again and
+  323 level files made by the converter, for no change of behavior.
