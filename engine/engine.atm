@@ -6,7 +6,7 @@
 ;; terminates when an animation that does not loop ends. Its users keep
 ;; no frame counters and no "is finished" flags: they await the sprite.
 
-import string, vector, iter, io, to, data, is
+import vector, iter, io, to, data
 val pg = import "gfx.atm"
 
 ;;; FILES ;;;
@@ -46,8 +46,8 @@ func path_norm (path) {
     pin out = []
     loop _, s in vector.slices(path, "/") {
         ifs {
-            is.deep(s, "..") => vector.remove(out)
-            is.deep(s, ".")  => nil
+            s ?? ("..") => vector.remove(out)
+            s ?? (".")  => nil
             else      => vector.insert(out, s)
         }
     }
@@ -373,7 +373,7 @@ task Music () {
                 sdl.music_stop()
             }
             ;; another name (a file name, a text), or none after a music
-            val nxt = await :music -> filter \{ if it.name => !(name && is.deep(name, it.name)) => (name != nil) }
+            val nxt = await :music -> filter \{ if it.name => !(name && (name ?? it.name)) => (name != nil) }
             nxt.name
         }
     }

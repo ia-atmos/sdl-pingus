@@ -9,7 +9,7 @@
 ;; of 32 pixels. The renderer of the original (sdl or opengl) has no
 ;; counterpart here: the port has one renderer.
 
-import math, vector, to, data, is, string
+import math, vector, to, data, is
 val pg = import "../engine/gfx.atm"
 val eng = import "../engine/engine.atm"
 val common = import "common.atm"
@@ -179,7 +179,7 @@ task Options () {
     spawn ChoiceBox(:resolution, :resolution, RESOLUTIONS, \{ to.stringf("%dx%d", it.w, it.h) }, 1, 0)
     ;; the languages in the order of their names, as the original
     pin ls = eng.langs()
-    vector.sort(ls, \(a, b) { string.compare(LANG_NAMES@a || to.string(a, true), LANG_NAMES@b || to.string(b, true)) == :lt })
+    vector.sort(ls, \(a, b) { is.order(LANG_NAMES@a || to.string(a, true), LANG_NAMES@b || to.string(b, true)) == :lt })
     spawn ChoiceBox(:lang, :language, ls, \{ LANG_NAMES@it || to.string(it, true) }, 1, 3)
     spawn SliderBox(:master, :master_volume, 1, 5)
     spawn SliderBox(:sound,  :sound_volume,  1, 6)
