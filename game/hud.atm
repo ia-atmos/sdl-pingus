@@ -50,7 +50,7 @@ task ActionButton (g, i, act, n, buttons) {
         }
         loop {
             ::selected::
-            watching :game.select -> filter \{ it.i != i } {
+            watching :game.select until it.i != i {
                 spawn eng.Sprite("core/buttons/buttonbackgroundhl", r)
                 await eng.Sprite(name, sp, &[anchor=:center, loop=true])
             }
@@ -64,8 +64,8 @@ task ActionButton (g, i, act, n, buttons) {
         }
     } with {
         loop {
-            await :mouse.motion -> filter \{ eng.inside(r, it.x, it.y) }
-            watching :mouse.motion -> filter \{ !eng.inside(r, it.x, it.y) } {
+            await :mouse.motion until eng.inside(r, it.x, it.y)
+            watching :mouse.motion while eng.inside(r, it.x, it.y) {
                 loop on :draw {
                     eng.text(eng.FONT.pingus_small, eng.tr(act), r.x + r.w + 5, r.y + 9)
                 }
@@ -128,10 +128,10 @@ task SmallMap (g) {
     }
     par {
         loop {
-            val e = await :mouse.button.dn &[button=:left] -> filter \{ eng.inside(r, it.x, it.y) }
+            val e = await :mouse.button.dn &[button=:left] until eng.inside(r, it.x, it.y)
             cam_to(e.x, e.y)
             watching :mouse.button.up {
-                loop m on :mouse.motion -> filter \{ eng.inside(r, it.x, it.y) } {
+                loop m on :mouse.motion until eng.inside(r, it.x, it.y) {
                     cam_to(m.x, m.y)
                 }
             }
@@ -196,7 +196,7 @@ task FastForward (g) {
         loop {
             watching :game.ff.on {
                 spawn eng.Sprite("core/buttons/hbuttonbgb", r)
-                await :mouse.button.dn &[button=:left] -> filter \{ eng.inside(r, it.x, it.y) }
+                await :mouse.button.dn &[button=:left] until eng.inside(r, it.x, it.y)
                 emit @:parent :game.ff.on
             }
             watching :game.ff.off {

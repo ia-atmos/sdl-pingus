@@ -134,7 +134,7 @@ task RainGenerator (g, o) {
         loop {
             ;; at least 2 ticks between thunders, then one chance in 150
             await body.Ticks(2)
-            await :tick -> filter \{ math.random(150) == 0 }
+            await :tick until math.random(150) == 0
             eng.sound "thunder"
             ;; the flash fades in 4 ticks
             pin a = [v=255]
@@ -167,7 +167,7 @@ task FakeExit (g, o) {
         par :any {
             await eng.Sprite("traps/fake_exit", pos, &[world=true, still=true])
         } with {
-            await :tock -> filter \{ (g.pingus -> iter.v -> any zone -> run) }
+            await :tock until (g.pingus -> iter.v -> any zone -> run)
         }
         pin s = spawn eng.Sprite("traps/fake_exit", pos)
             <- &[world=true, loop=false]
@@ -341,7 +341,7 @@ task ConveyorBelt (g, o) {
 task SwitchDoorSwitch (g, o) {
     pin pos = [x=o.position@0, y=o.position@1]
     spawn eng.Sprite("worldobjs/switchdoor_switch", pos) <- &[world=true]
-    await :tock -> filter \{ zones.zone_any(g, pos, 0, 0, 15, 40) }
+    await :tock until zones.zone_any(g, pos, 0, 0, 15, 40)
     emit @:parent :door.open [id=o.target_id]
     await false
 }

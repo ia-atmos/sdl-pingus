@@ -88,7 +88,7 @@ task ChoiceBox (key, s, choices, show, col, row) {
     pin box = [x=r.x + 140, y=r.y, w=r.w - 140, h=r.h]
     par {
         loop {
-            val e = await :mouse.button.dn &[button=:left] -> filter \{ eng.inside(box, it.x, it.y) }
+            val e = await :mouse.button.dn &[button=:left] until eng.inside(box, it.x, it.y)
             val i = loop j, c in choices {
                 until is.deep(c, eng.OPTIONS@key), j
             } || 0
@@ -119,7 +119,7 @@ task SliderBox (key, s, col, row) {
     }
     par {
         loop {
-            val e = await :mouse.button.dn &[button=:left] -> filter \{ eng.inside(box, it.x, it.y) }
+            val e = await :mouse.button.dn &[button=:left] until eng.inside(box, it.x, it.y)
             option_set(key, value(e.x))
             watching :mouse.button.up &[button=:left] {
                 loop m on :mouse.motion {

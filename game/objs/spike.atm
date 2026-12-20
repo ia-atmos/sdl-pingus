@@ -16,7 +16,7 @@ func spike_kill (g, pos) {
 task Spike (g, o) {
     pin pos = [x=o.position@0, y=o.position@1]
     loop {
-        await :tick -> filter \{ zones.zone_any(g, pos, 16-5, 0, 16+5, 32) }
+        await :tick until zones.zone_any(g, pos, 16-5, 0, 16+5, 32)
         par :any {
             await eng.Sprite("traps/spike", pos, &[world=true, loop=true])
         } with {

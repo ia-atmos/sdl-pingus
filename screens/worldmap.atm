@@ -119,9 +119,9 @@ task WmPingu (wm, at) {
     pin ff = spawn {
         loop {
             ::normal::
-            await :key.dn -> filter \{ is.in(eng.key(it), &['f', :Space]) }
+            await :key.dn until is.in(eng.key(it), &['f', :Space])
             ::fast::
-            await :key.up -> filter \{ is.in(eng.key(it), &['f', :Space]) }
+            await :key.up until is.in(eng.key(it), &['f', :Space])
         }
     }
     spawn {
@@ -197,8 +197,8 @@ task WmDot (wm, n, v) {
         do {
             spawn eng.Sprite(img, pos) <- &[cam=true, anchor=:center]
             loop {
-                await :mouse.motion -> filter \{ over(it.x, it.y) }
-                watching :mouse.motion -> filter \{ !over(it.x, it.y) } {
+                await :mouse.motion until over(it.x, it.y)
+                watching :mouse.motion while over(it.x, it.y) {
                     par {
                         ifs {
                             !n.story && open => await eng.Sprite(img ++ "_hl", pos, &[cam=true, anchor=:center])

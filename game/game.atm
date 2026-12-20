@@ -32,7 +32,7 @@ task Orders (g, s) {
         ;; after the whole tick, as the original applies the events of
         ;; a demo after the update of the world
         if g.time < t {
-            await :tock -> filter \{ g.time >= t }
+            await :tock until g.time >= t
         }
         loop k in g.pingus {
             if k.id == n {
@@ -252,7 +252,7 @@ task Game (path, orders) {
         }
     }
     spawn {
-        loop on :key.up -> filter \{ is.in(eng.key(it), &['f', :Space]) } {
+        loop on :key.up until is.in(eng.key(it), &['f', :Space]) {
             emit :game.ff.off
         }
     }
@@ -280,14 +280,14 @@ task Game (path, orders) {
     val c = g.counter
     val quit = par :any {
         if (c.released < c.allowed) || (c.alive > 0) {
-            await @c :pingu.out -> filter \{ (c.released == c.allowed) && (c.alive == 0) }
+            await @c :pingu.out until (c.released == c.allowed) && (c.alive == 0)
         } else {
             await :tick
         }
     } with {
         await :game.armageddon
         if c.alive > 0 {
-            await @c :pingu.out -> filter \{ c.alive == 0 }
+            await @c :pingu.out until c.alive == 0
         } else {
             await :tick
         }
@@ -295,9 +295,9 @@ task Game (path, orders) {
         if g.limit < 0 {
             await false
         }
-        await :tick -> filter \{ g.time >= g.limit }
+        await :tick until g.time >= g.limit
     } with {
-        await :key.dn -> filter \{ eng.key(it) == :Escape }
+        await :key.dn until eng.key(it) == :Escape
         true
     }
     if quit != true {

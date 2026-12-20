@@ -48,7 +48,7 @@ task Playfield (g, buttons) {
     par {
         ;; a click on a pingu gives it the selected action, if there is
         ;; one left
-        loop e on :mouse.button.dn &[button=:left] -> filter \{ !on_hud(g, it.x, it.y) } {
+        loop e on :mouse.button.dn &[button=:left] while on_hud(g, it.x, it.y) {
             val t = pingu_at(g, e.x, e.y)
             val act = selected(buttons)
             if t && act && pingu.can(t, act) && ((g.actions@act || 0) > 0) {
@@ -61,7 +61,7 @@ task Playfield (g, buttons) {
         ;; level follows the mouse (drag and drop), or scrolls at a speed
         ;; from the point of the click (a band)
         loop {
-            val e = await :mouse.button.dn &[button=:right] -> filter \{ !on_hud(g, it.x, it.y) }
+            val e = await :mouse.button.dn &[button=:right] while on_hud(g, it.x, it.y)
             watching :mouse.button.up &[button=:right] {
                 if eng.OPTIONS.dragdrop {
                     val cx, cy = eng.CAM.x, eng.CAM.y
@@ -112,7 +112,7 @@ task Playfield (g, buttons) {
     } with {
         ;; scrolling: the arrow keys, while pressed
         loop {
-            val e = await :key.dn -> filter \{ is.in(eng.key(it), &[:Arrow.Left, :Arrow.Right, :Arrow.Up, :Arrow.Down]) }
+            val e = await :key.dn until is.in(eng.key(it), &[:Arrow.Left, :Arrow.Right, :Arrow.Up, :Arrow.Down])
             val dx, dy = match e.key {
                 :Arrow.Left     => (-1, 0)
                 :Arrow.Right    => (1, 0)
