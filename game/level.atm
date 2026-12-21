@@ -20,8 +20,8 @@ func level_load (path) {
     }
     ;; texts in many strings, or with none; an id (a tag) as it is
     loop _, k in [:description, :author, :comment] {
-        val v = lvl.head@k
-        set lvl.head@k = ifs {
+        val v = lvl.head[k]
+        set lvl.head[k] = ifs {
             v == nil    => ""
             v ?? :table => vector.join(v, "")
             v ?? :tag   => v
@@ -40,10 +40,10 @@ func level_flatten (objs, dx, dy, ov, out) {
         match obj {
             :group => level_flatten(obj.objects, dx, dy, nil, out)
             :prefab => do {
-                val name = obj.name@(#"prefabs/", #)
+                val name = obj.name[#"prefabs/", #]
                 pin pf = eng.data_load("data/prefabs/" ++ name ++ ".prefab.atm")
-                val px = (obj.position && obj.position@0) || 0
-                val py = (obj.position && obj.position@1) || 0
+                val px = (obj.position && obj.position[0]) || 0
+                val py = (obj.position && obj.position[1]) || 0
                 level_flatten(pf.objects, dx + px, dy + py, obj.overrides, out)
             }
             else => do {
@@ -54,9 +54,9 @@ func level_flatten (objs, dx, dy, ov, out) {
                     set c.position = [
                         ;; reals, as the original: a pingu starts at the
                         ;; real position of its entrance
-                        c.position@0 + dx,
-                        c.position@1 + dy,
-                        c.position@2 || 0,
+                        c.position[0] + dx,
+                        c.position[1] + dy,
+                        c.position[2] || 0,
                     ]
                 }
             }
@@ -73,7 +73,7 @@ func obj_z (o) {
         snow_generator = 1000, rain_generator = 1000,
         switchdoor_door = 100, switchdoor_switch = 100,
     ]
-    OBJ_Z@(tag(o)) || (o.position && o.position@2) || 0
+    OBJ_Z[tag(o)] || (o.position && o.position[2]) || 0
 }
 
 ;; The objects of a level, flat, in the order of their depth, as the

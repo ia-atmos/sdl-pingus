@@ -40,9 +40,9 @@ loop {
     val n = await WmView(wm)
     until n == nil
     if n.level {
-        val final = wm_solved(wm.nodes@(wm.head.final_node))
+        val final = wm_solved(wm.nodes[wm.head.final_node])
         await Play(n.level)
-        if !final && wm_solved(wm.nodes@(wm.head.final_node)) && wm.end_story {
+        if !final && wm_solved(wm.nodes[wm.head.final_node]) && wm.end_story {
             await Story("data/" ++ wm.end_story ++ ".atm")
             await Credits()
         }

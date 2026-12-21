@@ -28,7 +28,7 @@ val objs = import "objs.atm"
 task Orders (g, s) {
     loop _, o in vector.slices(s, ",") {
         pin f = vector.slices(o, ":")
-        val t, n, act = to.number(f@0), to.number(f@1), to.tag(f@2, :name)
+        val t, n, act = to.number(f[0]), to.number(f[1]), to.tag(f[2], :name)
         ;; after the whole tick, as the original applies the events of
         ;; a demo after the update of the world
         if g.time < t {
@@ -36,8 +36,8 @@ task Orders (g, s) {
         }
         loop k in g.pingus {
             if k.id == n {
-                if pingu.can(k, act) && ((g.actions@act || 0) > 0) {
-                    set g.actions@act -= 1
+                if pingu.can(k, act) && ((g.actions[act] || 0) > 0) {
+                    set g.actions[act] -= 1
                     emit @k :pingu.go [act=act]
                 } else {
                     pingu.trace(g, k, to.stringf("refuses:%s", act))
@@ -79,7 +79,7 @@ task Game (path, orders) {
     pin lvl = level.level_load(path)
     val head = lvl.head
     pin items = level.level_objects(lvl)
-    pg.map_new(head.levelsize@0, head.levelsize@1)
+    pg.map_new(head.levelsize[0], head.levelsize[1])
     defer {
         pg.map_free()
     }
@@ -104,7 +104,7 @@ task Game (path, orders) {
     pin acts = do {
         val v = []
         loop _, a in pingu.ACTIONS_PLAYER {
-            if head.actions@a {
+            if head.actions[a] {
                 vector.insert(v, a)
             }
         }
@@ -113,7 +113,7 @@ task Game (path, orders) {
 
     pin g = [
         pingus = pingus, particles = parts, smoke = smoke, weather = weather,
-        w = head.levelsize@0, h = head.levelsize@1,
+        w = head.levelsize[0], h = head.levelsize[1],
         counter = [
             released = 0, alive = 0, exited = 0, killed = 0,
             allowed = head.number_of_pingus, to_save = head.number_to_save,
@@ -129,7 +129,7 @@ task Game (path, orders) {
     pin ids = []
     loop _, o in items {
         if o.id {
-            set ids@(o.id) = o
+            set ids[o.id] = o
         }
     }
     loop _, o in items {
@@ -138,16 +138,16 @@ task Game (path, orders) {
             :groundpiece => ground.groundpiece(o)
             :liquid      => spawn @back objs.Liquid(g, o)
             :exit        => do {
-                vector.insert(g.marks, :exit [x=o.position@0, y=o.position@1])
+                vector.insert(g.marks, :exit [x=o.position[0], y=o.position[1]])
                 spawn @back objs.Exit(g, o)
             }
-            :hotspot     => if o.position@2 < 100 {
+            :hotspot     => if o.position[2] < 100 {
                 spawn @back objs.Hotspot(g, o)
             } else {
                 spawn @front objs.Hotspot(g, o)
             }
             :entrance    => do {
-                vector.insert(g.marks, :entrance [x=o.position@0, y=o.position@1])
+                vector.insert(g.marks, :entrance [x=o.position[0], y=o.position[1]])
                 spawn @traps objs.Entrance(g, o)
             }
             :guillotine  => spawn @traps objs.Guillotine(g, o)
@@ -159,11 +159,11 @@ task Game (path, orders) {
             :snow_generator    => spawn @traps objs.SnowGenerator(g, o)
             :rain_generator    => spawn @traps objs.RainGenerator(g, o)
             :fake_exit         => do {
-                vector.insert(g.marks, :exit [x=o.position@0, y=o.position@1])
+                vector.insert(g.marks, :exit [x=o.position[0], y=o.position[1]])
                 spawn @back objs.FakeExit(g, o)
             }
             :hammer            => spawn @traps objs.Hammer(g, o)
-            :teleporter        => spawn @back objs.Teleporter(g, o, ids@(o.target_id))
+            :teleporter        => spawn @back objs.Teleporter(g, o, ids[o.target_id])
             :teleporter_target => spawn @back objs.TeleporterTarget(g, o)
             :iceblock          => spawn @back objs.IceBlock(g, o)
             :conveyorbelt      => spawn @back objs.ConveyorBelt(g, o)

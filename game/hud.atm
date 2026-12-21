@@ -60,7 +60,7 @@ task ActionButton (g, i, act, n, buttons) {
     } with {
         val f = eng.FONT.pingus_small
         loop on :draw {
-            eng.text(f, g.actions@act, r.x + r.w - 5, r.y + 9, :right)
+            eng.text(f, g.actions[act], r.x + r.w - 5, r.y + 9, :right)
         }
     } with {
         loop {
@@ -84,7 +84,7 @@ task ActionKeys (g, acts) {
         if (c ?? :number) && (c >= '0') && (c <= '9') {
             val i = if c == '0' => 9 => c - '1'
             if i < n {
-                emit @:parent :game.select [i=i, act=acts@i]
+                emit @:parent :game.select [i=i, act=acts[i]]
             }
         }
     }

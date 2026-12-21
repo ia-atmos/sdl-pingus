@@ -18,7 +18,7 @@ val zones = import "zone.atm"
 
 task SolidColorBackground (g, o) {
     val c = o.colori
-    val rgba = if c => bit.or(bit.or(bit.or(bit.shl(c@0, 24), bit.shl(c@1, 16)), bit.shl(c@2, 8)), c@3) => 0x000000FF
+    val rgba = if c => bit.or(bit.or(bit.or(bit.shl(c[0], 24), bit.shl(c[1], 16)), bit.shl(c[2], 8)), c[3]) => 0x000000FF
     loop on :draw {
         sdl.fill(rgba, 0, 0, pg.W, pg.H)
     }
@@ -165,7 +165,7 @@ task RainGenerator (g, o) {
 
 ;; FakeExit: looks like an exit, and smashes the pingus that enter it.
 task FakeExit (g, o) {
-    pin pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position[0], y=o.position[1]]
     pin zone = \(q) { zones.in_zone(pos, q, -7, -56, 8, 0) && (q.act != :splashed) }
     loop {
         par :any {
@@ -191,7 +191,7 @@ task FakeExit (g, o) {
 
 ;; Hammer: swings down and up, forever, and smashes the pingus under it.
 task Hammer (g, o) {
-    pin pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position[0], y=o.position[1]]
     pin one = &[world=true, speed=33, loop=false]
     ;; down, one frame per tick, it splashes, and goes up
     loop {
@@ -218,8 +218,8 @@ task TeleporterZone (g, pos, target) {
         if hit {
             loop t in g.pingus {
                 if zones.in_zone(pos, t, -3, -52, 3, 0) {
-                    set t.x = target.position@0
-                    set t.y = target.position@1
+                    set t.x = target.position[0]
+                    set t.y = target.position[1]
                 }
             }
             emit @:parent :tele.go
@@ -231,7 +231,7 @@ task TeleporterZone (g, pos, target) {
 ;; Teleporter: the animation, which restarts at each teleport, and its
 ;; zone, only with a target.
 task Teleporter (g, o, target) {
-    pin pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position[0], y=o.position[1]]
     val img = "worldobjs/teleporter"
     val zone = if target => spawn TeleporterZone(g, pos, target)
     watching :tele.go {
@@ -246,7 +246,7 @@ task Teleporter (g, o, target) {
 }
 
 task TeleporterTarget (g, o) {
-    pin pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position[0], y=o.position[1]]
     val img = "worldobjs/teleportertarget"
     watching @o :teleport {
         await eng.Sprite(img, pos, &[world=true, still=true])
@@ -267,7 +267,7 @@ task TeleporterTarget (g, o) {
 ;; a pingu touched it in the last 1000 ticks (the original compares its
 ;; time in ticks with "1000", meant as milliseconds).
 task IceBlock (g, o) {
-    pin pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position[0], y=o.position[1]]
     val cmap = eng.res_surface("worldobjs/iceblock_cmap")
     val w, h = sdl.size(cmap)
     ground.ground_put(cmap, pos.x, pos.y, pg.GP.ground)
@@ -275,7 +275,7 @@ task IceBlock (g, o) {
     pin ice = [thick=1.0]
     spawn {
         val d = eng.res_desc("worldobjs/iceblock")
-        val n = d.array@0 * d.array@1
+        val n = d.array[0] * d.array[1]
         pin k = eng.look(d, nil)
         loop on :draw {
             val f = body.trunc((1.0 - ice.thick) * (n - 1))
@@ -312,7 +312,7 @@ task IceBlock (g, o) {
 
 ;; ConveyorBelt: solid ground that carries the pingus to the left.
 task ConveyorBelt (g, o) {
-    pin pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position[0], y=o.position[1]]
     val n = o.repeat || 1
     val speed = o.speed || 0
     val cmap = eng.res_surface("worldobjs/conveyorbelt_cmap")
@@ -343,7 +343,7 @@ task ConveyorBelt (g, o) {
 ;; SwitchDoorSwitch: the first pingu that passes it opens its door, with
 ;; `:door.open [id]` through the game.
 task SwitchDoorSwitch (g, o) {
-    pin pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position[0], y=o.position[1]]
     spawn eng.Sprite("worldobjs/switchdoor_switch", pos) <- &[world=true]
     await :tock until zones.zone_any(g, pos, 0, 0, 15, 40)
     emit @:parent :door.open [id=o.target_id]
@@ -354,7 +354,7 @@ task SwitchDoorSwitch (g, o) {
 ;; leaves the ground when a pingu fits under it. The door is in the
 ;; collision map only: this task draws it, at its current height.
 task SwitchDoor (g, o) {
-    pin pos = [x=o.position@0, y=o.position@1]
+    pin pos = [x=o.position[0], y=o.position[1]]
     val n = o.height || 1
     val box = eng.res_surface("worldobjs/switchdoor_box")
     val tile = eng.res_surface("worldobjs/switchdoor_tile")

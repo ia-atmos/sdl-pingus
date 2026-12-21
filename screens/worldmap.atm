@@ -25,9 +25,9 @@ func wm_load (path) {
     val nodes = []
     loop _, n in wm.graph.nodes {
         val name = n.dot.name
-        set nodes@name = [
+        set nodes[name] = [
             name = name, tag = tag(n),
-            x = n.dot.position@0, y = n.dot.position@1,
+            x = n.dot.position[0], y = n.dot.position[1],
             level = if n.levelname => "data/levels/" ++ n.levelname ++ ".pingus.atm" => nil,
             story = if n.story => "data/" ++ n.story ++ ".atm" => nil,
             credits = n.credits,
@@ -35,20 +35,20 @@ func wm_load (path) {
         ]
     }
     loop _, e in wm.graph.edges {
-        val a = nodes@(e.source)
-        val b = nodes@(e.destination)
+        val a = nodes[e.source]
+        val b = nodes[e.destination]
         ;; the nodes own their paths, which are filled in place
-        set a.next@(b.name) = []
-        set b.next@(a.name) = []
-        val pts = a.next@(b.name)
-        val rev = b.next@(a.name)
+        set a.next[b.name] = []
+        set b.next[a.name] = []
+        val pts = a.next[b.name]
+        val rev = b.next[a.name]
         loop _, p in e.positions {
             ;; `:position [x,y,z]` of old files, `:point [pos=[x,y,z]]` now
             val v = p.pos || p
-            vector.insert(pts, [x=v@0, y=v@1])
+            vector.insert(pts, [x=v[0], y=v[1]])
         }
         loop i in #pts {
-            vector.insert(rev, pts@(#pts - 1 - i))
+            vector.insert(rev, pts[#pts - 1 - i])
         }
     }
     set wm.nodes = nodes
@@ -66,33 +66,33 @@ func wm_open (wm, n) {
     if (n.name == first) || wm_solved(n) {
         return true
     }
-    (n.next -> iter.k -> any \{ wm_solved(wm.nodes@it) || (n.story && (it == first)) } -> run)
+    (n.next -> iter.k -> any \{ wm_solved(wm.nodes[it]) || (n.story && (it == first)) } -> run)
 }
 
 ;; The shortest path between two nodes, through open nodes, as a vector
 ;; of names (breadth first).
 func wm_path (wm, a, b) {
-    pin from = [ @a = a ]
+    pin from = [ .[a] = a ]
     pin queue = [a]
     var i = 0
     loop {
         while i < #queue
-        val cur = queue@i
+        val cur = queue[i]
         set i += 1
-        loop k, _ in wm.nodes@cur.next {
-            if !from@k && wm_open(wm, wm.nodes@k) {
-                set from@k = cur
+        loop k, _ in wm.nodes[cur].next {
+            if !from[k] && wm_open(wm, wm.nodes[k]) {
+                set from[k] = cur
                 vector.insert(queue, k)
             }
         }
     }
-    if !from@b {
+    if !from[b] {
         return nil
     }
     val path = [b]
     loop {
-        while path@0 != a
-        vector.insert(path, 0, from@(path@0))
+        while path[0] != a
+        vector.insert(path, 0, from[path[0]])
     }
     path
 }
@@ -114,7 +114,7 @@ func wm_cam (wm, x, y) {
 ;; fast forward (F or Space) is held, as the original. A click on the
 ;; dot where it stands ends it, with that dot.
 task WmPingu (wm, at) {
-    pin pos = [x=wm.nodes@at.x, y=wm.nodes@at.y, dir=0]
+    pin pos = [x=wm.nodes[at].x, y=wm.nodes[at].y, dir=0]
     ;; fast forward: 4 times as fast while at `::fast::`
     pin ff = spawn {
         loop {
@@ -139,7 +139,7 @@ task WmPingu (wm, at) {
             e.node
         }
         if goal == cur {
-            return wm.nodes@cur
+            return wm.nodes[cur]
         }
         ;; walking to the target, which a click on the way changes
         pin dst = [node=goal]
@@ -151,11 +151,11 @@ task WmPingu (wm, at) {
             loop {
                 pin path = wm_path(wm, cur, dst.node)
                 while path && (#path > 1)
-                val nxt = path@1
-                pin pts = [[x=pos.x, y=pos.y]] ++ wm.nodes@cur.next@nxt ++
-                          [[x=wm.nodes@nxt.x, y=wm.nodes@nxt.y]]
+                val nxt = path[1]
+                pin pts = [[x=pos.x, y=pos.y]] ++ wm.nodes[cur].next[nxt] ++
+                          [[x=wm.nodes[nxt].x, y=wm.nodes[nxt].y]]
                 loop i in #pts - 1 {
-                    val a, b = pts@i, pts@(i+1)
+                    val a, b = pts[i], pts[i+1]
                     val len = math.max(1, math.sqrt(((b.x-a.x)*(b.x-a.x)) + ((b.y-a.y)*(b.y-a.y))))
                     set pos.dir = if b.x < a.x => -1 => 1
                     par :any {
@@ -173,7 +173,7 @@ task WmPingu (wm, at) {
                 set cur = nxt
             }
         }
-        set common.SAVE.worldmaps@(wm.head.short_name) = cur
+        set common.SAVE.worldmaps[wm.head.short_name] = cur
         common.save()
     }
 }
@@ -187,7 +187,7 @@ task WmDot (wm, n, v) {
     val name = if n.level => level.level_load(n.level).head.levelname => n.name
     do {
         val open = wm_open(wm, n)
-        val ok = !n.level || common.LEVELS_OK@(to.tag(n.level, :hash))
+        val ok = !n.level || common.LEVELS_OK[to.tag(n.level, :hash)]
         val img = ifs {
             n.story => "core/worldmap/story_dot"
             !ok || !open => "core/worldmap/dot_invalid"
@@ -227,11 +227,11 @@ task WmDot (wm, n, v) {
 
 ;; WmView(wm): the worldmap, until the player chooses something.
 task WmView (wm) {
-    val at = common.SAVE.worldmaps@(wm.head.short_name) || wm.head.default_node
+    val at = common.SAVE.worldmaps[wm.head.short_name] || wm.head.default_node
     pin ims = tasks()
     loop _, o in wm.objects {
         if o.surface {
-            spawn @ims eng.Sprite(o.surface.image, [x=o.position@0, y=o.position@1])
+            spawn @ims eng.Sprite(o.surface.image, [x=o.position[0], y=o.position[1]])
                 <- &[cam=true]
         }
     }
@@ -283,9 +283,9 @@ task Worldmap (path) {
     set common.SAVE.worldmaps = common.SAVE.worldmaps || []
     set common.SAVE.stories = common.SAVE.stories || []
     val intro = wm.intro_story && to.tag(wm.intro_story, :hash)
-    if intro && !common.SAVE.stories@intro {
+    if intro && !common.SAVE.stories[intro] {
         await story.Story("data/" ++ wm.intro_story ++ ".atm")
-        set common.SAVE.stories@intro = true
+        set common.SAVE.stories[intro] = true
         common.save()
     }
     loop {
@@ -293,9 +293,9 @@ task Worldmap (path) {
         val n = await WmView(wm)
         until n == nil
         if n.level {
-            val final = wm_solved(wm.nodes@(wm.head.final_node))
+            val final = wm_solved(wm.nodes[wm.head.final_node])
             await result.Play(n.level)
-            if !final && wm_solved(wm.nodes@(wm.head.final_node)) && wm.end_story {
+            if !final && wm_solved(wm.nodes[wm.head.final_node]) && wm.end_story {
                 await story.Story("data/" ++ wm.end_story ++ ".atm")
                 await credits.Credits()
             }

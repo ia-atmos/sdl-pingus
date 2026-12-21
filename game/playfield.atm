@@ -51,8 +51,8 @@ task Playfield (g, buttons) {
         loop e on :mouse.button.dn &[button=:left] while on_hud(g, it.x, it.y) {
             val t = pingu_at(g, e.x, e.y)
             val act = selected(buttons)
-            if t && act && pingu.can(t, act) && ((g.actions@act || 0) > 0) {
-                set g.actions@act -= 1
+            if t && act && pingu.can(t, act) && ((g.actions[act] || 0) > 0) {
+                set g.actions[act] -= 1
                 emit @t :pingu.go [act=act]
             }
         }
@@ -140,7 +140,7 @@ task Playfield (g, buttons) {
         }
         loop on :draw {
             val t = pingu_at(g, eng.MOUSE.x, eng.MOUSE.y)
-            if t && !pingu.ACTION_UNCATCHABLE@(t.act) {
+            if t && !pingu.ACTION_UNCATCHABLE[t.act] {
                 val q = t
                 val x = q.x - eng.CAM.x
                 val y = q.y - 16 - eng.CAM.y

@@ -14,8 +14,8 @@ task Credits () {
     pin lines = []
     loop l in io.lines("data/credits/pingus.credits") {
         vector.insert(lines, ifs {
-            l@0 == '-' => [font=eng.FONT.chalk_normal, s=l@(1, #), m=40, h=25]
-            l@0 == '_' => [font=eng.FONT.chalk_large,  s=l@(1, #), m=60, h=45]
+            l[0] == '-' => [font=eng.FONT.chalk_normal, s=l[1, #], m=40, h=25]
+            l[0] == '_' => [font=eng.FONT.chalk_large,  s=l[1, #], m=60, h=45]
             else       => [h=50]
         })
     }

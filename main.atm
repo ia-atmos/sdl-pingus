@@ -30,7 +30,7 @@ if sdl.testing() {
 }
 
 func ends (s, suffix) {
-    (#s >= #suffix) && (s@(#s - #suffix, #) ?? suffix)
+    (#s >= #suffix) && (s[#s - #suffix, #] ?? suffix)
 }
 
 val file = ...
@@ -60,12 +60,12 @@ par :any {
                 pin ls = eng.data_load(file)
                 set ls.paths = []
                 loop _, l in ls.levels {
-                    set ls.paths@+ = "data/levels/" ++ l.filename ++ ".pingus.atm"
+                    set ls.paths[+] = "data/levels/" ++ l.filename ++ ".pingus.atm"
                 }
                 loop {
                     val j = await levels.Levels(ls)
                     until j == nil
-                    await result.Play(ls.paths@j)
+                    await result.Play(ls.paths[j])
                 }
             }
             else => do {

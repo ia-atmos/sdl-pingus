@@ -67,7 +67,7 @@ tasks), not in the migration (see `fidelity.md`):
     is built in the spawn;
   - a function gives a value that is either loaded or a default
     (`save_load`);
-  - a fresh result that was indexed and dropped (`levelsets()@i`) is
+  - a fresh result that was indexed and dropped (`levelsets()[i]`) is
     pinned once.
 - Two `[y]` wrappers in the walker and the basher, which made a
   result of a loop a table, became the number (0 is true in Atmos):

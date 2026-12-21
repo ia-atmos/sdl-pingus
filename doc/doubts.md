@@ -11,7 +11,7 @@ logged here: what, the options, the choice, and why.
   outside reads a label (`t ?? ::walker::`), never a field that repeats
   it. The pingu keeps its action in `pub.act`, written by the loop of
   actions and read by the traps, the exit, armageddon, the playfield and
-  `pingu.can`; the loop dispatches on it (`await ACTIONS@act(...)`).
+  `pingu.can`; the loop dispatches on it (`await ACTIONS[act](...)`).
 - **Options.** (a) Keep the field, as now. (b) Labels: each action at a
   label of the pingu task, read with `t ?? ::x::`.
 - **Choice.** (a), keep.

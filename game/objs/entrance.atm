@@ -7,7 +7,7 @@ val pingu = import "../pingu/pingu.atm"
 val body = import "../pingu/body.atm"
 
 task Entrance (g, o) {
-    val x, y = o.position@0, o.position@1
+    val x, y = o.position[0], o.position[1]
     val owner = if (o.owner_id ?? :number) && (o.owner_id >= 0) && (o.owner_id <= 3) =>
                     o.owner_id => 0
     val rate = o.release_rate || 150

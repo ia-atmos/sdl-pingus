@@ -38,8 +38,8 @@ task Story (path) {
             spawn {
                 loop on :draw {
                     if shown.n > 0 {
-                        val j = if shown.n < #starts => starts@(shown.n) => #txt
-                        eng.text(eng.FONT.chalk_normal, txt@(0, j), (pg.W//2) - 280, (pg.H//2) + 35)
+                        val j = if shown.n < #starts => starts[shown.n] => #txt
+                        eng.text(eng.FONT.chalk_normal, txt[0, j], (pg.W//2) - 280, (pg.H//2) + 35)
                     }
                 }
             }
