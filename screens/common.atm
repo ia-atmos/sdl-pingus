@@ -82,7 +82,7 @@ val SAVE_PATH = (os.getenv("PINGUS_HOME") || os.getenv("HOME") || "/tmp") ++ "/.
 func tags (t, how) {
     val r = []
     loop k, v in t {
-        set r@(if k ?? :bytes => to.tag(k, how) => k) = if v ?? :bytes => to.tag(v, how) => v
+        set r[if k ?? :bytes => to.tag(k, how) => k] = if v ?? :bytes => to.tag(v, how) => v
     }
     r
 }
@@ -99,7 +99,10 @@ func save_load () {
     }
     if !ok {
         set ok, v = catch true {
-            data.load(vector.join(vector.slices(s, (":\"")), "\""))
+            ;; `@(:"k")=v`, the keys before the index `.[k]=v` (atmos-index)
+            val s1 = vector.join(vector.slices(s,  ("@(:\"")), ".[\"")
+            val s2 = vector.join(vector.slices(s1, ("\")=")),  "\"]=")
+            data.load(vector.join(vector.slices(s2, (":\"")), "\""))
         }
     }
     if !(ok && (v ?? :table)) {
@@ -124,9 +127,9 @@ func save () {
 ;; A level is solved, or only played.
 func level_store (path, r) {
     val k = to.tag(path, :hash)
-    val old = SAVE.levels@k
+    val old = SAVE.levels[k]
     val ok = r.saved >= r.needed
-    set SAVE.levels@k = [
+    set SAVE.levels[k] = [
         solved = (old && old.solved) || ok,
         saved  = math.max((old && old.saved) || 0, r.saved),
     ]
@@ -134,7 +137,7 @@ func level_store (path, r) {
 }
 
 func level_solved (path) {
-    val l = SAVE.levels@(to.tag(path, :hash))
+    val l = SAVE.levels[to.tag(path, :hash)]
     l && l.solved
 }
 
@@ -143,9 +146,9 @@ pin LEVELS_OK = do {
     val t = []
     pin idx = eng.data_load("data/levels.atm")
     loop i in #idx {
-        val l = idx@i
+        val l = idx[i]
         if l.ok {
-            set t@(to.tag("data/" ++ l.file, :hash)) = true
+            set t[to.tag("data/" ++ l.file, :hash)] = true
         }
     }
     t
