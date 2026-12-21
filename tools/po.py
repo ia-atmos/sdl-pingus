@@ -69,7 +69,7 @@ def main (src, dst):
         with open(os.path.join(dst, lang + '.po.atm'), 'w', encoding='utf-8') as out:
             out.write(':pingus.po [\n    lang = %s,\n    texts = [\n' % atm_str(lang))
             for k, v in texts:
-                out.write('        @%s = %s,\n' % (atm_str(k), atm_str(v)))
+                out.write('        .[%s] = %s,\n' % (atm_str(k), atm_str(v)))
             out.write('    ],\n]\n')
         index.append((lang, len(texts)))
     with open(os.path.join(dst, 'index.atm'), 'w', encoding='utf-8') as out:

@@ -99,7 +99,7 @@ def slug (s):
 
 def po_texts (path):
     s = open(path, encoding='utf-8').read()
-    return {unesc(k): unesc(v) for k, v in re.findall(r'@' + STR + r'\s*=\s*' + STR, s)}
+    return {unesc(k): unesc(v) for k, v in re.findall(r'\.\[' + STR + r'\]\s*=\s*' + STR, s)}
 
 def main ():
     po_dir = 'data/po'
@@ -160,7 +160,7 @@ def main ():
     def write (path, lang, pairs):
         out = [':pingus.po [', '    lang = %s,' % atm_str(lang), '    texts = [']
         for id, v in pairs:
-            out.append('        @:%s = %s,' % (id, atm_str(v)))
+            out.append('        .[:%s] = %s,' % (id, atm_str(v)))
         out += ['    ],', ']', '']
         open(path, 'w', encoding='utf-8').write('\n'.join(out))
     write(os.path.join(po_dir, 'en.po.atm'), 'en', sorted(ids.items()))
