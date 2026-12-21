@@ -186,7 +186,7 @@ task Game (path, orders) {
             set eng.CAM.y = (y // n) + 100 - (pg.H//2)
         }
         playfield.cam_clamp(g)
-        if pingu.TRACE {
+        if pingu.TRACE > 0 {
             print(to.stringf("view %d %d", eng.CAM.x, eng.CAM.y))
         }
     }

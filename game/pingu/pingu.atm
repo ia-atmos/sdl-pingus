@@ -67,11 +67,14 @@ func can (p, b) {
 ;;; PINGU ;;;
 
 ;; Tests: `PINGUS_TRACE=1` prints the actions of the pingus (the
-;; orders of `PINGUS_ORDERS` are in game.atm).
-val TRACE = os.getenv("PINGUS_TRACE")
+;; orders of `PINGUS_ORDERS` are in game.atm); `PINGUS_TRACE=2` also the
+;; position of the pingu `PINGUS_TRACE_ID` at each tick. Read once, as
+;; numbers.
+val TRACE    = to.number(os.getenv("PINGUS_TRACE") || "0")
+val TRACE_ID = to.number(os.getenv("PINGUS_TRACE_ID") || "0")
 
 func trace (g, p, act) {
-    if TRACE {
+    if TRACE > 0 {
         ;; the names of the original: its pingu dies as `dead`, which is a
         ;; type here (dead values), not a name of the program
         val name = if act == :deceased => "dead" => act
@@ -144,7 +147,7 @@ task Pingu (g, x, y, dir, owner) {
     val p = pub
     ;; tests: the position of the first pingu at each tick
     spawn {
-        if (os.getenv("PINGUS_TRACE") ?? ("2")) && (p.id == (to.number(os.getenv("PINGUS_TRACE_ID") || "0") || 0)) {
+        if (TRACE == 2) && (p.id == TRACE_ID) {
             loop on :tock {
                 print(to.stringf("tick %d %.3f %.3f %.3f %.3f %d %s", g.time, p.x, p.y, p.vx, p.vy, p.dir, p.act))
             }
